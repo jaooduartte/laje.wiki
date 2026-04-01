@@ -117,7 +117,7 @@
 - Filtros por:
   - usuário
   - ação
-  - recurso  [oai_citation:3‡Functional_and_non_functional_requirements.md](sediment://file_00000000be8c720eba0ff88e399100c4)
+  - recurso
 
 ---
 
