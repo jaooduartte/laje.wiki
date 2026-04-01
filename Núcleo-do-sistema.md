@@ -10,7 +10,7 @@ O sistema LAJE é estruturado em uma arquitetura web moderna baseada em:
 - Separação clara entre:
   - camadas de apresentação
   - lógica de domínio
-  - persistência de dados  [oai_citation:0‡Functional_and_non_functional_requirements.md](sediment://file_00000000be8c720eba0ff88e399100c4)
+  - persistência de dados
 
 ---
 
@@ -69,7 +69,7 @@ O sistema LAJE é estruturado em uma arquitetura web moderna baseada em:
 
 - Atualização automática ao finalizar jogos
 - Regras variam por modalidade
-- Critérios de desempate configuráveis  [oai_citation:1‡Functional_and_non_functional_requirements.md](sediment://file_00000000be8c720eba0ff88e399100c4)
+- Critérios de desempate configuráveis
 
 ---
 
