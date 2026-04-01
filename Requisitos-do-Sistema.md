@@ -6,7 +6,7 @@
 
 - Login com identificador e senha
 - Primeiro acesso com definição de senha
-- Logout com encerramento de sessão  [oai_citation:4‡Functional_and_non_functional_requirements.md](sediment://file_00000000be8c720eba0ff88e399100c4)
+- Logout com encerramento de sessão
 
 ---
 
@@ -71,4 +71,4 @@
 
 - Feedback visual consistente
 - Interface responsiva
-- Tema claro/escuro automático  [oai_citation:5‡Functional_and_non_functional_requirements.md](sediment://file_00000000be8c720eba0ff88e399100c4)
+- Tema claro/escuro automático
