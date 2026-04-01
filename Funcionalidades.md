@@ -17,7 +17,7 @@
 - Filtros por:
   - campeonato
   - esporte
-  - naipe  [oai_citation:2‡Functional_and_non_functional_requirements.md](sediment://file_00000000be8c720eba0ff88e399100c4)
+  - naipe
 
 ---
 
