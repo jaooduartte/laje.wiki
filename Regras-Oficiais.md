@@ -1,5 +1,3 @@
-# Regras Oficiais
-
 ## Objetivo
 
 Centralizar todas as regras institucionais que impactam diretamente o funcionamento do sistema.
