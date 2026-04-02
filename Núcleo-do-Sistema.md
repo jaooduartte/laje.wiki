@@ -1,5 +1,3 @@
-# Núcleo do Sistema
-
 ## Arquitetura
 
 O sistema LAJE é estruturado em uma arquitetura web moderna baseada em:
