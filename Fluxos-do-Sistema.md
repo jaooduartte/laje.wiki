@@ -35,9 +35,37 @@ Processo de autenticação de usuário administrativo.
 
 ---
 
-> Inserir fluxograma de login
+```mermaid
+flowchart TD
+  A([Acessa tela de login]) --> B{Já autenticado?}
+  
+  B -->|Sim| Z([Acesso ao painel])
+  B -->|Não| C[Informa identificador]
 
-![Fluxo Login](./assets/fluxo-login.png)
+  C --> D[Verifica estado da conta]
+
+  D --> E{Estado da conta}
+
+  E -->|Não encontrado| E1([Erro exibido])
+  E -->|Senha pendente| F[Define nova senha]
+  E -->|Senha ativa| G[Informa senha]
+
+  F --> H[Finaliza configuração de senha]
+  H --> I[Autentica automaticamente]
+
+  G --> J{Credenciais válidas?}
+
+  J -->|Não| J1([Erro exibido])
+  J -->|Sim| I
+
+  I --> K[Registra login]
+  K --> L[Carrega permissões]
+
+  L --> M{Possui acesso ao painel?}
+
+  M -->|Não| M1([Acesso negado])
+  M -->|Sim| Z
+```
 
 ---
 
@@ -50,16 +78,33 @@ Controle em tempo real de partidas.
 ### Etapas
 
 1. Admin inicia jogo
-2. Sistema muda status para "ao vivo"
-3. Operador atualiza placar/sets/cartões
-4. Sistema propaga mudanças em tempo real
-5. Jogo é finalizado
+2. Sistema muda o status da partida para em andamento
+3. Operador atualiza placar, sets e cartões
+4. Sistema salva as alterações automaticamente
+5. As páginas públicas recebem atualização em tempo real
+6. Jogo é finalizado
+7. Classificação e chaveamento são atualizados
 
 ---
 
-> Inserir fluxograma de jogo ao vivo
-
-![Fluxo Jogo](./assets/fluxo-jogo.png)
+```mermaid
+flowchart TD
+  A([Acessa Controle ao Vivo]) --> B[Carrega partidas do campeonato]
+  B --> C[Seleciona partida]
+  C --> D{Possui permissão de edição?}
+  D -->|Não| D1([Visualização apenas])
+  D -->|Sim| E[Inicia partida]
+  E --> F[Atualiza status para Em andamento]
+  F --> G[Atualiza placar sets e cartões da partida]
+  G --> H[Salvamento automático]
+  H --> I[Persiste dados no banco]
+  I --> J[Dispara atualização em tempo real]
+  J --> K([Páginas públicas são atualizadas])
+  G --> L{Encerrar partida?}
+  L -->|Não| G
+  L -->|Sim| M[Atualiza status para Finalizado]
+  M --> N([Classificação e chaveamento são atualizados])
+```
 
 ---
 
@@ -75,13 +120,22 @@ Atualização automática da tabela.
 2. Sistema recalcula estatísticas
 3. Aplica regras de pontuação
 4. Aplica critérios de desempate
-5. Atualiza standings
+5. Atualiza classificação
 
 ---
 
-> Inserir fluxograma de classificação
-
-![Fluxo Classificação](./assets/fluxo-standings.png)
+```mermaid
+flowchart TD
+  A([Jogo finalizado]) --> B[Resultado salvo no banco]
+  B --> C[Atualiza classificação]
+  C --> D[Filtra por campeonato temporada esporte e naipe]
+  D --> E[Aplica pontuação por modalidade]
+  E --> F[Aplica critérios de desempate]
+  F --> G[Classificação atualizada]
+  G --> H[Dispara atualização em tempo real]
+  H --> I([Página pública atualizada])
+  H --> J([Tela de campeonatos atualizada])
+```
 
 ---
 
@@ -98,13 +152,34 @@ Criação da estrutura de campeonato.
 3. Distribuir times
 4. Gerar jogos
 5. Definir classificados
-6. Gerar mata-mata
+6. Gerar fase eliminatória
 
 ---
 
-> Inserir fluxograma da chave
+```mermaid
+flowchart TD
+  A([Acessa configuração de chaveamento]) --> B[Define participantes e modalidades]
+  B --> C[Distribui times nos grupos]
+  C --> D[Configura agenda e locais]
+  D --> E[Gera pré-visualização]
 
-![Fluxo Chave](./assets/fluxo-chave.png)
+  E --> F{Existe conflito?}
+
+  F -->|Sim| F1([Exibe erro])
+  F1 --> D
+
+  F -->|Não| G[Gera fase de grupos e jogos]
+
+  G --> H{Existe empate pendente?}
+
+  H -->|Sim| H1[Administrador resolve empate]
+  H1 --> H
+
+  H -->|Não| I[Gera fase eliminatória]
+
+  I --> J[Dispara atualização em tempo real]
+  J --> K([Chave publicada])
+```
 
 ---
 
@@ -112,7 +187,7 @@ Criação da estrutura de campeonato.
 
 ### Descrição
 
-Operação geral do sistema pelo admin.
+Fluxo geral de acesso e operação dentro do painel administrativo, considerando permissões de visualização e edição.
 
 ### Ações principais
 
@@ -123,9 +198,27 @@ Operação geral do sistema pelo admin.
 
 ---
 
-> Inserir fluxograma administrativo
+```mermaid
+flowchart TD
+  A([Usuário autenticado]) --> B[Carrega perfil e permissões]
 
-![Fluxo Admin](./assets/fluxo-admin.png)
+  B --> C{Possui acesso ao painel administrativo?}
+
+  C -->|Não| C1([Acesso negado])
+  C -->|Sim| D[Exibe abas disponíveis]
+
+  D --> E[Seleciona aba e executa ação]
+
+  E --> F{Nível de acesso}
+
+  F -->|Visualizar| G([Exibe dados])
+  F -->|Editar| H[Salva alterações no sistema]
+
+  H --> I[Dispara atualização em tempo real]
+  I --> J([Interface atualizada])
+
+  J --> D
+```
 
 ---
 
@@ -133,7 +226,7 @@ Operação geral do sistema pelo admin.
 
 ### Descrição
 
-Interação do usuário final.
+Fluxo geral de navegação pública, considerando regras de manutenção, bloqueio de páginas e atualização dos dados exibidos.
 
 ### Etapas
 
@@ -144,6 +237,29 @@ Interação do usuário final.
 
 ---
 
-> Inserir fluxograma público
+```mermaid
+flowchart TD
+  A([Visitante acessa a página inicial]) --> B[Carrega configurações de acesso público]
 
-![Fluxo Público](./assets/fluxo-publico.png)
+  B --> C{Sistema em manutenção?}
+
+  C -->|Sim| D{Usuário é administrador autenticado?}
+  D -->|Não| D1([Exibe tela de manutenção])
+  D -->|Sim| E[Seleciona página]
+
+  C -->|Não| E
+
+  E --> F{Página está bloqueada?}
+
+  F -->|Sim| G{Usuário é administrador autenticado?}
+  G -->|Não| G1([Acesso indisponível])
+  G -->|Sim| H[Exibe conteúdo]
+
+  F -->|Não| H
+
+  H --> I[Consulta dados do sistema]
+  I --> J[Dispara atualização em tempo real]
+
+  J --> K([Página pública exibida])
+  J --> L([Presença de usuário registrada])
+```
