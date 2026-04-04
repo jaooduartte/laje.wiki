@@ -1,22 +1,20 @@
-# Funcionalidades do Sistema
- 
 ## Área Pública
- 
+
 ### Home
- 
+
 Porta de entrada do sistema. Apresenta a navegação principal e respeita integralmente as regras de acesso público configuradas pelo admin.
- 
+
 - Exibe links de navegação para Ao Vivo, Campeonatos, Agenda, Calendário da Liga e painel administrativo.
 - Páginas bloqueadas por manutenção aparecem com links desabilitados e indicação visual do estado para visitantes não autenticados.
 - Administradores autenticados visualizam todos os links ativos, independentemente do bloqueio configurado.
 - Indica o estado de sessão do usuário no cabeçalho.
- 
+
 ---
- 
+
 ### Ao Vivo
- 
+
 Principal vitrine operacional do sistema durante a realização de partidas. Agrega em um único lugar o que está acontecendo no campeonato em tempo real.
- 
+
 - Destaca o campeonato com status ativo como contexto padrão da visualização.
 - Lista jogos segmentados por status: ao vivo, em breve e finalizados.
 - Exibe classificação associada ao campeonato e contexto esportivo selecionado.
@@ -25,13 +23,13 @@ Principal vitrine operacional do sistema durante a realização de partidas. Agr
 - Permite filtrar a classificação por esporte e naipe.
 - Atualiza jogos, placar e classificação em tempo real sem necessidade de recarregar a página.
 - Exibe contagem de visitantes online quando a funcionalidade de presença estiver ativa.
- 
+
 ---
- 
+
 ### Campeonatos
- 
+
 Visão institucional e histórica de cada campeonato. Permite acompanhar a edição vigente e consultar temporadas anteriores.
- 
+
 - Permite selecionar campeonato e navegar entre temporadas por ano.
 - Exibe classificação segmentada por modalidade, naipe e divisão conforme o campeonato.
 - Exibe chaveamento completo (fase de grupos e mata-mata) com times, resultados e vencedores por temporada.
@@ -39,105 +37,105 @@ Visão institucional e histórica de cada campeonato. Permite acompanhar a ediç
 - Permite filtrar resultados e classificação por time ou atlética.
 - Permite filtrar por grupo quando o campeonato tiver fase de grupos.
 - Exibe informações de campeão e vice quando disponíveis para a temporada selecionada.
- 
+
 ---
- 
+
 ### Agenda
- 
+
 Organiza os jogos do calendário competitivo para facilitar o planejamento do público e da operação.
- 
+
 - Lista todos os jogos agendados organizados por data.
 - Exibe para cada jogo: campeonato, modalidade, naipe, divisão, times, local, quadra, horário previsto e placar quando disponível.
 - Permite filtrar por campeonato, time, modalidade e grupo.
 - Considera a divisão dos times quando o campeonato utiliza divisões.
- 
+
 ---
- 
+
 ### Calendário da Liga
- 
+
 Agenda institucional da liga que vai além dos jogos, reunindo todos os eventos relevantes do calendário.
- 
+
 - Exibe eventos da liga organizados por mês e ano.
 - Mostra para cada evento: nome, tipo, data, local e atléticas organizadoras quando houver.
 - Permite filtrar por atlética organizadora e por tipo de evento.
 - Permite pesquisa textual por nome de evento.
 - Integra feriados e pontos facultativos quando disponíveis no calendário.
 - Permite focar em eventos da liga, feriados ou exibir ambos simultaneamente.
- 
+
 ---
- 
-## Login e Acesso Administrativo
- 
-### Login
- 
+
+## Acesso ao Sistema
+
+### Entrada e Autenticação
+
 Fluxo de autenticação em duas etapas que resolve o estado do usuário antes de solicitar credenciais.
- 
-- O usuário informa o identificador de login (e-mail ou usuário).
+
+- O usuário informa o identificador de acesso (e-mail ou usuário).
 - O sistema consulta o estado do usuário e determina o fluxo adequado.
 - Se o usuário não for encontrado, exibe mensagem de erro sem revelar detalhes de segurança.
 - Se a senha estiver ativa, solicita a senha e autentica via Supabase Auth.
 - Se a senha estiver pendente (primeiro acesso), abre o fluxo de criação de senha com confirmação antes de autenticar.
-- Após autenticação bem-sucedida, o sistema valida no backend se o usuário tem permissão real de acesso ao painel.
+- Após autenticação bem-sucedida, o sistema valida no servidor se o usuário tem permissão real de acesso ao painel.
 - Usuários autenticados sem perfil adequado são bloqueados e redirecionados com mensagem de acesso negado.
-- O logout encerra a sessão e limpa os dados do usuário no cliente.
- 
+- O encerramento de sessão limpa os dados do usuário na interface.
+
 ### Controle de Acesso
- 
-- O painel administrativo é acessível apenas a usuários autenticados com permissão de acesso confirmada pelo backend.
-- Cada usuário tem um perfil que define quais abas do admin são visíveis e com qual nível de acesso: nenhum, visualizar ou editar.
+
+- O painel administrativo é acessível apenas a usuários autenticados com permissão de acesso confirmada pelo servidor.
+- Cada usuário tem um perfil que define quais abas do painel são visíveis e com qual nível de acesso: nenhum, visualizar ou editar.
 - Apenas abas com nível de acesso diferente de "nenhum" aparecem na interface do usuário.
 - Operações de edição (salvar, excluir, alterar status) são restritas a usuários com nível de edição na aba correspondente.
-- O contexto de permissões é resolvido no backend a cada sessão e não pode ser manipulado pelo frontend.
- 
+- O contexto de permissões é resolvido no servidor a cada sessão e não pode ser manipulado pela interface.
+
 ---
- 
+
 ## Painel Administrativo
- 
+
 ### Jogos
- 
+
 Gerenciamento completo das partidas do calendário competitivo.
- 
+
 - Cadastro, edição e exclusão de jogos com seleção de campeonato, temporada, modalidade, naipe e divisão.
 - Definição dos times mandante e visitante com validação de existência no sistema.
 - Configuração de local, quadra, data/hora de início e término previstos.
 - Controle de status da partida: agendado, ao vivo ou finalizado.
 - Integração automática com o chaveamento: jogos associados à fase de grupos ou mata-mata refletem resultados na estrutura da chave.
-- Impacto automático na classificação ao finalizar ou excluir uma partida, com recalculação dos standings afetados.
+- Impacto automático na classificação ao finalizar ou excluir uma partida, com recalculação das tabelas de classificação afetadas.
 - Suporte à geração de agenda com validação de conflitos de horário, local e quadra, com mensagens de conflito apresentadas ao administrador.
- 
+
 ---
- 
+
 ### Controle ao Vivo
- 
+
 Operação em tempo real das partidas. Destinado a operadores de mesa e administradores com permissão de edição na aba.
- 
+
 - Lista partidas agendadas e ao vivo do campeonato selecionado.
 - Permite iniciar uma partida, alterando o status para ao vivo.
 - Atualização de placar por pontos para modalidades que utilizam essa regra.
 - Atualização de sets e parciais para modalidades que utilizam sets como critério de resultado.
 - Registro de cartões amarelos e vermelhos por time quando a modalidade suporta.
-- Alterações são salvas automaticamente com debounce, sem necessidade de confirmação manual a cada ação.
+- Alterações são salvas automaticamente com intervalo de espera, sem necessidade de confirmação manual a cada ação.
 - Encerramento da partida com atualização de status para finalizado, disparando recalculo de classificação e progressão no chaveamento.
 - Atualizações propagadas em tempo real para as páginas públicas e para outros clientes conectados ao painel.
 - Usuários sem permissão de edição na aba de controle só visualizam, sem acesso às ações de operação.
- 
+
 ---
- 
+
 ### Atléticas / Times
- 
+
 Base de participantes do sistema. Usada em jogos, chaveamento e eventos da liga.
- 
+
 - Cadastro, edição e exclusão de atléticas e times com nome e cidade.
 - Definição de divisão quando o campeonato utiliza divisões (principal, acesso ou sem divisão).
 - Times cadastrados ficam disponíveis para seleção na criação de jogos e na configuração de chaveamento.
 - Suporte a times criados exclusivamente para fins de eventos da liga, sem participação em jogos.
- 
+
 ---
- 
+
 ### Modalidades / Esportes
- 
+
 Configuração das regras esportivas que impactam diretamente a operação de partidas e o cálculo de classificação.
- 
+
 - Cadastro e manutenção de modalidades com nome e configuração por campeonato.
 - Definição do modo de naipe: masculino, feminino, misto ou combinação.
 - Configuração da regra de resultado: por pontos (gols) ou por sets.
@@ -146,91 +144,91 @@ Configuração das regras esportivas que impactam diretamente a operação de pa
 - Definição de pontuação por resultado: pontos por vitória, empate e derrota.
 - Configuração da ordem de critérios de desempate (pontos, saldo, gols pró, confronto direto, cartões, etc.).
 - Definição de duração padrão de partida para uso na geração de agenda.
-- As regras configuradas afetam diretamente a exibição na tela de controle ao vivo, o cálculo de standings e a ordenação da classificação.
- 
+- As regras configuradas afetam diretamente a exibição na tela de controle ao vivo, o cálculo de classificação e a ordenação da tabela.
+
 ---
- 
+
 ### Eventos da Liga
- 
+
 Alimenta o Calendário da Liga com a agenda institucional além dos campeonatos.
- 
+
 - Cadastro, edição e exclusão de eventos com nome, data, local e tipo de evento.
 - Definição do tipo de organizador (atlética, liga, externo, etc.).
 - Associação de uma ou mais atléticas como organizadoras do evento.
 - Eventos aparecem automaticamente no Calendário da Liga em ordem cronológica após o cadastro.
 - Suporte a eventos recorrentes e pontos institucionais da liga.
- 
+
 ---
- 
+
 ### Usuários
- 
+
 Gestão dos usuários administrativos e controle fino de quem acessa o quê no painel.
- 
-- Listagem de usuários com nome, identificador de login, perfil, status da senha (pendente ou ativo) e data do último acesso.
-- Criação de usuários com identificador, nome, perfil e senha opcional; usuários criados sem senha passam pelo fluxo de primeiro acesso no login.
-- Edição de nome e identificador de login de qualquer usuário.
+
+- Listagem de usuários com nome, identificador de acesso, perfil, status da senha (pendente ou ativo) e data do último acesso.
+- Criação de usuários com identificador, nome, perfil e senha opcional; usuários criados sem senha passam pelo fluxo de primeiro acesso.
+- Edição de nome e identificador de acesso de qualquer usuário.
 - Redefinição de senha com possibilidade de marcar como pendente para forçar novo fluxo de primeiro acesso.
 - Associação de perfis de sistema (admin, mesa, eventos) ou perfis customizados.
 - Criação e edição de perfis customizados com configuração de nível de acesso por aba (nenhum, visualizar, editar).
 - Restrições de edição para perfis críticos de sistema (ex.: não é possível rebaixar o próprio perfil de admin).
- 
+
 ---
- 
+
 ### Minha Conta
- 
+
 Permite que o usuário logado gerencie os próprios dados de acesso sem depender da área de usuários.
- 
-- Exibição dos dados da conta autenticada: nome e identificador de login.
-- Edição de nome e identificador de login.
+
+- Exibição dos dados da conta autenticada: nome e identificador de acesso.
+- Edição de nome e identificador de acesso.
 - Troca de senha com validação de confirmação.
- 
+
 ---
- 
+
 ### Logs
- 
+
 Auditoria centralizada das ações administrativas realizadas no sistema.
- 
+
 - Registro automático de criação, edição e exclusão de jogos, times, modalidades, campeonatos, eventos da liga, usuários e configurações de acesso.
-- Rastreio de eventos de login, logout e alteração de senha.
-- Cada registro contém: tipo de ação, recurso afetado, identificador do registro, dados anteriores e novos, usuário responsável e timestamp.
+- Rastreio de eventos de acesso, encerramento de sessão e alteração de senha.
+- Cada registro contém: tipo de ação, recurso afetado, identificador do registro, dados anteriores e novos, usuário responsável e data/hora da ocorrência.
 - Para partidas, exibe o placar anterior e o novo quando houver alteração.
 - Filtros por usuário/ator, tipo de ação, recurso e período.
- 
+
 ---
- 
+
 ### Configurações
- 
+
 Controle centralizado da visibilidade pública do sistema. Permite ativar janelas de manutenção sem afetar o acesso administrativo.
- 
+
 - Habilitação e desabilitação do bloqueio global de acesso público ao site.
 - Bloqueio individual por página pública: Ao Vivo, Campeonatos, Agenda e Calendário da Liga.
 - Edição da mensagem de manutenção exibida para visitantes quando uma página estiver bloqueada.
 - Administradores autenticados continuam acessando todas as páginas públicas mesmo com bloqueio ativo.
 - Restrita a usuários com permissão de edição na aba de Configurações.
- 
+
 ---
- 
+
 ### Status do Campeonato
- 
+
 Controle do ciclo de vida de cada campeonato, com impacto direto sobre operação e visibilidade.
- 
+
 - Alteração de status entre: planejamento, em breve, em andamento e encerrado.
 - O status controla quais campeonatos aparecem como ativos nas páginas públicas e no contexto padrão das operações.
 - Campeonatos em andamento são priorizados na página Ao Vivo e no contexto padrão do painel.
 - A transição para encerrado indica que o campeonato não recebe mais alterações operacionais.
 - Relacionado à geração de chaveamento e jogos, pois operações de criação de estrutura dependem do estado do campeonato.
- 
+
 ---
- 
+
 ## Capacidades Transversais do Sistema
- 
+
 Funcionalidades que atravessam múltiplas páginas e módulos, sustentando a operação do sistema como um todo.
- 
-- **Atualização em tempo real** — jogos, standings, chaveamento, campeonatos e eventos da liga propagam alterações automaticamente para todos os clientes conectados sem necessidade de recarregar a página.
+
+- **Atualização em tempo real** — jogos, tabelas de classificação, chaveamento, campeonatos e eventos da liga propagam alterações automaticamente para todos os clientes conectados sem necessidade de recarregar a página.
 - **Controle de permissões por perfil e aba** — cada usuário admin acessa apenas o que seu perfil permite, com distinção entre visualizar e editar em cada módulo.
 - **Histórico por temporada** — classificações, chaveamento e jogos são mantidos por temporada e campeonato, permitindo consulta histórica sem interferir nos dados da edição vigente.
 - **Fase de grupos e mata-mata integrados** — a chave de um campeonato conecta automaticamente resultados da fase de grupos ao chaveamento eliminatório, com progressão automática de times conforme os resultados.
-- **Filtros por contexto** — queries e assinaturas são sempre filtradas por campeonato, temporada, modalidade, naipe, divisão, time ou grupo conforme o contexto ativo, evitando carregamento de dados desnecessários.
+- **Filtros por contexto** — consultas e assinaturas são sempre filtradas por campeonato, temporada, modalidade, naipe, divisão, time ou grupo conforme o contexto ativo, evitando carregamento de dados desnecessários.
 - **Regras por modalidade** — pontuação, sets, cartões e critérios de desempate são configurados por esporte e aplicados automaticamente na operação de partidas e no cálculo de classificação.
 - **Integração entre operação e exibição** — ações realizadas no painel (iniciar jogo, atualizar placar, encerrar partida) refletem imediatamente nas páginas públicas sem intervenção adicional.
 - **Presença de visitantes online** — a contagem de visitantes conectados pode ser exibida em áreas configuradas, como a página Ao Vivo.
