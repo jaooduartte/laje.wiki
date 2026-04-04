@@ -1,9 +1,3 @@
-# Histórias de Usuário — Fluxos Principais
-
-Revisão das histórias centrais do sistema com critérios de aceite aderentes ao comportamento real do app.
-
----
-
 ## Autenticação
 
 ### Acesso administrativo
