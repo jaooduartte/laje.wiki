@@ -1,5 +1,3 @@
-# Modelagem de Dados
-
 ## Visão Geral
 
 A modelagem de dados do LAJE é relacional e orientada ao domínio esportivo. Os dados sustentam tanto a operação administrativa quanto a experiência pública, cobrindo campeonatos, jogos, classificação, chaveamento, eventos da liga, usuários e configurações.
@@ -30,10 +28,10 @@ flowchart TD
   U([Usuário / Torcedor])
   A([Administrador / Operador])
 
-  subgraph Vercel
-    FE[Frontend LAJE\nReact 18 + Vite]
-    CLIENT[Cliente Supabase\nSDK]
-  end
+ subgraph Cliente
+  FE[Frontend LAJE\nReact 18 + Vite]
+  CLIENT[Cliente Supabase\nSDK]
+ end
 
   subgraph Supabase
     AUTH[Supabase Auth\nIdentidade e sessões]
@@ -60,7 +58,7 @@ flowchart TD
   CLIENT --> FE
 ```
 
-> O Postgres é a fonte de persistência de todas as entidades de domínio. RPCs executam operações de alta consistência diretamente no banco. O Realtime propaga alterações para os clientes sem polling.
+> O Postgres é a fonte principal de persistência das entidades de domínio. RPCs executam operações de alta consistência diretamente no banco. O Realtime propaga alterações para os clientes sem polling.
 
 ---
 
@@ -68,40 +66,36 @@ flowchart TD
 
 ```mermaid
 erDiagram
+  championships ||--o{ championship_sports : "configura"
   championships ||--o{ matches : "possui"
-  championships ||--o{ championship_sports : "configurado em"
+  championships ||--o{ standings : "contextualiza"
   championships ||--o{ championship_bracket_editions : "possui"
-  championships ||--o{ league_events : "contexto institucional"
 
-  sports ||--o{ championship_sports : "configurado em"
-  championship_sports ||--o{ matches : "associa"
-  championship_sports ||--o{ standings : "gera classificação"
-  championship_sports ||--o{ championship_bracket_groups : "organiza"
+  sports ||--o{ championship_sports : "participa"
+  sports ||--o{ matches : "classifica"
+  sports ||--o{ standings : "segmenta"
 
-  teams ||--o{ matches : "participa como mandante"
-  teams ||--o{ matches : "participa como visitante"
-  teams ||--o{ standings : "compõe classificação"
-  teams ||--o{ league_event_organizers : "organiza evento"
+  teams ||--o{ matches : "mandante e visitante"
+  teams ||--o{ standings : "compõe"
+  teams ||--o{ league_event_organizer_teams : "organiza"
 
-  matches ||--o{ standings : "alimenta classificação"
-  matches ||--o{ championship_bracket_matches : "vinculado a"
+  matches ||--o{ match_sets : "possui"
+  matches ||--o{ championship_bracket_matches : "vincula"
 
   championship_bracket_editions ||--o{ championship_bracket_groups : "contém"
-  championship_bracket_groups ||--o{ championship_bracket_matches : "contém"
+  championship_bracket_editions ||--o{ championship_bracket_matches : "contém"
 
-  league_events ||--o{ league_event_organizers : "possui"
+  league_events ||--o{ league_event_organizer_teams : "possui"
 
-  user_profiles ||--o{ user_roles : "possui"
-  user_roles }o--|| role_permissions : "define acesso"
-
-  admin_action_logs }o--|| user_profiles : "registra ator"
-
-  public_access_settings ||--o{ championships : "afeta visibilidade"
+  admin_profiles ||--o{ admin_profile_permissions : "define permissões"
+  admin_profiles ||--o{ admin_user_profiles : "atribui perfil"
 ```
 
 ---
 
 ## Entidades Principais
+
+> Nesta página, alguns nomes de entidades e campos são apresentados em linguagem funcional para facilitar leitura. Quando necessário, os nomes reais do schema são citados explicitamente.
 
 ### Campeonato
 
@@ -118,7 +112,7 @@ O status do campeonato controla quais operações estão disponíveis e quais ed
 
 ### Modalidade / Esporte
 
-Define as regras que governam a operação de partidas e o cálculo de classificação.
+A modalidade representa a base esportiva do sistema e influencia diretamente a operação das partidas e o cálculo da classificação.
 
 - `sports` representa a modalidade base do sistema, com identidade própria e uso transversal entre campeonatos.
 - Regras operacionais e competitivas por contexto, como pontuação, critérios de desempate, suporte a cartões ou parciais, podem ser definidas na associação entre campeonato e modalidade.
@@ -139,12 +133,12 @@ Base de participantes do sistema. Usada em jogos, chaveamento e eventos.
 
 Entidade operacional central. Conecta campeonato, modalidade, times, local e resultado.
 
-- `championship_id`, `season_year`, `sport_id`, `gender`
+- `championship_id`, `season_year`, `sport_id`, `naipe`
 - `home_team_id`, `away_team_id`
-- `location`, `court`, `scheduled_at`, `started_at`, `finished_at`
+- `location`, `court_name`, `scheduled_date`, `start_time`, `end_time`
 - `status` — agendado, ao vivo, finalizado
 - `home_score`, `away_score`
-- Sets e cartões em tabelas associadas quando a modalidade exige.
+- Sets e cartões podem ser registrados em estruturas associadas quando a modalidade exige.
 
 ---
 
@@ -152,12 +146,13 @@ Entidade operacional central. Conecta campeonato, modalidade, times, local e res
 
 Entidade **derivada**. Calculada automaticamente a partir dos jogos concluídos — não é inserida ou editada manualmente.
 
-- `championship_id`, `season_year`, `sport_id`, `gender`, `team_id`
-- `wins`, `draws`, `losses`
-- `goals_for`, `goals_against`, `goal_difference`
+- `championship_id`, `season_year`, `sport_id`, `naipe`, `team_id`
+- `played`, `wins`, `draws`, `losses`
+- `goals_for`, `goals_against`, `goal_diff`
 - `points`, `yellow_cards`, `red_cards`
 
 Recalculada ao finalizar ou excluir partidas. A ordenação aplica os critérios de desempate configurados no esporte.
+
 A classificação não deve ser tratada como cadastro manual. Seu estado válido depende exclusivamente dos resultados persistidos e das regras aplicadas no domínio.
 
 ---
@@ -178,9 +173,10 @@ A fase de grupos é gerada pelo assistente de chaveamento. O mata-mata é gerado
 
 Controla quem acessa o painel e com qual nível de permissão.
 
-- `user_profiles` — nome, identificador de acesso, status da senha (pendente ou ativo), último acesso
-- `user_roles` — perfil associado ao usuário (admin, mesa, eventos ou customizado)
-- `role_permissions` — nível de acesso por aba (nenhum, visualizar, editar)
+- `admin_profiles` — perfis administrativos disponíveis no sistema
+- `admin_profile_permissions` — nível de acesso por aba e funcionalidade
+- `admin_user_profiles` — associação entre usuário administrativo e perfil
+- `user_roles` — papéis globais utilizados no controle de acesso
 
 Perfis e permissões definem o nível de acesso ao painel e podem incluir restrições adicionais de edição conforme as regras de segurança implementadas no sistema.
 
@@ -188,12 +184,14 @@ Perfis e permissões definem o nível de acesso ao painel e podem incluir restri
 
 ### Evento da Liga
 
-Representa eventos institucionais da liga além dos jogos (festivais, reuniões, pontos facultativos).
+Representa eventos institucionais da liga além dos jogos.
 
 - `name`, `event_type`, `organizer_type`, `date`, `location`
-- `league_event_organizers` — times associados como organizadores do evento
+- `league_event_organizer_teams` — times associados como organizadores do evento
 
 Alimenta diretamente o Calendário da Liga.
+
+Feriados e datas especiais podem ser tratados em estruturas específicas de calendário, separadas da entidade de eventos da liga.
 
 ---
 
@@ -201,6 +199,7 @@ Alimenta diretamente o Calendário da Liga.
 
 Entidade de **configuração operacional**. Controla a visibilidade do sistema para visitantes.
 
+- `public_page_access_settings` — estrutura responsável por controlar bloqueios globais e por página
 - `global_block` — bloqueia todo o acesso público
 - `block_live`, `block_championships`, `block_agenda`, `block_calendar` — bloqueio por página
 - `maintenance_message` — mensagem exibida quando uma página está bloqueada
@@ -216,7 +215,7 @@ Entidade de **auditoria**. Registra ações relevantes realizadas no painel.
 - `action_type` — criação, edição, exclusão, acesso, alteração de senha, etc.
 - `resource_type`, `resource_id` — recurso afetado
 - `previous_data`, `new_data` — quando aplicável, registram o estado anterior e o estado resultante da operação
-- `actor_id` — referência ao usuário responsável
+- `actor_user_id` — referência ao usuário autenticado responsável pela ação
 - `created_at`
 
 ---
@@ -228,7 +227,7 @@ Entidade de **auditoria**. Registra ações relevantes realizadas no painel.
 - **Jogos** referenciam campeonato, ano de temporada, modalidade e dois times. O resultado dos jogos impacta diretamente a classificação.
 - A **classificação** é derivada dos jogos concluídos. Não existe como entidade autônoma — depende integralmente do estado das partidas.
 - O **bracket** depende da edição do campeonato. A fase de grupos gera confrontos; o mata-mata é gerado a partir da classificação dos grupos, com progressão automática.
-- **Eventos da liga** são independentes dos jogos, mas compartilham o contexto institucional do campeonato.
+- **Eventos da liga** são independentes dos jogos e da estrutura de campeonatos, embora compartilhem o contexto institucional da liga.
 - **Perfis e permissões** regulam o acesso ao painel. Cada usuário tem um perfil que define visibilidade e capacidade de edição por aba.
 - **Logs administrativos** rastreiam alterações em todos os recursos críticos, com referência ao ator e ao estado anterior e posterior.
 
@@ -251,7 +250,7 @@ Dados derivados não devem ser tratados como cadastro manual. A integridade dess
 - As regras da modalidade (pontuação, parciais, cartões) influenciam o que pode ser registrado em uma partida e como a classificação é calculada.
 - A classificação deve refletir o estado persistido das partidas — atualizações manuais diretas na tabela não são o mecanismo esperado.
 - A progressão da chave no mata-mata depende dos confrontos anteriores. Confrontos não concluídos bloqueiam a progressão.
-- Permissões administrativas dependem de perfil associado ao usuário e são validadas no servidor a cada sessão.
+- Permissões administrativas dependem do perfil associado ao usuário administrativo e são validadas no servidor a cada sessão.
 - As configurações de acesso público afetam a disponibilidade das páginas para visitantes não autenticados.
 
 ---
@@ -261,8 +260,6 @@ Dados derivados não devem ser tratados como cadastro manual. A integridade dess
 O schema do banco é versionado por migrations em `supabase/migrations`. Cada alteração estrutural — criação de tabelas, colunas, funções ou políticas RLS — é registrada como um arquivo de migração sequencial.
 
 A evolução do banco acompanha a evolução funcional do sistema. Quando entidades centrais mudarem, os diagramas ER e a documentação de arquitetura devem ser revisados para permanecerem alinhados com o estado real do código.
-
----
 
 ---
 
