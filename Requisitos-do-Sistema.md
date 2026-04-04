@@ -201,4 +201,4 @@ Requisitos normativos e institucionais, como critérios disciplinares e regras e
 
 ---
 
-*Complementar a esta página: [Funcionalidades do Sistema](./Funcionalidades-do-Sistema) · [Regras do Sistema](./Regras-do-Sistema) · [Arquitetura do Sistema](./Arquitetura-do-Sistema)*
+*Complementar a esta página: [Funcionalidades do Sistema](./Funcionalidades-do-Sistema) · [Regras do Sistema](./Regras-do-Sistema) · [Arquitetura do Sistema](./Arquitetura)*

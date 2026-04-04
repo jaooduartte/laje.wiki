@@ -168,4 +168,4 @@ Configurações de modalidade, pontuação e critérios de desempate são o pont
 
 ---
 
-Complementar a esta página: *Complementar a esta página: [Requisitos Funcionais e Não Funcionais](./Requisitos-Funcionais-e-Nao-Funcionais) · [Funcionalidades do Sistema](./Funcionalidades-do-Sistema)*
+*Complementar a esta página: [Requisitos Funcionais e Não Funcionais](./Requisitos-do-Sistema) · [Funcionalidades do Sistema](./Funcionalidades-do-Sistema)*

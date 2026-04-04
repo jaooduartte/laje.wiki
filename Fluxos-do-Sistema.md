@@ -15,14 +15,17 @@ Eles conectam:
 
 ### Descrição
 
-Processo de autenticação de usuário administrativo.
+Processo de autenticação e validação de acesso administrativo, começando pela resolução do estado da conta e terminando na checagem de permissão no painel.
 
 ### Etapas
 
 1. Usuário acessa tela de login
-2. Informa identificador e senha
-3. Sistema valida credenciais
-4. Redireciona para painel admin
+2. Informa identificador
+3. Sistema resolve o estado da conta
+4. Se a senha estiver ativa, informa senha e autentica
+5. Se a senha estiver pendente, define nova senha
+6. Sistema valida a permissão de acesso ao painel
+7. Redireciona para o painel admin
 
 ---
 

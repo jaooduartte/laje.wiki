@@ -9,8 +9,8 @@ Esta Wiki é a **fonte principal de documentação do projeto**. Qualquer pessoa
 ## Objetivo do sistema
  
 O sistema centraliza em um único ambiente:
- 
-- gestão de campeonatos, edições e modalidades
+
+- gestão de campeonatos, suas edições e modalidades
 - cadastro e acompanhamento de jogos
 - controle ao vivo das partidas
 - classificação automática e chaveamento
