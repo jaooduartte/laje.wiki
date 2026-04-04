@@ -11,6 +11,7 @@ Antes de rodar o projeto localmente, é necessário ter instalado:
 - **Node.js 18+**
 - **npm 9+**
 - **Projeto Supabase configurado**
+- **Supabase CLI** (necessário para vincular o projeto e aplicar migrations)
 
 ---
 
@@ -167,6 +168,9 @@ As principais entidades do sistema são:
 - **standings** — classificação consolidada
 - **league_events** — eventos públicos da liga
 - **user_roles** — papéis administrativos
+- **admin_profiles** — perfis administrativos
+- **admin_profile_permissions** — permissões por aba
+- **admin_user_profiles** — vínculo entre usuário administrativo e perfil
 
 ---
 
@@ -177,6 +181,24 @@ Algumas rotinas importantes do banco:
 - **public.validate_match_conflict()** — valida conflitos de confronto, horário e local
 - **public.update_standings_on_finish()** — atualiza classificação ao encerrar jogo
 - **public.is_admin()** — controla autorização de acesso administrativo via RLS
+
+---
+
+## RPCs e funções relevantes
+
+Além de funções de integridade e triggers, o sistema depende de RPCs importantes para autenticação, permissões, chaveamento e configurações públicas:
+
+- `can_access_admin_panel()`
+- `resolve_admin_login_state(...)`
+- `complete_admin_user_password_setup(...)`
+- `get_public_access_settings()`
+- `set_public_access_settings(...)`
+- `generate_championship_bracket_groups(...)`
+- `preview_championship_bracket_groups(...)`
+- `generate_championship_knockout(...)`
+- `get_championship_bracket_view(...)`
+- `save_match_sets(...)`
+- `get_match_sets(...)`
 
 ---
 
