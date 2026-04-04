@@ -2,73 +2,203 @@
 
 ## Requisitos Funcionais
 
-### Autenticação
+### Autenticação e acesso administrativo
 
-- Login com identificador e senha
-- Primeiro acesso com definição de senha
-- Logout com encerramento de sessão
+- O sistema solicita o identificador de acesso antes da senha, resolvendo o estado da conta antes de prosseguir.
+- Se a senha estiver ativa, o usuário é direcionado para a etapa de senha e autenticado via Supabase Auth.
+- Se a senha estiver pendente, o sistema abre o fluxo de criação de senha com confirmação antes de autenticar.
+- Após autenticação, o sistema valida no servidor se o usuário possui permissão real de acesso ao painel.
+- Usuários autenticados sem permissão de painel são bloqueados e redirecionados com mensagem de acesso negado.
+- O encerramento de sessão invalida a sessão ativa e limpa os dados do usuário na interface.
+- Cada acesso bem-sucedido ao painel é registrado para fins de auditoria.
+
+---
+
+### Acesso público e disponibilidade
+
+- O sistema permite bloquear o acesso público globalmente, impedindo visitantes de acessar qualquer página pública.
+- O bloqueio pode ser aplicado individualmente por página: Ao Vivo, Campeonatos, Agenda e Calendário da Liga.
+- Quando uma página está bloqueada, visitantes não autenticados visualizam uma mensagem de manutenção configurável.
+- Administradores autenticados contornam qualquer bloqueio e acessam normalmente as páginas públicas.
+- Na página inicial, links para páginas bloqueadas aparecem desabilitados com indicação visual de manutenção para visitantes não autenticados.
+
+---
+
+### Páginas públicas
+
+**Home**
+- Exibe links de navegação para Ao Vivo, Campeonatos, Agenda, Calendário da Liga e painel administrativo.
+- Respeita configurações de bloqueio público, desabilitando links de páginas indisponíveis para visitantes.
+
+**Ao Vivo**
+- Destaca como contexto padrão o campeonato priorizado pelo status atual do sistema.
+- Lista jogos segmentados por estado: ao vivo, em breve e finalizados.
+- Exibe a tabela de classificação associada ao campeonato e contexto esportivo selecionado.
+- Exibe a chave do campeonato quando houver fase de mata-mata em andamento.
+- Permite filtrar jogos por modalidade.
+- Permite filtrar a classificação por esporte e naipe.
+- Atualiza jogos, placar e classificação em tempo real sem recarregamento da página.
+- Pode exibir informações de presença online em contextos monitorados pelo sistema.
+
+**Campeonatos**
+- Permite selecionar campeonato e navegar entre temporadas por ano.
+- Exibe tabela de classificação segmentada por modalidade, naipe e divisão.
+- Exibe chave completa (fase de grupos e mata-mata) com times, resultados e vencedores.
+- Lista próximos jogos e resultados de jogos realizados, com filtro por time ou atlética.
+- Permite filtrar por grupo quando o campeonato tiver fase de grupos.
+- Exibe informações consolidadas da temporada, como campeão, quando disponíveis.
+
+**Agenda**
+- Lista jogos agendados organizados por data.
+- Exibe para cada jogo: campeonato, modalidade, naipe, divisão, times, local, quadra, horário e placar quando disponível.
+- Permite filtrar por campeonato, time, modalidade e grupo.
+
+**Calendário da Liga**
+- Lista eventos da liga organizados por mês e ano.
+- Exibe para cada evento: nome, tipo, data, local e atléticas organizadoras quando houver.
+- Permite filtrar por atlética organizadora, tipo de evento e pesquisa textual por nome.
 
 ---
 
 ### Jogos
 
-- CRUD completo
-- Controle ao vivo
-- Registro de placar, sets e cartões
+- O sistema permite criar, editar e excluir partidas com campeonato, temporada, modalidade, naipe, divisão, times, local, quadra, data/hora de início e término previstos.
+- O status da partida segue o ciclo: agendado → ao vivo → finalizado.
+- O placar é registrado por pontos ou por parciais conforme a regra da modalidade.
+- Quando a modalidade utiliza parciais, é possível registrar e atualizar cada parcial individualmente.
+- Quando a modalidade suporta cartões, é possível registrar cartões amarelos e vermelhos por time.
+- Ao finalizar uma partida, a tabela de classificação e a progressão na chave são atualizadas automaticamente.
+- Ao excluir uma partida, os dados derivados afetados são reconstruídos.
+- A geração automática de agenda valida conflitos de horário, local e quadra, informando o administrador sobre eventuais conflitos.
 
 ---
 
 ### Classificação
 
-- Atualização automática
-- Regras por modalidade
-- Ordenação com critérios de desempate
+- A tabela de classificação é calculada automaticamente ao finalizar partidas, sem intervenção manual.
+- Ao excluir uma partida, a classificação dos times afetados é reconstruída.
+- A classificação é segmentada por campeonato, temporada, modalidade, naipe e divisão.
+- As regras de pontuação por vitória, empate e derrota seguem a configuração da modalidade.
+- A ordenação aplica a regra de desempate definida para a modalidade no contexto do campeonato.
+- Quando a modalidade suporta cartões, eles são computados nas estatísticas de classificação.
 
 ---
 
-### Chave
+### Chave / Bracket
 
-- Geração automática
-- Suporte a fase de grupos e mata-mata
-- Atualização automática
+- A fase de grupos é gerada por um assistente em etapas: participantes, modalidades, naipes, configuração de grupos, distribuição de times, agenda e revisão.
+- O sistema valida conflitos de horário, local e quadra antes de confirmar a geração.
+- O sistema permite gerar uma prévia da estrutura antes de confirmar.
+- O mata-mata é gerado a partir da classificação dos grupos conforme a configuração da chave.
+- A geração do mata-mata exige que empates pendentes de resolução sejam resolvidos antes de prosseguir.
+- A progressão na chave é automática conforme os resultados das partidas são registrados.
+- A chave pode incluir disputa de terceiro lugar ou outras configurações conforme o regulamento do campeonato.
+- A visualização da chave é atualizada em tempo real quando resultados ou estrutura são alterados.
 
 ---
 
-### Admin
+### Modalidades, times e campeonatos
 
-- Controle por permissões
-- Abas por módulo
-- Perfis configuráveis
+- Modalidades são configuradas por campeonato em `championship_sports`, com regras de resultado, pontuação, desempate, cartões e duração padrão de partida.
+- A configuração da modalidade afeta diretamente a operação ao vivo, o cálculo de classificação e a exibição pública.
+- Times e atléticas podem ser cadastrados, editados e excluídos com nome, cidade e divisão.
+- Times podem ser criados exclusivamente para uso em eventos da liga, sem participação em jogos.
+- Campeonatos possuem ciclo de vida controlado por status: planejamento, em breve, em andamento e encerrado.
+- O sistema mantém a temporada corrente do campeonato, permitindo histórico por ano sem duplicar entidades.
+
+---
+
+### Eventos da liga
+
+- O sistema permite criar, editar e excluir eventos com nome, tipo, data, local e tipo de organizador.
+- Eventos podem ser organizados pela LAJE ou por atléticas; quando o evento é organizado por atléticas, o sistema permite múltiplas atléticas vinculadas.
+- Eventos aparecem automaticamente no Calendário da Liga em ordem cronológica após o cadastro.
+
+---
+
+### Administração, usuários e auditoria
+
+- O painel exibe apenas as abas que o perfil do usuário tem permissão de acessar.
+- O nível de acesso por aba é configurável em três graus: nenhum, visualizar ou editar.
+- Operações de criação, edição e exclusão são restritas a usuários com nível de edição na aba correspondente.
+- O sistema permite criar, editar e excluir usuários administrativos com identificador, nome, perfil e senha opcional.
+- Usuários criados sem senha passam pelo fluxo de primeiro acesso no próximo acesso ao sistema.
+- É possível redefinir a senha de um usuário e marcar como pendente para forçar novo fluxo de primeiro acesso.
+- Perfis customizados podem ser criados com configuração de nível de acesso por aba.
+- Perfis críticos de sistema possuem restrições de edição.
+- O painel de registros exibe o histórico de ações administrativas com tipo de ação, recurso, dados anteriores e novos, usuário responsável e data/hora.
+- Os registros podem ser filtrados por tipo de ação, recurso afetado, usuário responsável e período.
+
+---
+
+### Tempo real e presença
+
+- Alterações em partidas ao vivo — placar, parciais, cartões e status — são propagadas em tempo real para as páginas públicas e outros clientes conectados.
+- A tabela de classificação reflete mudanças em tempo real após o encerramento de partidas.
+- A visualização da chave é atualizada em tempo real quando resultados ou estrutura são modificados.
+- Alterações em campeonatos e eventos da liga são propagadas automaticamente para os clientes conectados.
+- O sistema registra presença de visitantes online em contextos monitorados e pode exibir essas informações na interface.
 
 ---
 
 ## Requisitos Não Funcionais
 
-### Arquitetura
+### Arquitetura e qualidade interna
 
-- Separação de camadas
-- Tipagem forte
-- Organização modular
+- O projeto segue organização em camadas, separando páginas por rota, componentes de interface, hooks de domínio, repositórios de acesso a dados e utilitários.
+- Regras críticas de negócio — como geração de chave, validação de acesso e recalculo de classificação — residem em RPCs e funções SQL no banco, próximas aos dados.
+- Todo o código utiliza tipagem estática com TypeScript, com tipos de domínio centralizados.
+- Alterações de schema de banco são versionadas por migrations em `supabase/migrations`.
+- Constantes, enumerações e regras de modalidade são centralizadas em módulos específicos de domínio.
 
 ---
 
 ### Segurança
 
-- Autenticação segura
-- Controle de acesso por roles
-- Auditoria de ações
+- A autenticação é gerenciada pelo Supabase Auth, com senhas armazenadas de forma segura pela plataforma.
+- A autorização ao painel é verificada no servidor após autenticação, via RPC `can_access_admin_panel`.
+- O nível de permissão por aba é resolvido e validado no backend durante o acesso ao painel e não pode ser manipulado pela interface.
+- Tabelas críticas possuem políticas de Row Level Security (RLS) que garantem acesso conforme o perfil do usuário autenticado.
+- Ações administrativas relevantes são registradas em logs com ator, recurso, dados anteriores e novos e data/hora.
 
 ---
 
-### Performance
+### Performance e escalabilidade
 
-- Atualização em tempo real otimizada
-- Debounce em operações críticas
+- Assinaturas de tempo real são escopadas por campeonato e temporada, evitando que clientes recebam eventos de contextos que não estão visualizando.
+- Operações de placar e controle ao vivo aplicam intervalo de espera antes de persistir, reduzindo o volume de escritas durante operação contínua.
+- Consultas e assinaturas são sempre filtradas por campeonato, temporada, modalidade ou naipe conforme o contexto ativo.
+- O build de produção é gerado com Vite, com divisão de código e eliminação de código não utilizado, entregue via CDN da Vercel.
+- Cada página carrega apenas os dados necessários para seu contexto, sem consultas globais de todo o campeonato.
 
 ---
 
-### Usabilidade
+### Usabilidade e experiência
 
-- Feedback visual consistente
-- Interface responsiva
-- Tema claro/escuro automático
+- O sistema fornece feedback visual consistente nas principais operações: estados de carregamento, mensagens de erro compreensíveis e confirmações de ação.
+- Estados vazios são tratados adequadamente em listagens e visualizações de dados.
+- A interface é responsiva e se adapta a diferentes tamanhos de tela.
+- O tema claro/escuro é aplicado automaticamente conforme a preferência do sistema operacional do usuário.
+- A navegação entre páginas públicas e painel administrativo é coerente e reflete o estado de autenticação do usuário.
+- Formulários incluem validação de campos com mensagens claras por campo.
+
+---
+
+### Consistência de dados
+
+- A tabela de classificação e a chave são dados derivados — seu estado correto depende do estado persistido das partidas, não de inserção manual.
+- A integridade relacional é garantida pelo schema do banco: jogos referenciam times, modalidades e campeonatos válidos.
+- Operações administrativas e exibição pública consomem a mesma fonte de dados, garantindo coerência entre o que o operador vê no painel e o que o torcedor vê nas páginas públicas.
+- A progressão da chave e a classificação devem refletir o estado real das partidas concluídas, sem defasagem manual.
+
+---
+
+## Observação
+
+Os requisitos desta página devem permanecer alinhados à implementação real do sistema. Mudanças funcionais relevantes — novas modalidades, alterações no fluxo de chaveamento, novos perfis de acesso — exigem revisão correspondente desta documentação.
+
+Requisitos normativos e institucionais, como critérios disciplinares e regras específicas de regulamentos esportivos, complementam esta página mas nem todos estão automaticamente aplicados pelo sistema. Consulte a página [Regras do Sistema](./Regras-do-Sistema) para a distinção entre regras implementadas e referências normativas.
+
+---
+
+*Complementar a esta página: [Funcionalidades do Sistema](./Funcionalidades-do-Sistema) · [Regras do Sistema](./Regras-do-Sistema) · [Arquitetura do Sistema](./Arquitetura-do-Sistema)*
