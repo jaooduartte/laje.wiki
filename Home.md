@@ -1,173 +1,97 @@
-A **LAJE** é uma plataforma web para gestão administrativa e divulgação pública de campeonatos, jogos, classificações, chaveamentos e calendário da liga.
-
-Esta Wiki é a **fonte principal de documentação do projeto**. O objetivo é permitir que qualquer pessoa entenda o sistema, sua arquitetura, suas regras principais e sua operação sem depender da leitura direta do código-fonte.
-
+# LAJE — Liga das Atléticas de Joinville
+ 
+O **LAJE** é uma plataforma web para gestão administrativa e divulgação pública de campeonatos, jogos, classificações, chaveamentos e calendário da liga.
+ 
+Esta Wiki é a **fonte principal de documentação do projeto**. Qualquer pessoa deve conseguir entender o sistema, sua arquitetura e sua operação sem precisar ler o código-fonte.
+ 
 ---
-
+ 
 ## Objetivo do sistema
-
-O sistema foi desenvolvido para apoiar a operação da **Liga das Atléticas de Joinville**, centralizando em um único ambiente:
-
-- gestão de campeonatos e temporadas
-- organização de modalidades, naipes e divisões
+ 
+O sistema centraliza em um único ambiente:
+ 
+- gestão de campeonatos, edições e modalidades
 - cadastro e acompanhamento de jogos
 - controle ao vivo das partidas
 - classificação automática e chaveamento
-- agenda e calendário da liga
-- painel administrativo com permissões e logs
-
+- agenda e calendário institucional da liga
+- painel administrativo com permissões, logs e configurações
+ 
 ---
-
-## Público-alvo
-
-O sistema atende principalmente os seguintes perfis:
-
-- **Público geral e torcedores**  
-  acompanham jogos, agenda, classificação, campeonatos e calendário da liga.
-
-- **Operadores de mesa / operação de evento**  
-  utilizam o sistema para apoio à condução dos jogos, acompanhamento de fila, representação e controle operacional.
-
-- **Administradores e perfis operacionais**  
-  gerenciam campeonatos, esportes, jogos, eventos, usuários, permissões, status do sistema e configurações gerais.
-
+ 
+## Para quem é esta documentação
+ 
+| Perfil | Por onde começar |
+|--------|-----------------|
+| Quer entender o que o sistema faz | [Funcionalidades do Sistema](https://github.com/jaooduartte/laje/wiki/Funcionalidades-do-Sistema) · [Requisitos do Sistema](https://github.com/jaooduartte/laje/wiki/Requisitos-do-Sistema) |
+| Quer entender a arquitetura técnica | [Arquitetura](https://github.com/jaooduartte/laje/wiki/Arquitetura) · [Modelagem de Dados](https://github.com/jaooduartte/laje/wiki/Modelagem-de-Dados) |
+| Quer rodar ou configurar o projeto | [Setup e Configuração do Ambiente](https://github.com/jaooduartte/laje/wiki/Setup-e-Configura%C3%A7%C3%A3o-do-Ambiente) |
+| Quer manter ou evoluir o sistema | [Fluxos do Sistema](https://github.com/jaooduartte/laje/wiki/Fluxos-do-Sistema) · [Núcleo do Sistema](https://github.com/jaooduartte/laje/wiki/N%C3%BAcleo-do-Sistema) · [Regras Oficiais](https://github.com/jaooduartte/laje/wiki/Regras-Oficiais) |
+ 
 ---
-
-## Principais módulos
-
-### Área pública
-- **Home**
-- **Ao Vivo**
-- **Campeonatos**
-- **Agenda**
-- **Calendário da Liga**
-
-### Painel administrativo
-- **Jogos**
-- **Controle ao Vivo**
-- **Atléticas / Times**
-- **Modalidades / Esportes**
-- **Eventos da Liga**
-- **Logs**
-- **Usuários**
-- **Minha Conta**
-- **Status do Campeonato**
-- **Configurações**
-
+ 
+## Acesso rápido
+ 
+| Página | Descrição |
+|--------|-----------|
+| [Núcleo do Sistema](https://github.com/jaooduartte/laje/wiki/N%C3%BAcleo-do-Sistema) | Estrutura central da aplicação |
+| [Arquitetura](https://github.com/jaooduartte/laje/wiki/Arquitetura) | Stack, camadas e diagrama geral |
+| [Modelagem de Dados](https://github.com/jaooduartte/laje/wiki/Modelagem-de-Dados) | Entidades, relacionamentos e dados derivados |
+| [Fluxos do Sistema](https://github.com/jaooduartte/laje/wiki/Fluxos-do-Sistema) | Fluxogramas dos principais fluxos operacionais |
+| [Funcionalidades do Sistema](https://github.com/jaooduartte/laje/wiki/Funcionalidades-do-Sistema) | O que cada módulo e página fazem |
+| [Requisitos do Sistema](https://github.com/jaooduartte/laje/wiki/Requisitos-do-Sistema) | Requisitos funcionais e não funcionais |
+| [Histórias de Usuário](https://github.com/jaooduartte/laje/wiki/Hist%C3%B3rias-de-Usu%C3%A1rio) | Histórias e critérios de aceite por épico |
+| [Regras Oficiais](https://github.com/jaooduartte/laje/wiki/Regras-Oficiais) | Regras institucionais e esportivas que impactam o sistema |
+| [Setup e Configuração do Ambiente](https://github.com/jaooduartte/laje/wiki/Setup-e-Configura%C3%A7%C3%A3o-do-Ambiente) | Como rodar e configurar o projeto localmente |
+ 
 ---
-
-## Campeonatos atualmente suportados
-
-Atualmente o sistema suporta os seguintes campeonatos/eventos:
-
-- **CLV**
-- **Society**
-- **Interlaje**
-
----
-
-## Tecnologias principais
-
-A solução foi construída com a seguinte base tecnológica:
-
-- **React 18**
-- **TypeScript**
-- **Vite**
-- **Tailwind CSS**
-- **shadcn/ui**
-- **Supabase**
-- **React Query**
-- **Vercel**
-
----
-
+ 
 ## Estrutura da documentação
-
-A Wiki está organizada por contexto, para facilitar navegação, manutenção e onboarding técnico.
-
+ 
 ### Núcleo do sistema
-Documentação estrutural e conceitual do sistema:
-
-- [Núcleo do sistema](https://github.com/jaooduartte/laje/wiki/N%C3%BAcleo-do-sistema)
+Documentação estrutural, arquitetural e conceitual do sistema.
+ 
+- [Núcleo do Sistema](https://github.com/jaooduartte/laje/wiki/N%C3%BAcleo-do-Sistema)
 - [Arquitetura](https://github.com/jaooduartte/laje/wiki/Arquitetura)
 - [Modelagem de Dados](https://github.com/jaooduartte/laje/wiki/Modelagem-de-Dados)
 - [Fluxos do Sistema](https://github.com/jaooduartte/laje/wiki/Fluxos-do-Sistema)
-
+ 
 ### Produto e funcionalidades
-Documentação orientada ao que o sistema entrega e como se comporta:
-
-- [Funcionalidades](https://github.com/jaooduartte/laje/wiki/Funcionalidades)
+Documentação orientada ao comportamento funcional do sistema.
+ 
+- [Funcionalidades do Sistema](https://github.com/jaooduartte/laje/wiki/Funcionalidades-do-Sistema)
 - [Requisitos do Sistema](https://github.com/jaooduartte/laje/wiki/Requisitos-do-Sistema)
 - [Histórias de Usuário](https://github.com/jaooduartte/laje/wiki/Hist%C3%B3rias-de-Usu%C3%A1rio)
-
+ 
 ### Regras oficiais
-Documentação das regras institucionais e esportivas que impactam o sistema:
-
-- [Regras oficiais](https://github.com/jaooduartte/laje/wiki/Regras-oficiais)
-
+Regras institucionais e esportivas que fundamentam o sistema.
+ 
+- [Regras Oficiais](https://github.com/jaooduartte/laje/wiki/Regras-Oficiais)
+ 
 ### Desenvolvimento e operação
-Documentação voltada para setup, execução local, deploy e manutenção técnica:
-
+Setup, execução local e manutenção técnica.
+ 
 - [Setup e Configuração do Ambiente](https://github.com/jaooduartte/laje/wiki/Setup-e-Configura%C3%A7%C3%A3o-do-Ambiente)
-
+ 
 ---
-
-## Como navegar nesta Wiki
-
-A ordem recomendada de leitura é:
-
-1. **Home**  
-   para entender o objetivo geral do sistema.
-
-2. **Núcleo do sistema**  
-   para compreender a estrutura central da aplicação.
-
-3. **Arquitetura / Modelagem / Fluxos**  
-   para aprofundar a visão técnica.
-
-4. **Funcionalidades / Requisitos / Histórias de Usuário**  
-   para entender o comportamento esperado do produto.
-
-5. **Regras oficiais**  
-   para alinhar o sistema às regras da liga e dos campeonatos.
-
-6. **Setup e Configuração do Ambiente**  
-   para rodar, configurar e manter o projeto localmente.
-
+ 
+## Leitura recomendada
+ 
+**Onboarding técnico**
+> [Núcleo do Sistema](https://github.com/jaooduartte/laje/wiki/N%C3%BAcleo-do-Sistema) → [Arquitetura](https://github.com/jaooduartte/laje/wiki/Arquitetura) → [Modelagem de Dados](https://github.com/jaooduartte/laje/wiki/Modelagem-de-Dados) → [Setup e Configuração do Ambiente](https://github.com/jaooduartte/laje/wiki/Setup-e-Configura%C3%A7%C3%A3o-do-Ambiente)
+ 
+**Entendimento funcional**
+> [Funcionalidades do Sistema](https://github.com/jaooduartte/laje/wiki/Funcionalidades-do-Sistema) → [Requisitos do Sistema](https://github.com/jaooduartte/laje/wiki/Requisitos-do-Sistema) → [Histórias de Usuário](https://github.com/jaooduartte/laje/wiki/Hist%C3%B3rias-de-Usu%C3%A1rio)
+ 
+**Operação e manutenção**
+> [Fluxos do Sistema](https://github.com/jaooduartte/laje/wiki/Fluxos-do-Sistema) → [Regras Oficiais](https://github.com/jaooduartte/laje/wiki/Regras-Oficiais) → [Setup e Configuração do Ambiente](https://github.com/jaooduartte/laje/wiki/Setup-e-Configura%C3%A7%C3%A3o-do-Ambiente) → [Arquitetura](https://github.com/jaooduartte/laje/wiki/Arquitetura)
+ 
 ---
-
+ 
 ## Princípios desta documentação
-
-Esta Wiki foi organizada com os seguintes objetivos:
-
-- servir como documentação principal e navegável do projeto
-- consolidar conteúdos que antes estavam dispersos no `README` e em `docs/`
-- reduzir contradições entre documentação e comportamento real do sistema
-- registrar a visão de produto, arquitetura e operação em páginas independentes
-- facilitar onboarding técnico e evolução do sistema
-
----
-
-## Escopo atual da documentação
-
-A Wiki cobre atualmente:
-
-- visão geral do sistema
-- arquitetura
-- modelagem de dados
-- fluxos principais
-- módulos e funcionalidades
-- requisitos e histórias de usuário
-- regras oficiais
-- setup e configuração do ambiente
-
-Sempre que necessário, páginas da Wiki podem apontar para documentos mais detalhados do repositório.
-
----
-
-## Observações importantes
-
-- O idioma padrão da documentação é **português**
-- Esta Wiki prioriza **clareza, organização e navegação**
-- O `README` do repositório deve funcionar apenas como porta de entrada rápida
-- A documentação detalhada do sistema deve permanecer centralizada nesta Wiki
+ 
+- **Centralização** — a Wiki é a fonte principal; o `README` do repositório serve apenas como entrada rápida.
+- **Aderência ao sistema real** — o conteúdo reflete o comportamento atual do app, não uma especificação ideal.
+- **Navegação** — cada página é autônoma e possui links cruzados para facilitar a leitura por qualquer ponto de entrada.
+- **Clareza** — preferência por listas objetivas, títulos descritivos e sem repetição desnecessária entre páginas.
+ 
