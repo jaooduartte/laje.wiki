@@ -3,6 +3,8 @@
 O **LAJE** é uma plataforma web para gestão administrativa e divulgação pública de campeonatos, jogos, classificações, chaveamentos e calendário da liga.
  
 Esta Wiki é a **fonte principal de documentação do projeto**. Qualquer pessoa deve conseguir entender o sistema, sua arquitetura e sua operação sem precisar ler o código-fonte.
+
+Para fins de Portfólio, as páginas de arquitetura, setup e requisitos também consideram o **direcionamento futuro do software**, com frontend em React, backend dedicado em `Node.js + Express`, banco `PostgreSQL` e hospedagem em `AWS`.
  
 ---
  
@@ -91,7 +93,6 @@ Setup, execução local e manutenção técnica.
 ## Princípios desta documentação
  
 - **Centralização** — a Wiki é a fonte principal; o `README` do repositório serve apenas como entrada rápida.
-- **Aderência ao sistema real** — o conteúdo reflete o comportamento atual do app, não uma especificação ideal.
+- **Aderência ao produto** — o conteúdo preserva a base funcional do sistema e, nas páginas estruturais, registra o direcionamento técnico futuro do software.
 - **Navegação** — cada página é autônoma e possui links cruzados para facilitar a leitura por qualquer ponto de entrada.
 - **Clareza** — preferência por listas objetivas, títulos descritivos e sem repetição desnecessária entre páginas.
- 

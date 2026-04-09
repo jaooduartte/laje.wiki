@@ -9,7 +9,7 @@
 **Critérios de aceite**
 
 - O sistema solicita primeiro o identificador (e-mail ou usuário) e consulta o estado da conta antes de pedir a senha.
-- Se a senha estiver ativa, o usuário informa a senha e o sistema autentica via Supabase Auth.
+- Se a senha estiver ativa, o usuário informa a senha e o sistema autentica pelo backend dedicado.
 - Se as credenciais forem inválidas, o sistema exibe mensagem de erro sem revelar detalhes de segurança.
 - Após autenticação, o sistema valida no servidor se o usuário tem permissão de acesso ao painel.
 - Caso o usuário não possua permissão, o acesso é negado, nenhuma informação administrativa é carregada e o usuário é redirecionado com mensagem de acesso negado.

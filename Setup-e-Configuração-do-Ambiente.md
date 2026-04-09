@@ -1,211 +1,83 @@
 ## Visão Geral
 
-Esta página documenta o processo de configuração local do projeto LAJE, incluindo variáveis de ambiente, integração com Supabase, execução local e scripts principais.
+Esta página documenta a referência de setup e infraestrutura considerada para a evolução futura do projeto LAJE.
 
 ---
 
-## Requisitos
+## Repositórios previstos
 
-Antes de rodar o projeto localmente, é necessário ter instalado:
-
-- **Node.js 18+**
-- **npm 9+**
-- **Projeto Supabase configurado**
-- **Supabase CLI** (necessário para vincular o projeto e aplicar migrations)
+- `laje` — frontend web
+- `laje-api` — backend dedicado
 
 ---
 
-## Variáveis de ambiente
+## Stack planejada
 
-Crie um arquivo `.env` na raiz do projeto com a seguinte estrutura:
+A solução futura passa a considerar:
+
+- **Frontend** — React 18, TypeScript e Vite
+- **Backend** — Node.js + Express
+- **Banco de dados** — PostgreSQL
+- **Hospedagem** — AWS
+- **Qualidade** — CI/CD, testes, análise estática e observabilidade
+
+---
+
+## Variáveis de ambiente esperadas
+
+### Frontend
 
 ```env
-VITE_SUPABASE_PROJECT_ID="SEU_PROJECT_ID"
-VITE_SUPABASE_URL="https://SEU_PROJECT_ID.supabase.co"
-VITE_SUPABASE_PUBLISHABLE_KEY="SUA_PUBLISHABLE_KEY"
-VITE_SUPABASE_ANON_KEY_LEGACY="SUA_ANON_KEY_LEGACY"
-DATABASE_URL="postgresql://postgres:SUA_SENHA@db.SEU_PROJECT_ID.supabase.co:5432/postgres"
+VITE_API_BASE_URL="https://api.seudominio.com"
+VITE_APP_ENV="development"
 ```
 
-### Observações
+### Backend
 
-- No frontend, os campos utilizados diretamente são:
-  - `VITE_SUPABASE_URL`
-  - `VITE_SUPABASE_PUBLISHABLE_KEY`
-- Os campos abaixo são mantidos para suporte operacional e scripts:
-  - `VITE_SUPABASE_PROJECT_ID`
-  - `VITE_SUPABASE_ANON_KEY_LEGACY`
-  - `DATABASE_URL`
-- O arquivo `.env` não deve ser versionado no Git
-
----
-
-## Configuração do Supabase
-
-Arquivo de referência: `supabase/config.toml`
-
-Exemplo:
-
-```toml
-project_id = "cugqidtapnqvonbdbbdf"
+```env
+PORT="3000"
+NODE_ENV="development"
+DATABASE_URL="postgresql://user:password@host:5432/laje"
+JWT_SECRET="segredo"
+CORS_ORIGIN="http://localhost:8080"
 ```
 
 ---
 
-## Aplicar migrations
+## Execução local esperada
 
-Para vincular o projeto local ao Supabase e aplicar migrations:
-
-```bash
-supabase link --project-ref cugqidtapnqvonbdbbdf
-supabase db push
-```
-
----
-
-## Rodando localmente
-
-Instale as dependências:
+### Frontend
 
 ```bash
 npm install
-```
-
-Suba o ambiente de desenvolvimento:
-
-```bash
 npm run dev
 ```
 
-A aplicação ficará disponível em:
-- `http://localhost:8080`
-
----
-
-## Scripts úteis
-
-### Desenvolvimento
+### Backend
 
 ```bash
+npm install
 npm run dev
 ```
 
-Inicia o ambiente local.
+### Banco PostgreSQL
+
+O banco deve estar disponível localmente ou em ambiente remoto compatível com a aplicação.
 
 ---
 
-### Build
+## Hospedagem e operação
 
-```bash
-npm run build
-```
+A documentação futura do projeto deve considerar:
 
-Gera o build de produção.
-
----
-
-### Preview
-
-```bash
-npm run preview
-```
-
-Executa preview local do build.
+- hospedagem em `AWS`;
+- backend e banco desacoplados do frontend;
+- pipeline de integração e entrega contínua;
+- ambiente público estável para demonstração;
+- observabilidade e monitoramento como evolução técnica.
 
 ---
 
-### Lint
+## Observação
 
-```bash
-npm run lint
-```
-
-Executa validação de lint.
-
----
-
-### Testes
-
-```bash
-npm run test
-```
-
-Executa testes unitários.
-
-```bash
-npm run test:watch
-```
-
-Executa testes em modo watch.
-
----
-
-## Estrutura tecnológica
-
-O projeto utiliza:
-
-- React 18
-- TypeScript
-- Vite
-- Tailwind CSS
-- shadcn/ui
-- Radix UI
-- Supabase
-- React Query
-- Vitest + Testing Library
-
----
-
-## Banco de dados — visão resumida
-
-As principais entidades do sistema são:
-
-- **sports** — modalidades globais
-- **teams** — atléticas, cidade e divisão
-- **championships** — campeonatos fixos, status e local padrão
-- **championship_sports** — vínculo campeonato/modalidade + regras por modalidade
-- **matches** — jogos com campeonato, modalidade, naipe, divisão, status e placar
-- **standings** — classificação consolidada
-- **league_events** — eventos públicos da liga
-- **user_roles** — papéis administrativos
-- **admin_profiles** — perfis administrativos
-- **admin_profile_permissions** — permissões por aba
-- **admin_user_profiles** — vínculo entre usuário administrativo e perfil
-
----
-
-## Funções e triggers relevantes
-
-Algumas rotinas importantes do banco:
-
-- **public.validate_match_conflict()** — valida conflitos de confronto, horário e local
-- **public.update_standings_on_finish()** — atualiza classificação ao encerrar jogo
-- **public.is_admin()** — controla autorização de acesso administrativo via RLS
-
----
-
-## RPCs e funções relevantes
-
-Além de funções de integridade e triggers, o sistema depende de RPCs importantes para autenticação, permissões, chaveamento e configurações públicas:
-
-- `can_access_admin_panel()`
-- `resolve_admin_login_state(...)`
-- `complete_admin_user_password_setup(...)`
-- `get_public_access_settings()`
-- `set_public_access_settings(...)`
-- `generate_championship_bracket_groups(...)`
-- `preview_championship_bracket_groups(...)`
-- `generate_championship_knockout(...)`
-- `get_championship_bracket_view(...)`
-- `save_match_sets(...)`
-- `get_match_sets(...)`
-
----
-
-## Branding e assets
-
-Arquivos importantes de identidade visual:
-
-- Logo: `public/logo.png`
-- Favicon: `public/logo.png`
-- Artes dos campeonatos: `public/championships`
+Esta página registra o **direcionamento futuro** de setup e infraestrutura do software. Os detalhes finais de deploy e operação poderão ser refinados conforme a implementação avançar.

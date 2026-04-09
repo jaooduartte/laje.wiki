@@ -73,7 +73,7 @@ Fluxo de autenticação em duas etapas que resolve o estado do usuário antes de
 - O usuário informa o identificador de acesso (e-mail ou usuário).
 - O sistema consulta o estado do usuário e determina o fluxo adequado.
 - Se o usuário não for encontrado, exibe mensagem de erro sem revelar detalhes de segurança.
-- Se a senha estiver ativa, solicita a senha e autentica via Supabase Auth.
+- Se a senha estiver ativa, solicita a senha e autentica pelo backend dedicado.
 - Se a senha estiver pendente (primeiro acesso), abre o fluxo de criação de senha com confirmação antes de autenticar.
 - Após autenticação bem-sucedida, o sistema valida no servidor se o usuário tem permissão real de acesso ao painel.
 - Usuários autenticados sem perfil adequado são bloqueados e redirecionados com mensagem de acesso negado.

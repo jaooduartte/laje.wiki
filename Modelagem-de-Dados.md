@@ -12,10 +12,10 @@ Esta página descreve o modelo de dados do sistema. A visão arquitetural comple
 
 Os dois modelos se complementam e respondem a perguntas diferentes:
 
-- **C4 — Contexto**: quem usa o sistema e quais plataformas externas existem (Vercel, Supabase, navegador).
-- **C4 — Containers**: como os blocos do sistema se comunicam — frontend React, Supabase Auth, Postgres, Realtime.
-- **C4 — Componentes**: módulos internos relevantes, como hooks de domínio, RPCs e repositórios.
-- **Diagrama ER**: como as entidades se relacionam dentro do banco Postgres.
+- **C4 — Contexto**: quem usa o sistema e quais blocos externos participam da solução.
+- **C4 — Containers**: como frontend, backend dedicado, banco e infraestrutura se comunicam.
+- **C4 — Componentes**: módulos internos relevantes, como hooks, serviços, repositórios e contratos da API.
+- **Diagrama ER**: como as entidades se relacionam dentro do banco PostgreSQL.
 
 O diagrama ER complementa o C4. Ele não substitui a visão arquitetural, mas detalha a estrutura dos dados que o sistema gerencia.
 
@@ -28,24 +28,25 @@ flowchart TD
   U([Usuário / Torcedor])
   A([Administrador / Operador])
 
- subgraph Cliente
-  FE[Frontend LAJE\nReact 18 + Vite]
-  CLIENT[Cliente Supabase\nSDK]
- end
+  subgraph Frontend
+    FE[Frontend LAJE\nReact 18 + Vite]
+  end
 
-  subgraph Supabase
-    AUTH[Supabase Auth\nIdentidade e sessões]
-    API[Supabase API\nConsultas e mutações]
-    RPC[RPCs e funções SQL\nRegras de domínio]
-    DB[(Supabase Postgres\nPersistência relacional\nEntidades de domínio)]
-    RT[Supabase Realtime\nEventos de alteração\nPresença online]
+  subgraph Backend
+    API[Backend dedicado\nNode.js + Express]
+  end
+
+  subgraph Dados
+    DB[(PostgreSQL\nPersistência relacional\nEntidades de domínio)]
   end
 
   U --> FE
   A --> FE
+  FE --> API
+  API --> DB
+```
 
-  FE --> CLIENT
-  CLIENT -->|Autenticação| AUTH
+> O PostgreSQL é a fonte principal de persistência das entidades de domínio. O backend dedicado concentra autenticação, regras de negócio e acesso aos dados. Atualização em tempo real permanece como capacidade futura da solução.|Autenticação| AUTH
   CLIENT -->|Consultas e mutações| API
   CLIENT -->|Chama funções de domínio| RPC
   CLIENT -->|Assinaturas realtime| RT

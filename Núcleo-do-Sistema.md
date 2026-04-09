@@ -1,20 +1,19 @@
 ## Arquitetura
 
-O LAJE é uma aplicação web baseada em frontend React com integração direta a serviços do Supabase, sem backend intermediário dedicado.
+Para a entrega do Portfólio, o LAJE é documentado como uma aplicação web com frontend React, backend dedicado em `Node.js + Express`, banco `PostgreSQL` e hospedagem em `AWS`.
 
-- **Frontend**: React 18 + TypeScript + Vite, hospedado na Vercel
-- **Autenticação**: Supabase Auth
-- **Persistência**: Supabase Postgres
-- **Lógica de domínio**: funções SQL, triggers e RPCs executadas no banco
-- **Tempo real**: Supabase Realtime e Presence
+- **Frontend**: React 18 + TypeScript + Vite
+- **Backend**: `Node.js + Express` em repositório próprio (`laje-api`)
+- **Persistência**: PostgreSQL
+- **Infraestrutura**: AWS
+- **Tempo real**: capacidade prevista, com tecnologia ainda em definição
 
-A arquitetura é organizada em três camadas principais:
+A arquitetura é organizada em quatro camadas principais:
 
 - **Interface (frontend)** — renderização, interação e estado de UI
-- **Domínio (RPCs e regras no banco)** — validações e regras de negócio
-- **Persistência (Postgres)** — armazenamento das entidades e dados derivados
-
-Não há backend separado: o frontend se comunica diretamente com o Supabase para autenticação, leitura, escrita e execução de regras.
+- **Backend dedicado** — autenticação, autorização, regras de negócio e contratos da API
+- **Persistência (PostgreSQL)** — armazenamento das entidades e dados derivados
+- **Infraestrutura** — hospedagem, deploy e operação do ambiente
 
 ---
 
@@ -100,8 +99,8 @@ A dimensão de tempo não é uma entidade isolada: ela é representada por `seas
 
 ## Princípios do Sistema
 
-- **Fonte única de verdade**: dados críticos são derivados diretamente do estado persistido (ex.: classificação e chave)
+- **Fonte única de verdade**: dados críticos são derivados diretamente do estado persistido
 - **Dados derivados controlados**: standings e progressão de bracket não são editados manualmente
-- **Regras no domínio**: lógica central aplicada via RPCs e funções SQL no banco
-- **Separação de responsabilidades**: frontend cuida da interface, banco executa regras e garante consistência
-- **Atualização em tempo real**: mudanças propagadas via Supabase Realtime para clientes conectados
+- **Regras no backend**: a lógica central do sistema deve ficar concentrada na API dedicada
+- **Separação de responsabilidades**: frontend cuida da interface, backend coordena regras e o banco garante persistência
+- **Atualização em tempo real**: permanece como capacidade planejada para a solução futura

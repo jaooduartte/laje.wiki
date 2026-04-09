@@ -5,7 +5,7 @@
 ### Autenticação e acesso administrativo
 
 - O sistema solicita o identificador de acesso antes da senha, resolvendo o estado da conta antes de prosseguir.
-- Se a senha estiver ativa, o usuário é direcionado para a etapa de senha e autenticado via Supabase Auth.
+- Se a senha estiver ativa, o usuário é direcionado para a etapa de senha e autenticado pelo mecanismo definido no backend dedicado.
 - Se a senha estiver pendente, o sistema abre o fluxo de criação de senha com confirmação antes de autenticar.
 - Após autenticação, o sistema valida no servidor se o usuário possui permissão real de acesso ao painel.
 - Usuários autenticados sem permissão de painel são bloqueados e redirecionados com mensagem de acesso negado.
@@ -146,30 +146,31 @@
 ### Arquitetura e qualidade interna
 
 - O projeto segue organização em camadas, separando páginas por rota, componentes de interface, hooks de domínio, repositórios de acesso a dados e utilitários.
-- Regras críticas de negócio — como geração de chave, validação de acesso e recalculo de classificação — residem em RPCs e funções SQL no banco, próximas aos dados.
+- Regras críticas de negócio — como geração de chave, validação de acesso e recalculo de classificação — devem ficar concentradas no backend dedicado.
 - Todo o código utiliza tipagem estática com TypeScript, com tipos de domínio centralizados.
-- Alterações de schema de banco são versionadas por migrations em `supabase/migrations`.
+- Alterações de schema do banco relacional devem ser versionadas por migrations.
 - Constantes, enumerações e regras de modalidade são centralizadas em módulos específicos de domínio.
+- A arquitetura futura considera frontend em React, backend em `Node.js + Express`, banco `PostgreSQL` e hospedagem em `AWS`.
 
 ---
 
 ### Segurança
 
-- A autenticação é gerenciada pelo Supabase Auth, com senhas armazenadas de forma segura pela plataforma.
-- A autorização ao painel é verificada no servidor após autenticação, via RPC `can_access_admin_panel`.
-- O nível de permissão por aba é resolvido e validado no backend durante o acesso ao painel e não pode ser manipulado pela interface.
-- Tabelas críticas possuem políticas de Row Level Security (RLS) que garantem acesso conforme o perfil do usuário autenticado.
-- Ações administrativas relevantes são registradas em logs com ator, recurso, dados anteriores e novos e data/hora.
+- A autenticação deve ser gerenciada pelo backend dedicado, com armazenamento seguro de credenciais.
+- A autorização ao painel deve ser verificada no servidor após autenticação.
+- O nível de permissão por aba deve ser resolvido e validado no backend durante o acesso ao painel e não pode ser manipulado pela interface.
+- O acesso aos dados deve respeitar as regras de permissão definidas para cada perfil.
+- Ações administrativas relevantes devem ser registradas em logs com ator, recurso, dados anteriores e novos e data/hora.
 
 ---
 
 ### Performance e escalabilidade
 
-- Assinaturas de tempo real são escopadas por campeonato e temporada, evitando que clientes recebam eventos de contextos que não estão visualizando.
+- Assinaturas ou mecanismos de atualização em tempo real devem ser escopados por campeonato e temporada, evitando que clientes recebam eventos de contextos que não estão visualizando.
 - Operações de placar e controle ao vivo aplicam intervalo de espera antes de persistir, reduzindo o volume de escritas durante operação contínua.
-- Consultas e assinaturas são sempre filtradas por campeonato, temporada, modalidade ou naipe conforme o contexto ativo.
-- O build de produção é gerado com Vite, com divisão de código e eliminação de código não utilizado, entregue via CDN da Vercel.
-- Cada página carrega apenas os dados necessários para seu contexto, sem consultas globais de todo o campeonato.
+- Consultas e atualizações devem ser sempre filtradas por campeonato, temporada, modalidade ou naipe conforme o contexto ativo.
+- O build de produção deve ser otimizado para entrega em ambiente hospedado na AWS.
+- Cada página deve carregar apenas os dados necessários para seu contexto, sem consultas globais de todo o campeonato.
 
 ---
 
@@ -195,7 +196,7 @@
 
 ## Observação
 
-Os requisitos desta página devem permanecer alinhados à implementação real do sistema. Mudanças funcionais relevantes — novas modalidades, alterações no fluxo de chaveamento, novos perfis de acesso — exigem revisão correspondente desta documentação.
+Os requisitos desta página devem permanecer alinhados à implementação real do sistema e ao direcionamento técnico futuro documentado para o Portfólio. Mudanças funcionais relevantes — novas modalidades, alterações no fluxo de chaveamento, novos perfis de acesso — exigem revisão correspondente desta documentação.
 
 Requisitos normativos e institucionais, como critérios disciplinares e regras específicas de regulamentos esportivos, complementam esta página mas nem todos estão automaticamente aplicados pelo sistema. Consulte a página [Regras do Sistema](./Regras-do-Sistema) para a distinção entre regras implementadas e referências normativas.
 

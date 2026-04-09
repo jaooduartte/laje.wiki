@@ -108,7 +108,7 @@ O Estatuto define a estrutura organizacional da liga, os papéis institucionais,
 
 ### Acesso e operação administrativa
 
-- O acesso ao painel exige autenticação válida via Supabase Auth e confirmação de permissão real no servidor.
+- O acesso ao painel exige autenticação válida via backend dedicado e confirmação de permissão real no servidor.
 - Usuários com senha pendente passam pelo fluxo de primeiro acesso antes de acessar o painel.
 - Cada usuário tem um perfil com permissões por aba: **nenhum**, **visualizar** ou **editar**.
 - Apenas abas com nível diferente de "nenhum" aparecem para o usuário.
