@@ -44,8 +44,8 @@ Visão institucional e histórica de cada campeonato. Permite acompanhar a ediç
 
 Organiza os jogos do calendário competitivo para facilitar o planejamento do público e da operação.
 
-- Lista todos os jogos agendados organizados por data.
-- Exibe para cada jogo: campeonato, modalidade, naipe, divisão, times, local, quadra, horário previsto e placar quando disponível.
+- Lista jogos e sessões individuais agendadas organizados por data.
+- Exibe para cada item: campeonato, modalidade, naipe, divisão quando aplicável, times ou sessão individual, local, recurso/quadra, horário previsto e placar quando disponível.
 - Permite filtrar por campeonato, time, modalidade e grupo.
 - Considera a divisão dos times quando o campeonato utiliza divisões.
 
@@ -102,6 +102,7 @@ Gerenciamento completo das partidas do calendário competitivo.
 - Integração automática com o chaveamento: jogos associados à fase de grupos ou mata-mata refletem resultados na estrutura da chave.
 - Impacto automático na classificação ao finalizar ou excluir uma partida, com recalculação das tabelas de classificação afetadas.
 - Suporte à geração de agenda com validação de conflitos de horário, local e quadra, com mensagens de conflito apresentadas ao administrador.
+- No Handebol, suporte a cartões azuis e penalidades de 2 minutos com reflexo na classificação oficial.
 
 ---
 
@@ -114,10 +115,24 @@ Operação em tempo real das partidas. Destinado a operadores de mesa e administ
 - Atualização de placar por pontos para modalidades que utilizam essa regra.
 - Atualização de sets e parciais para modalidades que utilizam sets como critério de resultado.
 - Registro de cartões amarelos e vermelhos por time quando a modalidade suporta.
+- No Handebol, registro adicional de cartões azuis e penalidades de 2 minutos por time.
 - Alterações são salvas automaticamente com intervalo de espera, sem necessidade de confirmação manual a cada ação.
 - Encerramento da partida com atualização de status para finalizado, disparando recalculo de classificação e progressão no chaveamento.
 - Atualizações propagadas em tempo real para as páginas públicas e para outros clientes conectados ao painel.
 - Usuários sem permissão de edição na aba de controle só visualizam, sem acesso às ações de operação.
+- Abas operacionais só aparecem quando a edição do campeonato já foi gerada e o campeonato está em andamento ou encerrado.
+
+---
+
+### Provas Individuais
+
+Fluxo administrativo dedicado a Atletismo e Natação, separado do motor tradicional de partidas.
+
+- Mantém atletas, inscrições, provas, sessões e classificação de modalidades individuais.
+- Permite sincronizar provas oficiais do setup do campeonato e gerar sessões por modalidade, naipe e divisão quando aplicável.
+- Opera resultados por colocação final oficial, com cálculo de pontos por prova e consolidação da pontuação por sessão.
+- Reaproveita a mesma agenda do campeonato para selecionar dia, período e recurso compatível com a modalidade individual.
+- Permanece acessível em preparação do campeonato, antes do início operacional das partidas coletivas.
 
 ---
 
@@ -125,10 +140,11 @@ Operação em tempo real das partidas. Destinado a operadores de mesa e administ
 
 Base de participantes do sistema. Usada em jogos, chaveamento e eventos da liga.
 
-- Cadastro, edição e exclusão de atléticas e times com nome e cidade.
+- Cadastro, edição, ativação e inativação de atléticas e times com nome e cidade.
 - Definição de divisão quando o campeonato utiliza divisões (principal, acesso ou sem divisão).
-- Times cadastrados ficam disponíveis para seleção na criação de jogos e na configuração de chaveamento.
+- Times cadastrados ficam disponíveis para seleção na criação de jogos e na configuração de chaveamento quando estiverem ativos.
 - Suporte a times criados exclusivamente para fins de eventos da liga, sem participação em jogos.
+- Atléticas inativas saem dos seletores operacionais, mas mantêm histórico em jogos, classificações e campeonatos já existentes.
 
 ---
 
@@ -141,10 +157,24 @@ Configuração das regras esportivas que impactam diretamente a operação de pa
 - Configuração da regra de resultado: por pontos (gols) ou por sets.
 - Habilitação de sets com registro de parciais quando a modalidade utilizar.
 - Configuração de suporte a cartões amarelos e vermelhos.
+- Para Handebol, suporte também a cartões azuis e penalidades de 2 minutos como critérios oficiais adicionais.
 - Definição de pontuação por resultado: pontos por vitória, empate e derrota.
 - Configuração da ordem de critérios de desempate (pontos, saldo, gols pró, confronto direto, cartões, etc.).
 - Definição de duração padrão de partida para uso na geração de agenda.
 - As regras configuradas afetam diretamente a exibição na tela de controle ao vivo, o cálculo de classificação e a ordenação da tabela.
+- No Interlaje, Atletismo e Natação usam fluxo próprio de provas e sessões, mas continuam sendo configuradas como modalidades oficiais do campeonato.
+
+---
+
+### Configurar Campeonato
+
+Assistente administrativo em múltiplas etapas para montar a edição sazonal do campeonato antes da geração dos jogos.
+
+- Permite configurar formato da temporada, modalidades ativas, participantes, vínculos por modalidade, naipes, grupos, agenda, sessões individuais, disponibilidades, reservas de recursos, sorteio e revisão.
+- O formato sazonal pode ser separado por divisões ou unificado, com regras próprias de fechamento da temporada.
+- A agenda usa catálogo global de locais e recursos, reutilizável entre campeonatos.
+- Sessões de Atletismo e Natação recebem slot oficial próprio com dia, período e recurso.
+- A revisão final destaca conflitos de disponibilidade, reservas duras, sessões sem slot e modalidades sem participantes.
 
 ---
 
@@ -217,6 +247,7 @@ Controle do ciclo de vida de cada campeonato, com impacto direto sobre operaçã
 - Campeonatos em andamento são priorizados na página Ao Vivo e no contexto padrão do painel.
 - A transição para encerrado indica que o campeonato não recebe mais alterações operacionais.
 - Relacionado à geração de chaveamento e jogos, pois operações de criação de estrutura dependem do estado do campeonato.
+- A temporada ativa também carrega configuração sazonal de divisões, usada para decidir se a edição opera com divisões separadas ou unificadas.
 
 ---
 
@@ -227,9 +258,11 @@ Funcionalidades que atravessam múltiplas páginas e módulos, sustentando a ope
 - **Atualização em tempo real** — jogos, tabelas de classificação, chaveamento, campeonatos e eventos da liga propagam alterações automaticamente para todos os clientes conectados sem necessidade de recarregar a página.
 - **Controle de permissões por perfil e aba** — cada usuário admin acessa apenas o que seu perfil permite, com distinção entre visualizar e editar em cada módulo.
 - **Histórico por temporada** — classificações, chaveamento e jogos são mantidos por temporada e campeonato, permitindo consulta histórica sem interferir nos dados da edição vigente.
+- **Configuração sazonal por edição** — o formato da temporada, a política de divisões, disponibilidades e reservas operam por campeonato e ano, sem depender apenas do cadastro legado do campeonato.
 - **Fase de grupos e mata-mata integrados** — a chave de um campeonato conecta automaticamente resultados da fase de grupos ao chaveamento eliminatório, com progressão automática de times conforme os resultados.
 - **Filtros por contexto** — consultas e assinaturas são sempre filtradas por campeonato, temporada, modalidade, naipe, divisão, time ou grupo conforme o contexto ativo, evitando carregamento de dados desnecessários.
 - **Regras por modalidade** — pontuação, sets, cartões e critérios de desempate são configurados por esporte e aplicados automaticamente na operação de partidas e no cálculo de classificação.
+- **Classificação efetiva consolidada** — a pontuação oficial pode combinar resultados de partidas coletivas e sessões individuais na mesma temporada.
 - **Integração entre operação e exibição** — ações realizadas no painel (iniciar jogo, atualizar placar, encerrar partida) refletem imediatamente nas páginas públicas sem intervenção adicional.
 - **Presença de visitantes online** — a contagem de visitantes conectados pode ser exibida em áreas configuradas, como a página Ao Vivo.
 - **Controle de manutenção granular** — o bloqueio de acesso público pode ser aplicado globalmente ou página a página, com mensagem customizável, sem afetar o acesso de administradores autenticados.

@@ -125,14 +125,36 @@
 
 **Critérios de aceite**
 
-- O assistente guia o organizador por etapas: participantes, modalidades, naipes, configuração de grupos, distribuição de times, agenda e revisão.
+- O assistente guia o organizador por 13 etapas: formato da temporada, modalidades do campeonato, participantes, atléticas por modalidade, naipes, configuração de grupos, agenda, sessões das modalidades individuais, disponibilidade por modalidade, disponibilidade das atléticas, prioridade e reserva de quadras, sorteio dos grupos e revisão.
 - Cada etapa possui validação própria com mensagens de erro claras.
 - O sistema permite gerar uma prévia antes de confirmar a geração.
-- Se houver conflito de horário, local ou quadra na agenda, o sistema informa e aguarda correção.
+- O sistema permite configurar a temporada com divisões separadas ou unificadas, conforme a edição do campeonato.
+- O sistema permite restringir disponibilidade por modalidade, por atlética e por recurso antes da geração.
+- Sessões de Atletismo e Natação possuem slot oficial próprio, com dia, período e recurso definidos no wizard.
+- Se houver conflito de horário, local, quadra, recurso reservado ou indisponibilidade operacional, o sistema informa e aguarda correção.
 - Após confirmar, os grupos, jogos da fase de grupos e agenda são gerados e salvos.
 - Para gerar o mata-mata, o sistema verifica se há empates pendentes de resolução; se houver, exige resolução antes de prosseguir.
 - A visualização da chave é atualizada automaticamente quando resultados ou estrutura forem alterados.
 - Times classificados para fases seguintes devem ser corretamente derivados dos resultados anteriores, sem reutilização indevida de participantes fixos.
+
+---
+
+## Modalidades Individuais
+
+### Controle ao vivo de sessão individual
+
+**Como** operador do campeonato  
+**Quero** registrar provas e resultados de Atletismo e Natação em uma sessão única por modalidade  
+**Para que** a pontuação oficial dessas modalidades seja consolidada corretamente no campeonato
+
+**Critérios de aceite**
+
+- Cada sessão individual é configurada por modalidade, naipe e divisão quando aplicável.
+- O operador acessa uma sessão geral, não uma sequência de partidas tradicionais entre duas atléticas.
+- Dentro da sessão, o operador registra resultados de provas com colocação final oficial para todas as atléticas participantes.
+- A pontuação parcial da sessão pode ser acompanhada antes do encerramento oficial.
+- Apenas sessões encerradas consolidam a pontuação oficial na classificação do campeonato.
+- A classificação geral passa a considerar as modalidades individuais junto das modalidades coletivas.
 
 ---
 

@@ -20,6 +20,22 @@ As definições desse regulamento são a origem direta das configurações de mo
 
 ---
 
+### Regulamento Interlaje 2026
+
+O Regulamento do Interlaje 2026 passou a orientar diretamente a configuração sazonal do campeonato, a definição das modalidades oficiais, os critérios de desempate e a trilha operacional das modalidades individuais.
+
+As definições principais refletidas no sistema incluem:
+
+- modalidades oficiais do Interlaje: **Basquetebol, Futsal, Handebol, Voleibol, Atletismo e Natação**
+- configuração sazonal por temporada com divisões **separadas** ou **unificadas**
+- políticas de movimentação entre divisões ao final da temporada
+- trilha própria de sessões, provas e pontuação para **Atletismo** e **Natação**
+- critérios específicos de desempate por modalidade, incluindo **cartões azuis** e **penalidades de 2 minutos** no Handebol
+
+> Diferente das edições anteriores, parte relevante do regulamento do Interlaje 2026 deixou de depender de comportamento hardcoded e passou a ser modelada explicitamente no wizard, nas configurações sazonais e nas modalidades do campeonato.
+
+---
+
 ### Regimentos e regulamentos esportivos aplicáveis
 
 Cada modalidade praticada no campeonato pode ter regras específicas derivadas de regulamentos esportivos próprios (beach soccer, beach tennis, futevôlei, vôlei de praia). Essas regras influenciam:
@@ -55,8 +71,9 @@ O Estatuto define a estrutura organizacional da liga, os papéis institucionais,
 
 - O campeonato possui um ciclo de vida controlado por status: **planejamento**, **em breve**, **em andamento** e **encerrado**.
 - O status determina quais campeonatos aparecem como ativos nas páginas públicas e quais operações estão disponíveis no painel.
-- Campeonatos podem usar ou não divisões, o que afeta a segmentação de times e a exibição de classificação.
+- Campeonatos podem operar com divisões separadas ou unificadas por temporada, o que afeta segmentação de times, geração da chave e leitura da classificação.
 - A temporada é representada por `season_year` dentro do campeonato e dos jogos, permitindo histórico por edição sem duplicar entidades.
+- A política de divisões da temporada é confirmada no fechamento sazonal, preservando o histórico da classificação concluída.
 
 ---
 
@@ -66,9 +83,11 @@ O Estatuto define a estrutura organizacional da liga, os papéis institucionais,
 - A regra de resultado pode ser por **pontos** (gols) ou por **parciais** (sets), definindo como o placar é registrado e como a classificação é calculada.
 - Quando a modalidade usa parciais, o sistema permite registrar e atualizar cada parcial individualmente durante a operação ao vivo.
 - O suporte a **cartões amarelos e vermelhos** é configurável por modalidade e afeta o registro durante a partida e o cálculo de classificação.
+- No **Handebol**, o sistema também suporta **cartões azuis** e **penalidades de 2 minutos** como agregados disciplinares oficiais de desempate.
 - A pontuação por resultado (vitória, empate, derrota) é definida por modalidade e aplicada automaticamente no cálculo de classificação.
 - Os **critérios de desempate** seguem a regra definida para a modalidade no contexto do campeonato (pontos, saldo, gols pró, confronto direto, cartões, etc.).
 - A duração padrão da partida é usada na geração automática de agenda.
+- No Interlaje, **Atletismo** e **Natação** usam configuração própria de prova e pontuação, sem depender do motor de partidas entre duas atléticas.
 
 ---
 
@@ -80,6 +99,7 @@ O Estatuto define a estrutura organizacional da liga, os papéis institucionais,
 - O status da partida segue o ciclo: **agendado → ao vivo → finalizado**.
 - O placar é registrado por pontos ou por parciais conforme a regra da modalidade.
 - Cartões são registrados por time quando a modalidade suporta.
+- No Handebol, cartões azuis e penalidades de 2 minutos também podem ser registrados por time.
 - Ao finalizar uma partida, a classificação é recalculada automaticamente e a progressão na chave é atualizada.
 - Ao excluir uma partida, os dados derivados afetados são reconstruídos.
 - A geração automática de agenda valida conflitos de horário, local e quadra, exibindo mensagens de conflito ao administrador.
@@ -93,16 +113,28 @@ O Estatuto define a estrutura organizacional da liga, os papéis institucionais,
 - É segmentada por campeonato, temporada, modalidade, naipe e divisão.
 - As regras de pontuação e os critérios de desempate seguem a configuração da modalidade no campeonato.
 - A ordenação respeita a regra de desempate aplicada à modalidade no campeonato.
+- A classificação geral oficial da temporada pode consolidar modalidades coletivas e modalidades individuais finalizadas.
+
+---
+
+### Modalidades individuais
+
+- **Atletismo** e **Natação** operam por sessões únicas por modalidade, naipe e divisão quando aplicável.
+- Cada sessão tem dia, período e recurso oficial definidos na configuração do campeonato.
+- Provas individuais usam colocação final oficial como entrada de resultado.
+- A pontuação base do Interlaje segue o modelo **24 a 1**, com revezamento usando multiplicador configurável, padrão **2x**.
+- A consolidação oficial da pontuação só acontece após o encerramento da sessão individual.
 ---
 
 ### Chave / Bracket
 
 - A estrutura da chave é gerada a partir da configuração do campeonato por um assistente em etapas.
-- A **fase de grupos** define times, grupos, agenda, locais e quadras. O sistema valida conflitos antes de confirmar a geração.
+- A **fase de grupos** define times, grupos, agenda, locais, recursos e restrições operacionais. O sistema valida conflitos antes de confirmar a geração.
 - O **mata-mata** é gerado a partir da classificação dos grupos conforme a configuração da chave. Empates pendentes de resolução bloqueiam a geração.
 - A chave progride automaticamente conforme os resultados das partidas são registrados.
 - A configuração da chave pode incluir disputa de terceiro lugar ou outras definições conforme o regulamento do campeonato.
 - A visualização da chave é atualizada em tempo real quando resultados ou estrutura são alterados.
+- O wizard do campeonato inclui etapas explícitas de formato sazonal, agenda, sessões individuais, disponibilidades, reservas de recurso, sorteio e revisão.
 
 ---
 
@@ -140,6 +172,7 @@ O Estatuto define a estrutura organizacional da liga, os papéis institucionais,
 Nem toda norma institucional está integralmente modelada no sistema como comportamento automatizado. As seguintes categorias existem como referência normativa, mas sua aplicação pode depender de intervenção manual ou de evolução futura do sistema:
 
 - **Punições disciplinares** — cartões e infrações registrados em partidas impactam a classificação quando configurados. Punições administrativas mais complexas, suspensões ou penalidades por conduta fora de jogo não possuem módulo autônomo no sistema atual.
+- **Secretaria e elegibilidade documental** — o fluxo de caderno, validação documental e conferência formal de elegibilidade de atletas ainda não é um módulo completo do sistema.
 - **WOs específicos** — o sistema controla o status das partidas, mas critérios detalhados de WO (como tempo de tolerância, ausência mínima de jogadores por esporte) não estão automatizados como validação de sistema.
 - **Regulamentos esportivos muito específicos** — regras técnicas muito granulares de cada modalidade (como regras de serviço no beach tennis ou formação mínima no futevôlei) são referência do regulamento oficial, não validação automática do sistema.
 - **Governança e elegibilidade** — critérios de elegibilidade de atletas, vínculos com atléticas e regras de participação definidos no Regimento Interno ou Estatuto são responsabilidade operacional da liga, não verificação automatizada do sistema.

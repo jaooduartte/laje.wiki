@@ -104,10 +104,23 @@ Entidade central do sistema. Representa uma competição com identidade própria
 
 - `id`, `code`, `name`, `status` (planejamento, em breve, em andamento, encerrado)
 - `current_season_year` — ano da temporada ativa
-- `uses_divisions` — se o campeonato diferencia times por divisão
+- `uses_divisions` — indicador legado de suporte a divisões; a regra operacional sazonal é resolvida pela configuração da temporada
 - `default_location` — local padrão para geração de agenda
 
 O status do campeonato controla quais operações estão disponíveis e quais edições aparecem nas páginas públicas.
+
+---
+
+### Configuração sazonal do campeonato
+
+Camada que especializa a edição anual do campeonato e substitui decisões hardcoded de formato operacional.
+
+- `championship_season_settings` — configuração por `championship_id` e `season_year`
+- `division_format` — define se a temporada opera com divisões separadas ou unificadas
+- `division_settlement_mode` — define a política de fechamento sazonal e movimentação entre divisões
+- `principal_slots_count`, `principal_relegation_count`, `access_promotion_count` — parâmetros de promoção, rebaixamento e composição da divisão principal
+
+Essa estrutura é a fonte principal de verdade para o formato da temporada ativa, inclusive no wizard, na geração e no fechamento da temporada.
 
 ---
 
@@ -125,8 +138,10 @@ A modalidade representa a base esportiva do sistema e influencia diretamente a o
 
 Base de participantes do sistema. Usada em jogos, chaveamento e eventos.
 
-- `name`, `city`, `division`
+- `name`, `city`, `division`, `is_active`
 - Times podem ser criados exclusivamente para uso em eventos da liga, sem participação em jogos.
+
+`is_active` controla a disponibilidade prospectiva da atlética nos fluxos operacionais. Atléticas inativas mantêm histórico, mas deixam de aparecer em novos seletores de geração, criação de jogos e configuração de campeonatos.
 
 ---
 
@@ -140,6 +155,7 @@ Entidade operacional central. Conecta campeonato, modalidade, times, local e res
 - `status` — agendado, ao vivo, finalizado
 - `home_score`, `away_score`
 - Sets e cartões podem ser registrados em estruturas associadas quando a modalidade exige.
+- Em Handebol, também podem existir agregados como `blue_cards` e `two_minute_penalties` por time na partida.
 
 ---
 
@@ -151,6 +167,7 @@ Entidade **derivada**. Calculada automaticamente a partir dos jogos concluídos 
 - `played`, `wins`, `draws`, `losses`
 - `goals_for`, `goals_against`, `goal_diff`
 - `points`, `yellow_cards`, `red_cards`
+- Para Handebol, agregados adicionais como `blue_cards` e `two_minute_penalties`
 
 Recalculada ao finalizar ou excluir partidas. A ordenação aplica os critérios de desempate configurados no esporte.
 
@@ -165,8 +182,53 @@ Estrutura **operacional e derivada**. Organizada em edição → grupos → conf
 - `championship_bracket_editions` — âncora da chave por campeonato e temporada
 - `championship_bracket_groups` — grupos da fase de grupos com times, slots e classificados
 - `championship_bracket_matches` — confrontos do mata-mata com referências a times ou posições de grupo
+- `championship_bracket_location_templates` e tabelas auxiliares — catálogo global de locais e recursos reutilizável entre campeonatos
 
 A fase de grupos é gerada pelo assistente de chaveamento. O mata-mata é gerado a partir da classificação dos grupos, com seeding serpentino. A progressão é automática conforme os resultados.
+
+O setup da chave também persiste agenda, períodos globais, disponibilidade por modalidade, disponibilidade por atlética, sessões individuais e reservas de recurso.
+
+---
+
+### Disponibilidade e agenda do campeonato
+
+Estruturas operacionais usadas na geração do campeonato e no agendamento das modalidades.
+
+- `championship_schedule_periods` ou estrutura equivalente no setup — períodos globais por dia, como matutino e vespertino
+- `championship_competition_period_availability` — disponibilidade por competição coletiva (`modalidade + naipe + divisão/null`)
+- `championship_team_competition_availability` — disponibilidade por atlética dentro de cada competição
+- `championship_bracket_location_templates` — catálogo global de locais com recursos/quadras e modalidades compatíveis
+- `resource_locks` e estruturas derivadas do setup — reservas opcionais ou bloqueios duros por recurso, dia e período
+
+Essas estruturas compõem a base da agenda gerada automaticamente e da validação de conflitos do wizard.
+
+---
+
+### Modalidades individuais
+
+Conjunto de entidades usado por Atletismo e Natação, separado do motor tradicional de partidas.
+
+- `championship_individual_sessions` — sessão operacional única por modalidade, naipe e divisão quando aplicável
+- `championship_individual_events` — provas oficiais vinculadas a uma sessão
+- `championship_individual_event_entries` — inscrições por prova
+- `championship_individual_event_entry_members` — composição de revezamentos
+- `championship_individual_team_standings` — pontuação agregada por atlética dentro da modalidade individual
+- `championship_award_players` — reaproveitada como base operacional de atletas cadastrados no campeonato
+
+Resultados de provas são registrados por colocação final oficial. A classificação geral do campeonato passa a consolidar standings coletivos e standings de modalidades individuais.
+
+---
+
+### Movimentação sazonal de divisões
+
+Histórico administrativo que registra promoção, rebaixamento ou realocação de atléticas ao final da temporada.
+
+- `championship_season_division_movements`
+- `team_id`, `season_year`, `previous_division`, `next_division`
+- `source_division`, `ranking_position`, `rule_code`
+- `confirmed_by`, `confirmed_at`
+
+Essa estrutura garante que o fechamento sazonal preserve histórico e não reescreva retroativamente classificações antigas.
 
 ---
 
@@ -225,9 +287,11 @@ Entidade de **auditoria**. Registra ações relevantes realizadas no painel.
 
 - Um **campeonato** possui múltiplos jogos, modalidades configuradas e uma ou mais edições de chave.
 - A associação entre campeonato e modalidade (`championship_sports`) carrega regras próprias, como pontuação e desempate específicos por contexto competitivo.
+- A **configuração sazonal** especializa o campeonato por temporada, definindo formato de divisões, critérios de fechamento e parâmetros da edição vigente.
 - **Jogos** referenciam campeonato, ano de temporada, modalidade e dois times. O resultado dos jogos impacta diretamente a classificação.
 - A **classificação** é derivada dos jogos concluídos. Não existe como entidade autônoma — depende integralmente do estado das partidas.
 - O **bracket** depende da edição do campeonato. A fase de grupos gera confrontos; o mata-mata é gerado a partir da classificação dos grupos, com progressão automática.
+- **Modalidades individuais** possuem trilha própria de sessões, provas, inscrições e standings, mas ainda alimentam a classificação oficial da temporada.
 - **Eventos da liga** são independentes dos jogos e da estrutura de campeonatos, embora compartilhem o contexto institucional da liga.
 - **Perfis e permissões** regulam o acesso ao painel. Cada usuário tem um perfil que define visibilidade e capacidade de edição por aba.
 - **Logs administrativos** rastreiam alterações em todos os recursos críticos, com referência ao ator e ao estado anterior e posterior.
@@ -240,6 +304,7 @@ A classificação e a chave são os principais exemplos de dados derivados no si
 
 - A **classificação** não é inserida manualmente. Ela é calculada com base nos resultados persistidos das partidas e nas regras de pontuação da modalidade. Ao encerrar uma partida, as estatísticas dos times envolvidos são recalculadas. Ao excluir uma partida, a classificação afetada é reconstruída.
 - A **chave** parte de uma geração inicial (fase de grupos criada pelo assistente) e evolui conforme os jogos são concluídos. O mata-mata é gerado a partir da classificação dos grupos e não pode ser gerado enquanto houver empates pendentes de resolução.
+- A **classificação efetiva do campeonato** pode combinar dados derivados de partidas coletivas e sessões individuais finalizadas.
 
 Dados derivados não devem ser tratados como cadastro manual. A integridade desses dados está vinculada às regras de domínio aplicadas no banco via RPCs e funções SQL.
 

@@ -49,8 +49,8 @@
 - Exibe informações consolidadas da temporada, como campeão, quando disponíveis.
 
 **Agenda**
-- Lista jogos agendados organizados por data.
-- Exibe para cada jogo: campeonato, modalidade, naipe, divisão, times, local, quadra, horário e placar quando disponível.
+- Lista jogos e sessões individuais agendadas organizados por data.
+- Exibe para cada item agendado: campeonato, modalidade, naipe, divisão quando aplicável, times ou sessão individual, local, recurso/quadra, horário e placar quando disponível.
 - Permite filtrar por campeonato, time, modalidade e grupo.
 
 **Calendário da Liga**
@@ -67,6 +67,7 @@
 - O placar é registrado por pontos ou por parciais conforme a regra da modalidade.
 - Quando a modalidade utiliza parciais, é possível registrar e atualizar cada parcial individualmente.
 - Quando a modalidade suporta cartões, é possível registrar cartões amarelos e vermelhos por time.
+- No Handebol, o sistema também permite registrar cartões azuis e penalidades de 2 minutos por time.
 - Ao finalizar uma partida, a tabela de classificação e a progressão na chave são atualizadas automaticamente.
 - Ao excluir uma partida, os dados derivados afetados são reconstruídos.
 - A geração automática de agenda valida conflitos de horário, local e quadra, informando o administrador sobre eventuais conflitos.
@@ -81,19 +82,23 @@
 - As regras de pontuação por vitória, empate e derrota seguem a configuração da modalidade.
 - A ordenação aplica a regra de desempate definida para a modalidade no contexto do campeonato.
 - Quando a modalidade suporta cartões, eles são computados nas estatísticas de classificação.
+- A classificação geral oficial pode consolidar modalidades coletivas e modalidades individuais na mesma temporada.
+- Para Handebol, a ordenação oficial pode considerar cartões azuis e penalidades de 2 minutos conforme a regra da modalidade.
 
 ---
 
 ### Chave / Bracket
 
-- A fase de grupos é gerada por um assistente em etapas: participantes, modalidades, naipes, configuração de grupos, distribuição de times, agenda e revisão.
-- O sistema valida conflitos de horário, local e quadra antes de confirmar a geração.
+- A fase de grupos é gerada por um assistente em 13 etapas: formato da temporada, modalidades do campeonato, participantes, atléticas por modalidade, naipes, configuração de grupos, agenda, sessões das modalidades individuais, disponibilidade por modalidade, disponibilidade das atléticas, prioridade e reserva de quadras, sorteio dos grupos e revisão.
+- O formato sazonal da temporada define se o campeonato opera com divisões separadas ou unificadas.
+- O sistema valida conflitos de horário, local, recurso, quadra, disponibilidade e reserva antes de confirmar a geração.
 - O sistema permite gerar uma prévia da estrutura antes de confirmar.
 - O mata-mata é gerado a partir da classificação dos grupos conforme a configuração da chave.
 - A geração do mata-mata exige que empates pendentes de resolução sejam resolvidos antes de prosseguir.
 - A progressão na chave é automática conforme os resultados das partidas são registrados.
 - A chave pode incluir disputa de terceiro lugar ou outras configurações conforme o regulamento do campeonato.
 - A visualização da chave é atualizada em tempo real quando resultados ou estrutura são alterados.
+- Modalidades individuais habilitadas geram sessões próprias com slot oficial, sem depender do motor tradicional de partidas entre dois times.
 
 ---
 
@@ -101,10 +106,22 @@
 
 - Modalidades são configuradas por campeonato em `championship_sports`, com regras de resultado, pontuação, desempate, cartões e duração padrão de partida.
 - A configuração da modalidade afeta diretamente a operação ao vivo, o cálculo de classificação e a exibição pública.
-- Times e atléticas podem ser cadastrados, editados e excluídos com nome, cidade e divisão.
+- Times e atléticas podem ser cadastrados, editados, ativados e inativados com nome, cidade e divisão.
 - Times podem ser criados exclusivamente para uso em eventos da liga, sem participação em jogos.
 - Campeonatos possuem ciclo de vida controlado por status: planejamento, em breve, em andamento e encerrado.
 - O sistema mantém a temporada corrente do campeonato, permitindo histórico por ano sem duplicar entidades.
+- O formato sazonal de divisões é configurado por temporada e pode diferir entre edições do mesmo campeonato.
+- Atléticas inativas permanecem no histórico, mas saem dos fluxos operacionais de criação, geração e seleção futura.
+
+---
+
+### Modalidades individuais
+
+- Atletismo e Natação operam em trilha própria de provas, atletas, inscrições, sessões e classificação por modalidade.
+- O cadastro de atletas é simples por campeonato, modalidade, naipe, divisão quando aplicável e atlética.
+- O resultado oficial de prova é baseado em colocação final, sem exigir tempo bruto ou distância bruta nesta versão.
+- As sessões individuais têm um slot oficial por dia, período e recurso, definido no wizard.
+- Apenas sessões finalizadas consolidam a pontuação oficial das modalidades individuais na classificação geral.
 
 ---
 
@@ -121,6 +138,7 @@
 - O painel exibe apenas as abas que o perfil do usuário tem permissão de acessar.
 - O nível de acesso por aba é configurável em três graus: nenhum, visualizar ou editar.
 - Operações de criação, edição e exclusão são restritas a usuários com nível de edição na aba correspondente.
+- Abas operacionais como Controle ao Vivo, Jogos, Conferência de Súmula, Sorteios e Classificação só aparecem quando já existe operação gerada e o campeonato está em andamento ou encerrado.
 - O sistema permite criar, editar e excluir usuários administrativos com identificador, nome, perfil e senha opcional.
 - Usuários criados sem senha passam pelo fluxo de primeiro acesso no próximo acesso ao sistema.
 - É possível redefinir a senha de um usuário e marcar como pendente para forçar novo fluxo de primeiro acesso.
@@ -128,6 +146,7 @@
 - Perfis críticos de sistema possuem restrições de edição.
 - O painel de registros exibe o histórico de ações administrativas com tipo de ação, recurso, dados anteriores e novos, usuário responsável e data/hora.
 - Os registros podem ser filtrados por tipo de ação, recurso afetado, usuário responsável e período.
+- A aba de Provas Individuais permanece disponível também em preparação prévia do campeonato, pois atende cadastro de atletas, inscrições, correções e sessões individuais.
 
 ---
 
