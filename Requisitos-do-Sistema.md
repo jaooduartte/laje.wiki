@@ -169,7 +169,7 @@
 - Todo o código utiliza tipagem estática com TypeScript, com tipos de domínio centralizados.
 - Alterações de schema do banco relacional devem ser versionadas por migrations.
 - Constantes, enumerações e regras de modalidade são centralizadas em módulos específicos de domínio.
-- A arquitetura futura considera frontend em React, backend em `Node.js + Express`, banco `PostgreSQL` e hospedagem em `AWS`.
+- A arquitetura futura considera frontend em React com publicação na `Vercel`, backend dedicado em `Node.js + Express`, banco `PostgreSQL` e infraestrutura operacional própria para API, banco e observabilidade.
 
 ---
 
@@ -188,7 +188,7 @@
 - Assinaturas ou mecanismos de atualização em tempo real devem ser escopados por campeonato e temporada, evitando que clientes recebam eventos de contextos que não estão visualizando.
 - Operações de placar e controle ao vivo aplicam intervalo de espera antes de persistir, reduzindo o volume de escritas durante operação contínua.
 - Consultas e atualizações devem ser sempre filtradas por campeonato, temporada, modalidade ou naipe conforme o contexto ativo.
-- O build de produção deve ser otimizado para entrega em ambiente hospedado na AWS.
+- O build de produção do frontend deve ser compatível com publicação na `Vercel`, enquanto backend e banco devem operar em infraestrutura dedicada e estável.
 - Cada página deve carregar apenas os dados necessários para seu contexto, sem consultas globais de todo o campeonato.
 
 ---

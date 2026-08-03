@@ -1,13 +1,13 @@
 ## Visão Geral
  
-Para fins de Portfólio, o LAJE passa a ser documentado como uma aplicação web com frontend em React, backend dedicado em `Node.js + Express`, banco `PostgreSQL` e hospedagem em `AWS`.
+Para fins de Portfólio, o LAJE passa a ser documentado como uma aplicação web com frontend em React publicável na `Vercel`, backend dedicado em `Node.js + Express`, banco `PostgreSQL` e infraestrutura operacional própria para API, banco e observabilidade.
  
 A arquitetura se organiza em quatro blocos principais:
  
 - **Frontend web** — React 18 + TypeScript + Vite, responsável pela interface pública e pelo painel administrativo.
 - **Backend dedicado (`laje-api`)** — API responsável por autenticação, autorização, regras de negócio e contratos do sistema.
 - **Banco de dados** — PostgreSQL relacional com schema versionado por migrations.
-- **Infraestrutura** — hospedagem, deploy e operação em ambiente AWS.
+- **Infraestrutura operacional** — deploy e operação do frontend na `Vercel` e do backend/banco em provedor dedicado definido pela arquitetura final.
  
 O sistema atende dois contextos distintos:
  
@@ -25,6 +25,7 @@ flowchart TD
 
   subgraph Frontend
     SPA[Frontend LAJE\nReact + TypeScript + Vite]
+    VERCEL[Vercel\nHospedagem do frontend]
   end
 
   subgraph Backend
@@ -36,16 +37,16 @@ flowchart TD
   end
 
   subgraph Infraestrutura
-    AWS[AWS\nHospedagem e operação]
+    CLOUD[Infraestrutura dedicada\nAPI, banco e observabilidade]
   end
 
   UP --> SPA
   ADM --> SPA
+  VERCEL --> SPA
   SPA --> API
   API --> DB
-  AWS --> SPA
-  AWS --> API
-  AWS --> DB
+  CLOUD --> API
+  CLOUD --> DB
 ```
  
 ---
@@ -78,9 +79,16 @@ O backend previsto ficará em repositório próprio (`laje-api`) e concentrará:
 A persistência principal passa a ser tratada como banco relacional `PostgreSQL`, mantendo integridade de dados, rastreabilidade e suporte às regras do domínio.
  
 ### Infraestrutura e Operação
- 
-A hospedagem planejada passa a ser em `AWS`, com evolução posterior de:
- 
+
+A arquitetura operacional aprovada considera:
+
+- frontend publicável na `Vercel`;
+- backend `laje-api` em provedor dedicado;
+- banco `PostgreSQL` gerenciado;
+- operação desacoplada do `Supabase` como backend principal.
+
+Além disso, a solução deve evoluir com:
+
 - deploy contínuo;
 - observabilidade;
 - análise estática;
@@ -120,4 +128,5 @@ A atualização em tempo real permanece como capacidade importante do produto, m
 - **Separação clara de responsabilidades** — frontend, backend, banco e infraestrutura com papéis definidos.
 - **Fonte única de verdade** — o estado persistido deve orientar classificação, chaveamento e exibição pública.
 - **Regras no backend** — a lógica crítica do domínio não deve ficar espalhada no frontend.
+- **Frontend independente do backend** — a hospedagem do frontend na `Vercel` não deve reintroduzir dependência estrutural do `Supabase` como backend principal.
 - **Evolução controlada** — a arquitetura deve permitir futuras integrações, mecanismos de tempo real e crescimento técnico do produto.

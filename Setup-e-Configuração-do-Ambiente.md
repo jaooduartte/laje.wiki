@@ -1,6 +1,6 @@
 ## Visão Geral
 
-Esta página documenta a referência de setup e infraestrutura considerada para a evolução futura do projeto LAJE.
+Esta página documenta a referência de setup, publicação e infraestrutura considerada para a entrega final do projeto LAJE no Portfólio.
 
 ---
 
@@ -18,7 +18,8 @@ A solução futura passa a considerar:
 - **Frontend** — React 18, TypeScript e Vite
 - **Backend** — Node.js + Express
 - **Banco de dados** — PostgreSQL
-- **Hospedagem** — AWS
+- **Hospedagem do frontend** — Vercel
+- **Infraestrutura do backend** — provedor dedicado definido pela arquitetura final
 - **Qualidade** — CI/CD, testes, análise estática e observabilidade
 
 ---
@@ -66,18 +67,24 @@ O banco deve estar disponível localmente ou em ambiente remoto compatível com 
 
 ---
 
-## Hospedagem e operação
+## Publicação e operação
 
-A documentação futura do projeto deve considerar:
+A entrega final do projeto deve considerar:
 
-- hospedagem em `AWS`;
+- frontend publicado na `Vercel`;
 - backend e banco desacoplados do frontend;
 - pipeline de integração e entrega contínua;
 - ambiente público estável para demonstração;
 - observabilidade e monitoramento como evolução técnica.
 
+### Diretriz de deploy por componente
+
+- **Frontend (`laje`)** — publicação em `Vercel`, com build de produção, variáveis de ambiente próprias e URL pública estável.
+- **Backend (`laje-api`)** — publicação em infraestrutura dedicada, sem depender do notebook do autor para execução contínua.
+- **Banco de dados** — `PostgreSQL` gerenciado, acessado pela API e tratado como persistência principal da solução.
+
 ---
 
 ## Observação
 
-Esta página registra o **direcionamento futuro** de setup e infraestrutura do software. Os detalhes finais de deploy e operação poderão ser refinados conforme a implementação avançar.
+Esta página registra o **direcionamento técnico aprovado** de setup e infraestrutura do software. Os detalhes finais do provedor do backend e da operação podem ser refinados pela decisão arquitetural, mas o frontend em `Vercel` e o desacoplamento do `Supabase` como backend principal permanecem como premissas do estado-alvo final.

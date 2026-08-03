@@ -4,7 +4,7 @@ O **LAJE** é uma plataforma web para gestão administrativa e divulgação púb
  
 Esta Wiki é a **fonte principal de documentação do projeto**. Qualquer pessoa deve conseguir entender o sistema, sua arquitetura e sua operação sem precisar ler o código-fonte.
 
-Para fins de Portfólio, as páginas de arquitetura, setup e requisitos também consideram o **direcionamento futuro do software**, com frontend em React, backend dedicado em `Node.js + Express`, banco `PostgreSQL` e hospedagem em `AWS`.
+Para fins de Portfólio, as páginas de arquitetura, setup e requisitos consideram o **direcionamento técnico aprovado do software**, com frontend em React publicável na `Vercel`, backend dedicado em `Node.js + Express`, banco `PostgreSQL` e infraestrutura operacional própria para API, banco, observabilidade e deploy.
  
 ---
  
@@ -45,7 +45,20 @@ O sistema centraliza em um único ambiente:
 | [Histórias de Usuário](https://github.com/jaooduartte/laje/wiki/Hist%C3%B3rias-de-Usu%C3%A1rio) | Histórias e critérios de aceite por épico |
 | [Regras Oficiais](https://github.com/jaooduartte/laje/wiki/Regras-Oficiais) | Regras institucionais e esportivas que impactam o sistema |
 | [Setup e Configuração do Ambiente](https://github.com/jaooduartte/laje/wiki/Setup-e-Configura%C3%A7%C3%A3o-do-Ambiente) | Como rodar e configurar o projeto localmente |
- 
+
+---
+
+## Mapeamento para o Portfólio
+
+As páginas abaixo atendem os artefatos documentais mínimos cobrados para a linha de Web App:
+
+| Artefato | Página principal |
+|--------|-----------|
+| Requisitos funcionais e não funcionais | [Requisitos do Sistema](https://github.com/jaooduartte/laje/wiki/Requisitos-do-Sistema) |
+| Histórias de usuário e critérios de aceite | [Histórias de Usuário](https://github.com/jaooduartte/laje/wiki/Hist%C3%B3rias-de-Usu%C3%A1rio) |
+| Arquitetura e visão C4 ou equivalente | [Arquitetura](https://github.com/jaooduartte/laje/wiki/Arquitetura) · [Modelagem de Dados](https://github.com/jaooduartte/laje/wiki/Modelagem-de-Dados) |
+| Setup, configuração e instruções de publicação | [Setup e Configuração do Ambiente](https://github.com/jaooduartte/laje/wiki/Setup-e-Configura%C3%A7%C3%A3o-do-Ambiente) |
+
 ---
  
 ## Estrutura da documentação
@@ -93,6 +106,6 @@ Setup, execução local e manutenção técnica.
 ## Princípios desta documentação
  
 - **Centralização** — a Wiki é a fonte principal; o `README` do repositório serve apenas como entrada rápida.
-- **Aderência ao produto** — o conteúdo preserva a base funcional do sistema e, nas páginas estruturais, registra o direcionamento técnico futuro do software.
+- **Aderência ao produto** — o conteúdo preserva a base funcional do sistema e, nas páginas estruturais, registra o direcionamento técnico aprovado para a entrega do Portfólio.
 - **Navegação** — cada página é autônoma e possui links cruzados para facilitar a leitura por qualquer ponto de entrada.
 - **Clareza** — preferência por listas objetivas, títulos descritivos e sem repetição desnecessária entre páginas.

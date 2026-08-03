@@ -1,11 +1,11 @@
 ## Arquitetura
 
-Para a entrega do Portfólio, o LAJE é documentado como uma aplicação web com frontend React, backend dedicado em `Node.js + Express`, banco `PostgreSQL` e hospedagem em `AWS`.
+Para a entrega do Portfólio, o LAJE é documentado como uma aplicação web com frontend React publicável na `Vercel`, backend dedicado em `Node.js + Express`, banco `PostgreSQL` e infraestrutura operacional própria para API, banco e observabilidade.
 
 - **Frontend**: React 18 + TypeScript + Vite
 - **Backend**: `Node.js + Express` em repositório próprio (`laje-api`)
 - **Persistência**: PostgreSQL
-- **Infraestrutura**: AWS
+- **Infraestrutura**: frontend em `Vercel` e backend/banco em provedor dedicado
 - **Tempo real**: capacidade prevista, com tecnologia ainda em definição
 
 A arquitetura é organizada em quatro camadas principais:
