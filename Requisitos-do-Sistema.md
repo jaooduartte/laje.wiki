@@ -89,15 +89,20 @@
 
 ### Chave / Bracket
 
-- A fase de grupos é gerada por um assistente em 13 etapas: formato da temporada, modalidades do campeonato, participantes, atléticas por modalidade, naipes, configuração de grupos, agenda, sessões das modalidades individuais, disponibilidade por modalidade, disponibilidade das atléticas, prioridade e reserva de quadras, sorteio dos grupos e revisão.
+- A fase de grupos é gerada por um assistente em 13 etapas: formato da temporada, modalidades do campeonato, participantes, atléticas por modalidade, naipes, configuração de grupos, agenda, sessões das modalidades individuais, disponibilidade por modalidade, disponibilidade das atléticas, prioridade/reserva/programação das finais, sorteio dos grupos e revisão.
 - O formato sazonal da temporada define se o campeonato opera com divisões separadas ou unificadas.
 - O sistema valida conflitos de horário, local, recurso, quadra, disponibilidade e reserva antes de confirmar a geração.
 - O sistema permite gerar uma prévia da estrutura antes de confirmar.
 - O mata-mata é gerado a partir da classificação dos grupos conforme a configuração da chave.
+- O sistema pré-cria a árvore completa do mata-mata coletivo como placeholders agendados, mesmo antes de as duas atléticas de cada confronto estarem definidas.
+- Quando um confronto eliminatório ainda não tem as duas atléticas conhecidas, ele permanece visível como slot `A definir` no admin e na agenda pública.
+- Quando o confronto passa a ter as duas atléticas definidas, o jogo real herda a agenda planejada do placeholder sem redistribuição genérica.
 - A geração do mata-mata exige que empates pendentes de resolução sejam resolvidos antes de prosseguir.
 - A progressão na chave é automática conforme os resultados das partidas são registrados.
 - A chave pode incluir disputa de terceiro lugar ou outras configurações conforme o regulamento do campeonato.
 - A visualização da chave é atualizada em tempo real quando resultados ou estrutura são alterados.
+- A etapa de prioridade e reserva também pode programar blocos manuais de final por quadra, dia e período, com ordem explícita entre modalidades e naipes.
+- A exceção de compatibilidade de quadra vale somente para `FINAL`: uma modalidade pode usar a quadra na final se houver bloco manual, mesmo sem estar habilitada ali para fase de grupos, mata-mata comum ou semifinal.
 - Modalidades individuais habilitadas geram sessões próprias com slot oficial, sem depender do motor tradicional de partidas entre dois times.
 
 ---
@@ -121,6 +126,7 @@
 - O cadastro de atletas é simples por campeonato, modalidade, naipe, divisão quando aplicável e atlética.
 - O resultado oficial de prova é baseado em colocação final, sem exigir tempo bruto ou distância bruta nesta versão.
 - As sessões individuais têm um slot oficial por dia, período e recurso, definido no wizard.
+- A configuração sazonal das modalidades individuais permite definir por modalidade quantas colocações pontuam e qual pontuação cada colocação recebe.
 - Apenas sessões finalizadas consolidam a pontuação oficial das modalidades individuais na classificação geral.
 
 ---

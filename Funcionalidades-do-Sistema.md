@@ -174,6 +174,11 @@ Assistente administrativo em múltiplas etapas para montar a edição sazonal do
 - O formato sazonal pode ser separado por divisões ou unificado, com regras próprias de fechamento da temporada.
 - A agenda usa catálogo global de locais e recursos, reutilizável entre campeonatos.
 - Sessões de Atletismo e Natação recebem slot oficial próprio com dia, período e recurso.
+- A etapa de sessões individuais permite configurar a pontuação por modalidade com quantidade customizável de colocações pontuadas e tabela explícita de pontos por posição em navegação horizontal, facilitando a revisão de muitas colocações na mesma tela.
+- A mesma etapa destaca o status do slot oficial de cada sessão no cabeçalho do card e avisa quando não há recurso compatível para a modalidade no dia selecionado.
+- As etapas de disponibilidade das modalidades e das atléticas usam grade de datas em três colunas com ação global por card: quando todos os períodos estão marcados, o atalho passa a exibir `Desmarcar todos`.
+- Na disponibilidade das atléticas, a tela agora agrupa cada modalidade por abas de naipe (`Feminino`/`Masculino`), com busca e filtro por atlética para reduzir a rolagem da página.
+- A disponibilidade das atléticas só mostra slots ainda liberados para a competição na etapa anterior; se um dia ou período foi fechado na disponibilidade da modalidade, ele some da visão da atlética e permanece indisponível para a geração.
 - A revisão final destaca conflitos de disponibilidade, reservas duras, sessões sem slot e modalidades sem participantes.
 
 ---

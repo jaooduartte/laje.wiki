@@ -186,7 +186,24 @@ Estrutura **operacional e derivada**. Organizada em edição → grupos → conf
 
 A fase de grupos é gerada pelo assistente de chaveamento. O mata-mata é gerado a partir da classificação dos grupos, com seeding serpentino. A progressão é automática conforme os resultados.
 
-O setup da chave também persiste agenda, períodos globais, disponibilidade por modalidade, disponibilidade por atlética, sessões individuais e reservas de recurso.
+O setup da chave também persiste agenda, períodos globais, disponibilidade por modalidade, disponibilidade por atlética, sessões individuais, reservas de recurso e programação manual de finais.
+
+Nos confrontos de mata-mata, `championship_bracket_matches` também pode carregar agenda planejada no próprio slot, independentemente da existência de um `match_id` real. Esse planejamento suporta placeholders visíveis ao admin e ao público enquanto as equipes classificadas ainda não foram resolvidas.
+
+Campos planejados relevantes incluem:
+
+- `planned_scheduled_date`
+- `planned_period`
+- `planned_scheduled_slot`
+- `planned_queue_position`
+- `planned_start_time`
+- `planned_end_time`
+- `planned_location_group_id`
+- `planned_court_group_id`
+- `planned_location_name`
+- `planned_court_name`
+
+Quando o confronto passa a ter as duas equipes conhecidas, o `match` real herda essa agenda planejada em vez de ser redistribuído genericamente.
 
 ---
 
@@ -199,6 +216,7 @@ Estruturas operacionais usadas na geração do campeonato e no agendamento das m
 - `championship_team_competition_availability` — disponibilidade por atlética dentro de cada competição
 - `championship_bracket_location_templates` — catálogo global de locais com recursos/quadras e modalidades compatíveis
 - `resource_locks` e estruturas derivadas do setup — reservas opcionais ou bloqueios duros por recurso, dia e período
+- `knockout_program_blocks` — blocos manuais de `FINAL` por data, período, recurso, modalidade, escopo de divisão, sequência de naipes e ordem de exibição
 
 Essas estruturas compõem a base da agenda gerada automaticamente e da validação de conflitos do wizard.
 

@@ -122,7 +122,9 @@ O Estatuto define a estrutura organizacional da liga, os papéis institucionais,
 - **Atletismo** e **Natação** operam por sessões únicas por modalidade, naipe e divisão quando aplicável.
 - Cada sessão tem dia, período e recurso oficial definidos na configuração do campeonato.
 - Provas individuais usam colocação final oficial como entrada de resultado.
-- A pontuação base do Interlaje segue o modelo **24 a 1**, com revezamento usando multiplicador configurável, padrão **2x**.
+- A pontuação das modalidades individuais é configurada no wizard por modalidade, em uma tabela explícita de colocações (`1º..Nº`) com pontos por posição.
+- O preset inicial do Interlaje continua sendo **24, 22, 20, 18, 16, 15 ... até 1 ponto**, mas o operador pode ajustar a quantidade de colocações pontuadas e o valor de cada posição.
+- O multiplicador de revezamento continua configurável por modalidade, com padrão **2x**.
 - A consolidação oficial da pontuação só acontece após o encerramento da sessão individual.
 ---
 
@@ -131,10 +133,13 @@ O Estatuto define a estrutura organizacional da liga, os papéis institucionais,
 - A estrutura da chave é gerada a partir da configuração do campeonato por um assistente em etapas.
 - A **fase de grupos** define times, grupos, agenda, locais, recursos e restrições operacionais. O sistema valida conflitos antes de confirmar a geração.
 - O **mata-mata** é gerado a partir da classificação dos grupos conforme a configuração da chave. Empates pendentes de resolução bloqueiam a geração.
+- O mata-mata coletivo passa a existir como árvore completa de placeholders planejados, com slots `A definir`, antes da definição final de todas as equipes classificadas.
 - A chave progride automaticamente conforme os resultados das partidas são registrados.
 - A configuração da chave pode incluir disputa de terceiro lugar ou outras definições conforme o regulamento do campeonato.
 - A visualização da chave é atualizada em tempo real quando resultados ou estrutura são alterados.
-- O wizard do campeonato inclui etapas explícitas de formato sazonal, agenda, sessões individuais, disponibilidades, reservas de recurso, sorteio e revisão.
+- O wizard do campeonato inclui etapas explícitas de formato sazonal, agenda, sessões individuais, disponibilidades, reservas de recurso, programação manual das finais, sorteio e revisão.
+- A programação manual das finais define blocos fortes por quadra, dia e período, preservando a ordem dos naipes e impedindo interleaving de outra modalidade dentro do bloco.
+- A exceção de compatibilidade de quadra vale apenas para esses blocos de `FINAL`: jogos normais continuam obedecendo a compatibilidade padrão do recurso.
 
 ---
 

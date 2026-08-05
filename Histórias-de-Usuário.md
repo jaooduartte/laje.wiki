@@ -125,14 +125,18 @@
 
 **Critérios de aceite**
 
-- O assistente guia o organizador por 13 etapas: formato da temporada, modalidades do campeonato, participantes, atléticas por modalidade, naipes, configuração de grupos, agenda, sessões das modalidades individuais, disponibilidade por modalidade, disponibilidade das atléticas, prioridade e reserva de quadras, sorteio dos grupos e revisão.
+- O assistente guia o organizador por 13 etapas: formato da temporada, modalidades do campeonato, participantes, atléticas por modalidade, naipes, configuração de grupos, agenda, sessões das modalidades individuais, disponibilidade por modalidade, disponibilidade das atléticas, prioridade/reserva/programação das finais, sorteio dos grupos e revisão.
 - Cada etapa possui validação própria com mensagens de erro claras.
 - O sistema permite gerar uma prévia antes de confirmar a geração.
 - O sistema permite configurar a temporada com divisões separadas ou unificadas, conforme a edição do campeonato.
 - O sistema permite restringir disponibilidade por modalidade, por atlética e por recurso antes da geração.
 - Sessões de Atletismo e Natação possuem slot oficial próprio, com dia, período e recurso definidos no wizard.
+- O sistema permite programar blocos manuais de final por quadra, dia e período, definindo a ordem dos naipes dentro do bloco.
+- Um bloco manual de final pode autorizar a final de uma modalidade em uma quadra mesmo quando essa modalidade não está liberada para a geração normal de jogos naquela quadra.
 - Se houver conflito de horário, local, quadra, recurso reservado ou indisponibilidade operacional, o sistema informa e aguarda correção.
 - Após confirmar, os grupos, jogos da fase de grupos e agenda são gerados e salvos.
+- O mata-mata coletivo é pré-criado como árvore completa de placeholders agendados, com confrontos `A definir` até que os classificados sejam conhecidos.
+- Quando um confronto eliminatório passa a ter as duas atléticas definidas, o jogo real herda exatamente a agenda planejada do placeholder.
 - Para gerar o mata-mata, o sistema verifica se há empates pendentes de resolução; se houver, exige resolução antes de prosseguir.
 - A visualização da chave é atualizada automaticamente quando resultados ou estrutura forem alterados.
 - Times classificados para fases seguintes devem ser corretamente derivados dos resultados anteriores, sem reutilização indevida de participantes fixos.
