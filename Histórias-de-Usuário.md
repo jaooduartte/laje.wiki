@@ -131,8 +131,8 @@
 - O sistema permite configurar a temporada com divisões separadas ou unificadas, conforme a edição do campeonato.
 - O sistema permite restringir disponibilidade por modalidade, por atlética e por recurso antes da geração.
 - Sessões de Atletismo e Natação possuem slot oficial próprio, com dia, período e recurso definidos no wizard.
-- O sistema permite programar blocos manuais de final por quadra, dia e período, definindo a ordem dos naipes dentro do bloco.
-- Um bloco manual de final pode autorizar a final de uma modalidade em uma quadra mesmo quando essa modalidade não está liberada para a geração normal de jogos naquela quadra.
+- O sistema permite programar blocos manuais de final por quadra, dia e período; a sequência de naipes é derivada automaticamente dos naipes ativos da modalidade e divisão, com feminino antes de masculino ou somente misto.
+- Um bloco manual de final pode autorizar a final de uma modalidade em uma quadra mesmo quando ela não atende à compatibilidade padrão do recurso. Por ser uma reserva explícita do organizador, sua configuração não é apagada por uma indisponibilidade da etapa 9; conflitos operacionais continuam sendo informados antes da geração.
 - Se houver conflito de horário, local, quadra, recurso reservado ou indisponibilidade operacional, o sistema informa e aguarda correção.
 - Após confirmar, os grupos, jogos da fase de grupos e agenda são gerados e salvos.
 - O mata-mata coletivo é pré-criado como árvore completa de placeholders agendados, com confrontos `A definir` até que os classificados sejam conhecidos.

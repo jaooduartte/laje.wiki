@@ -93,6 +93,9 @@
 - O formato sazonal da temporada define se o campeonato opera com divisões separadas ou unificadas.
 - O sistema valida conflitos de horário, local, recurso, quadra, disponibilidade e reserva antes de confirmar a geração.
 - O sistema permite gerar uma prévia da estrutura antes de confirmar.
+- Na etapa de sorteio, cada card de modalidade, naipe e divisão começa com os grupos recolhidos; o administrador pode expandi-los individualmente sem perder o acesso ao botão de sorteio.
+- Na revisão final, as prévias de cada dia começam recolhidas e podem ser expandidas individualmente pelo administrador para consultar quadras, jogos, intervalos e reservas.
+- Na etapa de programação, a numeração visual dos jogos pode seguir por quadra, por modalidade e naipe, ou somente por modalidade. No modo somente por modalidade, a sequência continua ao alternar entre os naipes da mesma modalidade, inclusive quando os jogos ocorrem em quadras diferentes.
 - O mata-mata é gerado a partir da classificação dos grupos conforme a configuração da chave.
 - O sistema pré-cria a árvore completa do mata-mata coletivo como placeholders agendados, mesmo antes de as duas atléticas de cada confronto estarem definidas.
 - Quando um confronto eliminatório ainda não tem as duas atléticas conhecidas, ele permanece visível como slot `A definir` no admin e na agenda pública.
@@ -101,9 +104,17 @@
 - A progressão na chave é automática conforme os resultados das partidas são registrados.
 - A chave pode incluir disputa de terceiro lugar ou outras configurações conforme o regulamento do campeonato.
 - A visualização da chave é atualizada em tempo real quando resultados ou estrutura são alterados.
-- A etapa de prioridade e reserva também pode programar blocos manuais de final por quadra, dia e período, com ordem explícita entre modalidades e naipes.
+- A etapa de prioridade e reserva também pode programar blocos manuais de final por quadra, dia e período; a ordem entre blocos é explícita, e os naipes de cada bloco são derivados automaticamente da modalidade e divisão.
+- Em `Agrupar por naipe`, com exatamente dois naipes ativos, a quadra pode alternar a prioridade depois de uma fase eliminatória exclusiva: a fase de grupos mantém a prioridade base, e a próxima fase compartilhada começa pelo outro naipe. A ordem alternada segue no mata-mata, enquanto blocos manuais de final permanecem prioritários.
+- Na etapa de atléticas por modalidade, cada modalidade começa recolhida e pode ser expandida individualmente para selecionar suas atléticas.
+- Na etapa de naipes, cada modalidade começa recolhida e pode ser expandida individualmente para selecionar atléticas em cada naipe.
+- Os cards de dia da etapa de prioridade e reserva começam recolhidos e podem ser expandidos individualmente para configurar as quadras, metas e preferências daquele dia. O cabeçalho consolidado informa se o dia está sem pendências ou quantas pendências operacionais precisam de revisão, além da quantidade de jogos definida por modalidade em cada quadra.
+- Blocos manuais de final são reservas explícitas: uma indisponibilidade configurada na etapa 9 não os remove do rascunho. Conflitos operacionais permanecem visíveis para correção antes da geração.
 - A exceção de compatibilidade de quadra vale somente para `FINAL`: uma modalidade pode usar a quadra na final se houver bloco manual, mesmo sem estar habilitada ali para fase de grupos, mata-mata comum ou semifinal.
 - Modalidades individuais habilitadas geram sessões próprias com slot oficial, sem depender do motor tradicional de partidas entre dois times.
+- Na etapa de disponibilidade por modalidade, cada combinação de modalidade, naipe e divisão começa recolhida e pode ser expandida individualmente para configurar dias e janelas de horário.
+- Na etapa de disponibilidade das atléticas, as atléticas começam recolhidas e, ao expandi-las, cada modalidade pode ser aberta individualmente para configurar seus naipes e dias disponíveis.
+- Na etapa de agenda, cada dia cadastrado começa recolhido e novos dias são adicionados no cabeçalho, junto à opção de replicar os dados anteriores. Ao expandi-lo, os horários ficam em uma coluna à esquerda e os locais, quadras e bloqueios ficam à direita em telas largas; as quadras podem ocupar até três colunas e os horários de cada bloqueio são configurados verticalmente.
 
 ---
 

@@ -186,7 +186,7 @@ Estrutura **operacional e derivada**. Organizada em edição → grupos → conf
 
 A fase de grupos é gerada pelo assistente de chaveamento. O mata-mata é gerado a partir da classificação dos grupos, com seeding serpentino. A progressão é automática conforme os resultados.
 
-O setup da chave também persiste agenda, períodos globais, disponibilidade por modalidade, disponibilidade por atlética, sessões individuais, reservas de recurso e programação manual de finais.
+O setup da chave também persiste agenda, janelas reais de disponibilidade por modalidade e por atlética, sessões individuais, reservas de recurso e programação manual de finais. Os períodos globais continuam serializados apenas como camada de compatibilidade para payloads e rotinas legadas.
 
 Nos confrontos de mata-mata, `championship_bracket_matches` também pode carregar agenda planejada no próprio slot, independentemente da existência de um `match_id` real. Esse planejamento suporta placeholders visíveis ao admin e ao público enquanto as equipes classificadas ainda não foram resolvidas.
 
@@ -211,14 +211,16 @@ Quando o confronto passa a ter as duas equipes conhecidas, o `match` real herda 
 
 Estruturas operacionais usadas na geração do campeonato e no agendamento das modalidades.
 
-- `championship_schedule_periods` ou estrutura equivalente no setup — períodos globais por dia, como matutino e vespertino
-- `championship_competition_period_availability` — disponibilidade por competição coletiva (`modalidade + naipe + divisão/null`)
-- `championship_team_competition_availability` — disponibilidade por atlética dentro de cada competição
+- `competition_date_availability` — disponibilidade autoritativa por competição coletiva em cada data, com `mode = FULL_DAY | CUSTOM | UNAVAILABLE` e janelas opcionais
+- `team_competition_date_availability` — disponibilidade autoritativa por atlética dentro de cada competição/data, no mesmo formato de janelas reais
+- `championship_schedule_periods` ou estrutura equivalente no setup — períodos globais por dia, mantidos como compatibilidade temporária
+- `championship_competition_period_availability` — fallback legado de disponibilidade por competição coletiva (`modalidade + naipe + divisão/null`)
+- `championship_team_competition_availability` — fallback legado de disponibilidade por atlética dentro de cada competição
 - `championship_bracket_location_templates` — catálogo global de locais com recursos/quadras e modalidades compatíveis
 - `resource_locks` e estruturas derivadas do setup — reservas opcionais ou bloqueios duros por recurso, dia e período
-- `knockout_program_blocks` — blocos manuais de `FINAL` por data, período, recurso, modalidade, escopo de divisão, sequência de naipes e ordem de exibição
+- `knockout_program_blocks` — blocos manuais de `FINAL` por data, período, recurso, modalidade, escopo de divisão, sequência de naipes derivada automaticamente e ordem de exibição
 
-Essas estruturas compõem a base da agenda gerada automaticamente e da validação de conflitos do wizard.
+Essas estruturas compõem a base da agenda gerada automaticamente, da redistribuição operacional e da prévia transacional do wizard. Para jogos coletivos, o backend prioriza as matrizes por data; o modelo por período só é consultado quando as janelas novas não estiverem presentes.
 
 ---
 

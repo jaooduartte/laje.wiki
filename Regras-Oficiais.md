@@ -31,6 +31,8 @@ As definições principais refletidas no sistema incluem:
 - políticas de movimentação entre divisões ao final da temporada
 - trilha própria de sessões, provas e pontuação para **Atletismo** e **Natação**
 - critérios específicos de desempate por modalidade, incluindo **cartões azuis** e **penalidades de 2 minutos** no Handebol
+- comparação proporcional entre melhores segundos e terceiros de grupos com tamanhos diferentes, conforme Art. 8º
+- classificação geral por colocação final de cada modalidade, naipe e divisão, conforme Art. 33
 
 > Diferente das edições anteriores, parte relevante do regulamento do Interlaje 2026 deixou de depender de comportamento hardcoded e passou a ser modelada explicitamente no wizard, nas configurações sazonais e nas modalidades do campeonato.
 
@@ -86,6 +88,7 @@ O Estatuto define a estrutura organizacional da liga, os papéis institucionais,
 - No **Handebol**, o sistema também suporta **cartões azuis** e **penalidades de 2 minutos** como agregados disciplinares oficiais de desempate.
 - A pontuação por resultado (vitória, empate, derrota) é definida por modalidade e aplicada automaticamente no cálculo de classificação.
 - Os **critérios de desempate** seguem a regra definida para a modalidade no contexto do campeonato (pontos, saldo, gols pró, confronto direto, cartões, etc.).
+- No Interlaje, a ordem regulamentar é resolvida no banco e a interface apenas apresenta a classificação retornada; empates que chegam ao sorteio ficam pendentes de decisão auditável da organização.
 - A duração padrão da partida é usada na geração automática de agenda.
 - No Interlaje, **Atletismo** e **Natação** usam configuração própria de prova e pontuação, sem depender do motor de partidas entre duas atléticas.
 
@@ -114,6 +117,7 @@ O Estatuto define a estrutura organizacional da liga, os papéis institucionais,
 - As regras de pontuação e os critérios de desempate seguem a configuração da modalidade no campeonato.
 - A ordenação respeita a regra de desempate aplicada à modalidade no campeonato.
 - A classificação geral oficial da temporada pode consolidar modalidades coletivas e modalidades individuais finalizadas.
+- No Interlaje, a classificação geral não soma pontos de partidas: cada colocação final confirmada de modalidade, naipe e divisão converte para a escala do Art. 33 (24 a 1 ponto). O bônus de abertura é lançado separadamente, com justificativa e auditoria.
 
 ---
 
@@ -122,6 +126,7 @@ O Estatuto define a estrutura organizacional da liga, os papéis institucionais,
 - **Atletismo** e **Natação** operam por sessões únicas por modalidade, naipe e divisão quando aplicável.
 - Cada sessão tem dia, período e recurso oficial definidos na configuração do campeonato.
 - Provas individuais usam colocação final oficial como entrada de resultado.
+- O admin registra a colocação apurada oficialmente em campo; tempos, distâncias e critérios técnicos de desempate permanecem sob responsabilidade da arbitragem presencial.
 - A pontuação das modalidades individuais é configurada no wizard por modalidade, em uma tabela explícita de colocações (`1º..Nº`) com pontos por posição.
 - O preset inicial do Interlaje continua sendo **24, 22, 20, 18, 16, 15 ... até 1 ponto**, mas o operador pode ajustar a quantidade de colocações pontuadas e o valor de cada posição.
 - O multiplicador de revezamento continua configurável por modalidade, com padrão **2x**.
@@ -134,6 +139,7 @@ O Estatuto define a estrutura organizacional da liga, os papéis institucionais,
 - A **fase de grupos** define times, grupos, agenda, locais, recursos e restrições operacionais. O sistema valida conflitos antes de confirmar a geração.
 - O **mata-mata** é gerado a partir da classificação dos grupos conforme a configuração da chave. Empates pendentes de resolução bloqueiam a geração.
 - O mata-mata coletivo passa a existir como árvore completa de placeholders planejados, com slots `A definir`, antes da definição final de todas as equipes classificadas.
+- Quando a quantidade de classificados diretos não fecha a chave, o Interlaje completa somente as vagas necessárias com melhores segundos ou, quando já há dois classificados por grupo, melhores terceiros. Em grupos de tamanhos distintos, essa comparação usa pontos proporcionais, saldo, gols marcados, menos amarelos, menos vermelhos e sorteio.
 - A chave progride automaticamente conforme os resultados das partidas são registrados.
 - A configuração da chave pode incluir disputa de terceiro lugar ou outras definições conforme o regulamento do campeonato.
 - A visualização da chave é atualizada em tempo real quando resultados ou estrutura são alterados.

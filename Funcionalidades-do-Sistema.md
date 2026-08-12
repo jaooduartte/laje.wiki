@@ -176,10 +176,12 @@ Assistente administrativo em múltiplas etapas para montar a edição sazonal do
 - Sessões de Atletismo e Natação recebem slot oficial próprio com dia, período e recurso.
 - A etapa de sessões individuais permite configurar a pontuação por modalidade com quantidade customizável de colocações pontuadas e tabela explícita de pontos por posição em navegação horizontal, facilitando a revisão de muitas colocações na mesma tela.
 - A mesma etapa destaca o status do slot oficial de cada sessão no cabeçalho do card e avisa quando não há recurso compatível para a modalidade no dia selecionado.
-- As etapas de disponibilidade das modalidades e das atléticas usam grade de datas em três colunas com ação global por card: quando todos os períodos estão marcados, o atalho passa a exibir `Desmarcar todos`.
+- As etapas de disponibilidade das modalidades e das atléticas usam grade de datas em três colunas com janelas reais por dia (`FULL_DAY`, `CUSTOM`, `UNAVAILABLE`), preservando `MATUTINO`/`VESPERTINO` apenas como compatibilidade temporária do payload e de fluxos manuais.
 - Na disponibilidade das atléticas, a tela agora agrupa cada modalidade por abas de naipe (`Feminino`/`Masculino`), com busca e filtro por atlética para reduzir a rolagem da página.
-- A disponibilidade das atléticas só mostra slots ainda liberados para a competição na etapa anterior; se um dia ou período foi fechado na disponibilidade da modalidade, ele some da visão da atlética e permanece indisponível para a geração.
-- A revisão final destaca conflitos de disponibilidade, reservas duras, sessões sem slot e modalidades sem participantes.
+- A disponibilidade das atléticas só mostra datas ainda liberadas para a competição na etapa anterior; a edição da atlética acontece sobre a interseção `agenda do dia × modalidade × atlética`.
+- O rascunho é reconciliado automaticamente entre etapas: se uma modalidade coletiva ficar sem janela jogável em um dia, as metas e preferências daquela modalidade na quadra são removidas; blocos manuais de final retiram os naipes indisponíveis e desaparecem quando nenhum naipe do escopo continua jogável. O sistema informa o ajuste e preserva os vínculos físicos da quadra e bloqueios manuais independentes.
+- A revisão final apresenta, de forma resumida, a quantidade prevista de jogos coletivos por modalidade, naipe e divisão, considerando grupos, mata-mata e final, sem disputa de terceiro lugar. Modalidades individuais aparecem separadamente pela quantidade de sessões configuradas.
+- Os diagnósticos operacionais permanecem abaixo do resumo para apontar indisponibilidades, bloqueios, conflitos e falta de espaço; a programação exata do backend continua sendo uma ação manual.
 
 ---
 
