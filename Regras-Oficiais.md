@@ -106,6 +106,9 @@ O Estatuto define a estrutura organizacional da liga, os papéis institucionais,
 - Ao finalizar uma partida, a classificação é recalculada automaticamente e a progressão na chave é atualizada.
 - Ao excluir uma partida, os dados derivados afetados são reconstruídos.
 - A geração automática de agenda valida conflitos de horário, local e quadra, exibindo mensagens de conflito ao administrador.
+- Na fase de grupos, o descanso da atlética é calculado entre jogos do **mesmo naipe**, independentemente da modalidade. Na mesma quadra, uma atlética que participou do jogo na posição 1 só pode voltar a jogar a partir da posição 5. A posição é a posição física do horário na sequência da quadra; janelas ainda vazias também contam como posições disponíveis. Quando os jogos estão em quadras diferentes, o intervalo mínimo equivale a quatro vezes a maior duração entre as duas partidas.
+- Jogos de naipes diferentes não geram intervalo mínimo de descanso entre si. Conflitos físicos de ocupação da mesma quadra continuam bloqueados normalmente.
+- Jogos de mata-mata não recebem essa restrição de descanso, pois sua sequência depende da progressão dos confrontos.
 
 ---
 
@@ -146,6 +149,9 @@ O Estatuto define a estrutura organizacional da liga, os papéis institucionais,
 - O wizard do campeonato inclui etapas explícitas de formato sazonal, agenda, sessões individuais, disponibilidades, reservas de recurso, programação manual das finais, sorteio e revisão.
 - A programação manual das finais define blocos fortes por quadra, dia e período, preservando a ordem dos naipes e impedindo interleaving de outra modalidade dentro do bloco.
 - A exceção de compatibilidade de quadra vale apenas para esses blocos de `FINAL`: jogos normais continuam obedecendo a compatibilidade padrão do recurso.
+- A prévia exata e a agenda definitiva usam a mesma regra central de descanso. Se o encaixe guloso deixar uma partida pendente, a prévia tenta realocar uma partida já programada para outro horário compatível antes de declarar falha.
+- Na fase de grupos, todos os confrontos são montados pelo mesmo round-robin da agenda definitiva. Dentro de cada modalidade, naipe e grupo, uma rodada só pode começar depois que todos os jogos das rodadas anteriores terminarem. O backtracking deve mover uma rodada posterior quando for necessário abrir espaço para uma rodada anterior pendente.
+- Tanto o encaixe inicial quanto qualquer realocação usam somente slots cujo início e término estejam dentro do horário configurado para o dia. Um jogo não pode começar nem terminar depois do encerramento diário — por exemplo, quando o dia termina às 20h, não existe jogo após as 20h.
 
 ---
 

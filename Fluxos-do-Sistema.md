@@ -164,14 +164,19 @@ flowchart TD
   A([Acessa configuração de chaveamento]) --> B[Define participantes e modalidades]
   B --> C[Distribui times nos grupos]
   C --> D[Configura agenda e locais]
-  D --> E[Gera pré-visualização]
+  D --> E[Inicia job durável de pré-visualização]
 
-  E --> F{Existe conflito?}
+  E --> E1[Worker processa lotes curtos]
+  E1 --> E2{Job concluído?}
+  E2 -->|Não| E1
+  E2 -->|Sim| F
+
+  F{Existe conflito?}
 
   F -->|Sim| F1([Exibe erro])
   F1 --> D
 
-  F -->|Não| G[Gera fase de grupos e jogos]
+  F -->|Não| G[Materializa a programação armazenada]
 
   G --> H{Existe empate pendente?}
 

@@ -181,7 +181,8 @@ Assistente administrativo em múltiplas etapas para montar a edição sazonal do
 - A disponibilidade das atléticas só mostra datas ainda liberadas para a competição na etapa anterior; a edição da atlética acontece sobre a interseção `agenda do dia × modalidade × atlética`.
 - O rascunho é reconciliado automaticamente entre etapas: se uma modalidade coletiva ficar sem janela jogável em um dia, as metas e preferências daquela modalidade na quadra são removidas; blocos manuais de final retiram os naipes indisponíveis e desaparecem quando nenhum naipe do escopo continua jogável. O sistema informa o ajuste e preserva os vínculos físicos da quadra e bloqueios manuais independentes.
 - A revisão final apresenta, de forma resumida, a quantidade prevista de jogos coletivos por modalidade, naipe e divisão, considerando grupos, mata-mata e final, sem disputa de terceiro lugar. Modalidades individuais aparecem separadamente pela quantidade de sessões configuradas.
-- Os diagnósticos operacionais permanecem abaixo do resumo para apontar indisponibilidades, bloqueios, conflitos e falta de espaço; a programação exata do backend continua sendo uma ação manual.
+- A programação exata respeita a quantidade de jogos definida para cada modalidade por quadra e dia. Quando mais de uma modalidade disputa o mesmo horário físico, as metas ainda não atendidas são priorizadas e a modalidade preferencial funciona como desempate.
+- Os diagnósticos operacionais permanecem abaixo do resumo para apontar indisponibilidades, bloqueios, conflitos e falta de espaço; a programação exata do backend continua sendo uma ação manual. Se o cálculo não conseguir encaixar todos os jogos, a revisão identifica cada confronto, modalidade, naipe, grupo, rodada e o motivo do bloqueio mesmo sem um resumo concluído.
 
 ---
 
