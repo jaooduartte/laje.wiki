@@ -108,7 +108,7 @@ Gerenciamento completo das partidas do calendário competitivo.
 - Integração automática com o chaveamento: jogos associados à fase de grupos ou mata-mata refletem resultados na estrutura da chave.
 - Impacto automático na classificação ao finalizar ou excluir uma partida, com recalculação das tabelas de classificação afetadas.
 - Suporte à geração de agenda com validação de conflitos de horário, local e quadra, com mensagens de conflito apresentadas ao administrador.
-- No Handebol, suporte a cartões azuis e penalidades de 2 minutos com reflexo na classificação oficial.
+- No Handebol, suporte a cartões azuis e penalidades de 2 minutos com reflexo na classificação oficial. Os cards administrativos e públicos (Ao Vivo, Agenda e Campeonato) exibem o indicador de cartão azul por equipe, inclusive quando a contagem está zerada.
 
 ---
 
@@ -132,7 +132,7 @@ Operação em tempo real das partidas. Destinado a operadores de mesa e administ
 - Uma sessão com agendamento completo inicia em qualquer data quando o campeonato está em andamento. Enquanto está ao vivo, pode voltar para agendada mediante confirmação, preservando os resultados não encerrados; também pode ser encerrada ou reaberta. Sessões pendentes de agenda não disponibilizam ações operacionais.
 - O registro de resultado abre no próprio card da sessão, uma prova por vez. Tempo em milissegundos define a ordem crescente para provas cronometradas e marca em centímetros define a ordem decrescente para arremesso e salto. Empates precisam de resolução da arbitragem antes da confirmação.
 - O W.O. é aplicado por atlética em uma única prova, remove classificação, vale zero ponto e não altera outras provas. Em revisão, início, retorno, encerramento, W.O. e registro de resultados permanecem bloqueados também no banco.
-- A aba Jogos também apresenta essas sessões como cartões próprios e oferece o atalho para registrar os resultados na área de Provas Individuais.
+- A aba Jogos apresenta essas sessões ao final da listagem de jogos coletivos, no mesmo formato horizontal: modalidade e badges, resumo da sessão e menu de ações. O conteúdo é adaptado para provas, sem simular um confronto entre duas atléticas; o menu oferece o atalho para registrar resultados na área de Provas Individuais.
 - Em revisão, Jogos e Controle de jogos ficam disponíveis para conferência, mas iniciar ou encerrar partidas, lançar placar, W.O. e operar sessões individuais continua bloqueado.
 - As abas operacionais completas só aparecem quando a edição já foi gerada e o campeonato está em andamento ou encerrado.
 
