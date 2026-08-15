@@ -235,7 +235,7 @@ Conjunto de entidades usado por Atletismo e Natação, separado do motor tradici
 - `championship_individual_team_standings` — pontuação agregada por atlética dentro da modalidade individual
 - `championship_award_players` — reaproveitada como base operacional de atletas cadastrados no campeonato
 
-Resultados de provas são registrados por colocação final oficial. A classificação geral do campeonato passa a consolidar standings coletivos e standings de modalidades individuais.
+Resultados de provas registram a métrica canônica por inscrição: milissegundos para provas cronometradas e centímetros para arremesso ou salto. A colocação e os pontos são derivados da métrica; W.O. não recebe colocação nem pontuação. A classificação geral do campeonato consolida standings coletivos e standings de modalidades individuais.
 
 ---
 

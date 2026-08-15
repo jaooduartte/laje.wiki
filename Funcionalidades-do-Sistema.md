@@ -49,6 +49,12 @@ Organiza os jogos do calendário competitivo para facilitar o planejamento do p�
 - Permite filtrar por campeonato, time, modalidade e grupo.
 - Considera a divisão dos times quando o campeonato utiliza divisões.
 
+### Reprogramar agenda (Admin)
+
+- A área administrativa é organizada em Horários e intervalos, Sessões individuais, Classificação para o mata-mata, Prioridades de quadra, Prioridades do mata-mata e Locais e quadras.
+- Em revisão, cada alteração que possa redistribuir jogos calcula uma prévia sem persistir dados, informa os jogos afetados e exige confirmação para aplicar.
+- A confirmação usa a versão atual da agenda; uma prévia desatualizada é recusada. Depois de Em andamento, a área é somente leitura.
+
 ---
 
 ### Calendário da Liga
@@ -115,12 +121,20 @@ Operação em tempo real das partidas. Destinado a operadores de mesa e administ
 - Atualização de placar por pontos para modalidades que utilizam essa regra.
 - Atualização de sets e parciais para modalidades que utilizam sets como critério de resultado.
 - Registro de cartões amarelos e vermelhos por time quando a modalidade suporta.
-- No Handebol, registro adicional de cartões azuis e penalidades de 2 minutos por time.
+- No Handebol, cartões amarelos, vermelhos, azuis e penalidades de 2 minutos são registrados por time no mesmo painel disciplinar; cartões azuis e penalidades de 2 minutos permanecem como contagens independentes.
 - Alterações são salvas automaticamente com intervalo de espera, sem necessidade de confirmação manual a cada ação.
 - Encerramento da partida com atualização de status para finalizado, disparando recalculo de classificação e progressão no chaveamento.
 - Atualizações propagadas em tempo real para as páginas públicas e para outros clientes conectados ao painel.
 - Usuários sem permissão de edição na aba de controle só visualizam, sem acesso às ações de operação.
-- Abas operacionais só aparecem quando a edição do campeonato já foi gerada e o campeonato está em andamento ou encerrado.
+- Os filtros reúnem modalidades coletivas e individuais, naipe, divisão, grupo, local, quadra e a visualização exclusiva de jogos ao vivo. As opções são calculadas a partir dos jogos e sessões existentes, portanto um naipe sem modalidade configurada não é exibido.
+- Sessões individuais configuradas para Atletismo e Natação aparecem na mesma lista visual dos jogos coletivos. No filtro "Todas", ficam ao final, depois dos jogos coletivos; ao selecionar uma modalidade individual, a lista mostra apenas as sessões daquele esporte.
+- A data da sessão é exibida em `dd/MM/aaaa` e as atléticas participantes são lidas da configuração da combinação modalidade, naipe e divisão do campeonato, mesmo antes de existirem inscrições em provas.
+- Uma sessão com agendamento completo inicia em qualquer data quando o campeonato está em andamento. Enquanto está ao vivo, pode voltar para agendada mediante confirmação, preservando os resultados não encerrados; também pode ser encerrada ou reaberta. Sessões pendentes de agenda não disponibilizam ações operacionais.
+- O registro de resultado abre no próprio card da sessão, uma prova por vez. Tempo em milissegundos define a ordem crescente para provas cronometradas e marca em centímetros define a ordem decrescente para arremesso e salto. Empates precisam de resolução da arbitragem antes da confirmação.
+- O W.O. é aplicado por atlética em uma única prova, remove classificação, vale zero ponto e não altera outras provas. Em revisão, início, retorno, encerramento, W.O. e registro de resultados permanecem bloqueados também no banco.
+- A aba Jogos também apresenta essas sessões como cartões próprios e oferece o atalho para registrar os resultados na área de Provas Individuais.
+- Em revisão, Jogos e Controle de jogos ficam disponíveis para conferência, mas iniciar ou encerrar partidas, lançar placar, W.O. e operar sessões individuais continua bloqueado.
+- As abas operacionais completas só aparecem quando a edição já foi gerada e o campeonato está em andamento ou encerrado.
 
 ---
 
@@ -132,7 +146,7 @@ Fluxo administrativo dedicado a Atletismo e Natação, separado do motor tradici
 - Permite sincronizar provas oficiais do setup do campeonato e gerar sessões por modalidade, naipe e divisão quando aplicável.
 - Opera resultados por colocação final oficial, com cálculo de pontos por prova e consolidação da pontuação por sessão.
 - Reaproveita a mesma agenda do campeonato para selecionar dia, período e recurso compatível com a modalidade individual.
-- Permanece acessível em preparação do campeonato, antes do início operacional das partidas coletivas.
+- Permanece acessível em preparação do campeonato, antes do início operacional das partidas coletivas. O lançamento de colocações e resultados é feito nesta área, após a sessão correspondente estar disponível no Controle de jogos ou na aba Jogos.
 
 ---
 
