@@ -51,7 +51,10 @@ Organiza os jogos do calendário competitivo para facilitar o planejamento do p�
 
 ### Reprogramar agenda (Admin)
 
-- A área administrativa é organizada em Horários e intervalos, Sessões individuais, Classificação para o mata-mata, Prioridades de quadra, Prioridades do mata-mata e Locais e quadras.
+- A área administrativa é organizada em Agenda, Sessões individuais, Classificação para o mata-mata, Prioridades de quadra e Prioridades do mata-mata.
+- As abas usam o mesmo indicador deslizante de seleção do painel administrativo.
+- A aba Agenda reproduz a distribuição da etapa 7 de Agenda: em cada dia expansível, a coluna lateral concentra início, fim e os campos de início e fim do intervalo geral, que permanecem visíveis mesmo sem intervalo configurado; não há ação para incluir um novo intervalo geral. Os horários são exibidos e editados em `HH:mm`, sem segundos. Os intervalos específicos ficam dentro do card da respectiva quadra, em uma grade de até três colunas. O cabeçalho inteiro alterna a expansão e, recolhido, resume os horários em `HH:mm` e os intervalos configurados. Dias, locais e quadras não podem ser incluídos ou removidos nessa etapa; o botão para salvar os horários e intervalos ocupa toda a largura da coluna e fica no rodapé dela, alinhado às ações de locais e quadras. Os nomes de local e de suas quadras são globais para a edição e só podem ser alterados pelo ícone de edição, em modal que replica a alteração para todos os dias que usam o local.
+- A Agenda recupera os intervalos gerais da configuração do dia e os bloqueios manuais específicos por quadra definidos na configuração inicial, preservando como prioridade os intervalos já persistidos para a reprogramação.
 - Em revisão, cada alteração que possa redistribuir jogos calcula uma prévia sem persistir dados, informa os jogos afetados e exige confirmação para aplicar.
 - A confirmação usa a versão atual da agenda; uma prévia desatualizada é recusada. Depois de Em andamento, a área é somente leitura.
 
