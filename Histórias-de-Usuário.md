@@ -44,6 +44,8 @@
 
 - A página prioriza a exibição de campeonatos na seguinte ordem: em andamento, em breve, em planejamento e, por fim, o primeiro disponível.
 - Jogos são listados por estado: ao vivo, em breve e finalizados.
+- Na aba Resumo, os próximos jogos seguem a sequência operacional do dia, intercalando as quadras conforme a posição programada de cada partida.
+- Sessões de modalidades individuais também são exibidas como cards na programação pública e participam da mesma paginação cronológica dos jogos.
 - É possível filtrar jogos por esporte/modalidade.
 - A classificação do campeonato selecionado é exibida e pode ser filtrada por esporte e naipe.
 - Quando houver fase de mata-mata em andamento, a chave do campeonato é exibida.

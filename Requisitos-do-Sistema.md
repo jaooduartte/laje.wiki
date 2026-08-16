@@ -33,6 +33,9 @@
 **Ao Vivo**
 - Destaca como contexto padrão o campeonato priorizado pelo status atual do sistema.
 - Lista jogos segmentados por estado: ao vivo, em breve e finalizados.
+- Na aba Resumo, ordena os próximos jogos pela programação operacional do dia, intercalando as quadras conforme a posição de cada partida.
+- A paginação da programação reúne jogos definidos, partidas eliminatórias ainda a definir e sessões de modalidades individuais antes de separar as páginas.
+- Sessões individuais são exibidas como cards da programação, tanto em Ao Vivo quanto na Agenda.
 - Exibe a tabela de classificação associada ao campeonato e contexto esportivo selecionado.
 - Exibe a chave do campeonato quando houver fase de mata-mata em andamento.
 - Permite filtrar jogos por modalidade.
