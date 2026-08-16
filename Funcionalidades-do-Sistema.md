@@ -111,6 +111,9 @@ Gerenciamento completo das partidas do calendário competitivo.
 - Integração automática com o chaveamento: jogos associados à fase de grupos ou mata-mata refletem resultados na estrutura da chave.
 - Impacto automático na classificação ao finalizar ou excluir uma partida, com recalculação das tabelas de classificação afetadas.
 - Suporte à geração de agenda com validação de conflitos de horário, local e quadra, com mensagens de conflito apresentadas ao administrador.
+- A ação **Trocar jogo** lista somente partidas agendadas da mesma modalidade, naipe e quadra. Antes de exibir ou confirmar uma opção, o sistema simula a troca e valida a agenda configurada, disponibilidade de modalidade e atléticas, intervalos, compatibilidade do recurso, descanso e representação. A troca move o slot operacional completo entre os dois jogos — data, horário, slot e posição da fila — para que os cards e a sequência de representação permaneçam consistentes. A modal mostra data, horário, número visual da fila da quadra e confronto; quando a elegibilidade usa o intervalo reduzido entre modalidades, a opção recebe o badge `Descanso reduzido: outra modalidade`.
+- Ao editar um jogo, as atléticas já vinculadas permanecem visíveis mesmo quando o jogo legado não tiver divisão gravada. Nesse caso, a modal indica `Sem divisão` e não restringe as opções por divisão. Os horários disponíveis são carregados conforme a data, local, quadra, modalidade, naipe e atléticas selecionados; falhas no carregamento encerram o estado de espera e informam o erro ao administrador.
+- A listagem administrativa de jogos possui filtro de data com todos os dias cadastrados na configuração do campeonato.
 - No Handebol, suporte a cartões azuis e penalidades de 2 minutos com reflexo na classificação oficial. Os cards administrativos e públicos (Ao Vivo, Agenda e Campeonato) exibem o indicador de cartão azul por equipe, inclusive quando a contagem está zerada.
 
 ---

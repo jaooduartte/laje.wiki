@@ -108,6 +108,7 @@ O Estatuto define a estrutura organizacional da liga, os papéis institucionais,
 - A geração automática de agenda valida conflitos de horário, local e quadra, exibindo mensagens de conflito ao administrador.
 - Na fase de grupos, o descanso da atlética é calculado entre jogos do **mesmo naipe**, independentemente da modalidade. Na mesma quadra, uma atlética que participou do jogo na posição 1 só pode voltar a jogar a partir da posição 5. A posição é a posição física do horário na sequência da quadra; janelas ainda vazias também contam como posições disponíveis. Quando os jogos estão em quadras diferentes, o intervalo mínimo equivale a quatro vezes a maior duração entre as duas partidas.
 - Jogos de naipes diferentes não geram intervalo mínimo de descanso entre si. Conflitos físicos de ocupação da mesma quadra continuam bloqueados normalmente.
+- Na troca manual de jogos, a simulação usa a mesma política da prévia exata: a alternativa precisa preservar a agenda e as disponibilidades configuradas, além do descanso das atléticas envolvidas. A troca permanece limitada à mesma modalidade, naipe e quadra; quando o descanso reduzido entre modalidades for necessário, a opção é identificada antes da confirmação.
 - Jogos de mata-mata não recebem essa restrição de descanso, pois sua sequência depende da progressão dos confrontos.
 
 ---
