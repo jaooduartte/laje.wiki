@@ -138,7 +138,7 @@ Operação em tempo real das partidas. Destinado a operadores de mesa e administ
 - Atualizações propagadas em tempo real para as páginas públicas e para outros clientes conectados ao painel.
 - Usuários sem permissão de edição na aba de controle só visualizam, sem acesso às ações de operação.
 - Os filtros reúnem modalidades coletivas e individuais, naipe, divisão, grupo, local, quadra e a visualização exclusiva de jogos ao vivo. As opções são calculadas a partir dos jogos e sessões existentes, portanto um naipe sem modalidade configurada não é exibido.
-- Sessões individuais configuradas para Atletismo e Natação aparecem na mesma lista visual dos jogos coletivos. No filtro "Todas", ficam ao final, depois dos jogos coletivos; ao selecionar uma modalidade individual, a lista mostra apenas as sessões daquele esporte.
+- Sessões individuais configuradas para Atletismo e Natação aparecem na mesma lista visual dos jogos coletivos. No filtro "Todas", ficam ao final da última página dos jogos coletivos e não alteram a paginação; ao selecionar uma modalidade individual sem jogos coletivos, a lista mostra diretamente as sessões daquele esporte.
 - A data da sessão é exibida em `dd/MM/aaaa` e as atléticas participantes são lidas da configuração da combinação modalidade, naipe e divisão do campeonato, mesmo antes de existirem inscrições em provas.
 - Uma sessão com agendamento completo inicia em qualquer data quando o campeonato está em andamento. Enquanto está ao vivo, pode voltar para agendada mediante confirmação, preservando os resultados não encerrados; também pode ser encerrada ou reaberta. Sessões pendentes de agenda não disponibilizam ações operacionais.
 - O registro de resultado abre no próprio card da sessão, uma prova por vez. Tempo em milissegundos define a ordem crescente para provas cronometradas e marca em centímetros define a ordem decrescente para arremesso e salto. Empates precisam de resolução da arbitragem antes da confirmação.
@@ -158,6 +158,7 @@ Fluxo administrativo dedicado a Atletismo e Natação, separado do motor tradici
 - Opera resultados por colocação final oficial, com cálculo de pontos por prova e consolidação da pontuação por sessão.
 - Reaproveita a mesma agenda do campeonato para selecionar dia, período e recurso compatível com a modalidade individual.
 - Permanece acessível em preparação do campeonato, antes do início operacional das partidas coletivas. O lançamento de colocações e resultados é feito nesta área, após a sessão correspondente estar disponível no Controle de jogos ou na aba Jogos.
+- Na página pública de Classificação, os resultados por prova ficam no mesmo painel da classificação e só aparecem quando houver resultado oficial lançado; provas apenas agendadas ou com inscrições sem colocação não são exibidas.
 
 ---
 
@@ -223,6 +224,7 @@ Alimenta o Calendário da Liga com a agenda institucional além dos campeonatos.
 - Associação de uma ou mais atléticas como organizadoras do evento.
 - Eventos aparecem automaticamente no Calendário da Liga em ordem cronológica após o cadastro.
 - Suporte a eventos recorrentes e pontos institucionais da liga.
+- O seletor anual exibe somente anos que possuam eventos cadastrados ou solicitações de reserva pendentes; a navegação não ultrapassa os anos disponíveis.
 
 ---
 
@@ -236,6 +238,7 @@ Gestão dos usuários administrativos e controle fino de quem acessa o quê no p
 - Redefinição de senha com possibilidade de marcar como pendente para forçar novo fluxo de primeiro acesso.
 - Associação de perfis de sistema (admin, mesa, eventos) ou perfis customizados.
 - Criação e edição de perfis customizados com configuração de nível de acesso por aba (nenhum, visualizar, editar).
+- As permissões de Provas Individuais e Configurar Campeonato são persistidas por perfil e seguem o nível efetivo de Jogos apenas para perfis legados que ainda não possuem uma configuração própria, mesmo quando o status atual não exibe a respectiva aba.
 - Restrições de edição para perfis críticos de sistema (ex.: não é possível rebaixar o próprio perfil de admin).
 
 ---
@@ -258,6 +261,7 @@ Auditoria centralizada das ações administrativas realizadas no sistema.
 - Rastreio de eventos de acesso, encerramento de sessão e alteração de senha.
 - Cada registro contém: tipo de ação, recurso afetado, identificador do registro, dados anteriores e novos, usuário responsável e data/hora da ocorrência.
 - Para partidas, exibe o placar anterior e o novo quando houver alteração.
+- Para reprogramação de partidas, exibe uma única alteração de número de jogo a partir do slot agendado; posições técnicas de fila e transições temporárias não são apresentadas.
 - Filtros por usuário/ator, tipo de ação, recurso e período.
 
 ---
