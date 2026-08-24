@@ -300,9 +300,9 @@ Configuração sazonal exclusiva do INTERLAJE para conceder pontos às atlética
 - Alterar a pontuação recalcula o bônus de todas as atléticas já confirmadas naquela temporada.
 - O valor pode ser configurado de Em breve até Em andamento; em Encerrado, fica disponível apenas para consulta.
 - As atléticas podem ser marcadas ou desmarcadas apenas em Em revisão e Em andamento.
-- As alterações de presença são selecionadas localmente e persistidas por um único comando de salvar; o atalho `Selecionar todas` inclui todas as atléticas ativas.
+- As alterações de presença são selecionadas localmente e persistidas por um único comando de salvar; a lista e o atalho `Selecionar todas` incluem somente atléticas ativas inscritas na edição da temporada.
 - Na aba Classificação, o filtro `Todas` exibe a classificação geral do INTERLAJE, somando o bônus às colocações oficiais; pontos de partidas não entram nesse total.
-- A classificação geral lista apenas as atléticas ativas inscritas na edição da temporada, inclusive sem pontuação ou bônus configurado, e é atualizada após a gravação.
+- A classificação geral lista apenas as atléticas ativas inscritas na edição da temporada, inclusive sem pontuação ou bônus configurado, é atualizada após a gravação e sinaliza as atléticas com desempate geral pendente.
 - Em revisão, as demais abas operacionais permanecem somente leitura; o bônus da abertura é a exceção de escrita para perfis com a permissão correspondente.
 
 ---
