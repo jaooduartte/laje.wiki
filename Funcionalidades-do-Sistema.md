@@ -70,6 +70,7 @@ Organiza os jogos do calendário competitivo para facilitar o planejamento do p�
 Agenda institucional da liga que vai além dos jogos, reunindo todos os eventos relevantes do calendário.
 
 - Exibe eventos da liga organizados por mês e ano.
+- Na lista mensal, eventos anteriores ao dia atual ficam recolhidos por padrão e podem ser exibidos pelo link de eventos passados; ao trocar de mês, a lista volta ao estado recolhido.
 - Mostra para cada evento: nome, tipo, data, local e atléticas organizadoras quando houver.
 - Permite filtrar por atlética organizadora e por tipo de evento.
 - Permite pesquisa textual por nome de evento.
@@ -223,6 +224,7 @@ Alimenta o Calendário da Liga com a agenda institucional além dos campeonatos.
 - Definição do tipo de organizador (atlética, liga, externo, etc.).
 - Associação de uma ou mais atléticas como organizadoras do evento.
 - Eventos aparecem automaticamente no Calendário da Liga em ordem cronológica após o cadastro.
+- No painel administrativo, eventos anteriores ao dia atual ficam recolhidos por padrão na listagem mensal e podem ser exibidos temporariamente pelo link de eventos passados.
 - Suporte a eventos recorrentes e pontos institucionais da liga.
 - O seletor anual exibe somente anos que possuam eventos cadastrados ou solicitações de reserva pendentes; a navegação não ultrapassa os anos disponíveis.
 
@@ -258,6 +260,7 @@ Permite que o usuário logado gerencie os próprios dados de acesso sem depender
 Auditoria centralizada das ações administrativas realizadas no sistema.
 
 - Registro automático de criação, edição e exclusão de jogos, times, modalidades, campeonatos, eventos da liga, usuários e configurações de acesso.
+- Alterações de perfis administrativos identificam o perfil e registram o estado anterior e o novo de cada permissão modificada por aba; a criação do perfil é registrada como criação.
 - Rastreio de eventos de acesso, encerramento de sessão e alteração de senha.
 - Cada registro contém: tipo de ação, recurso afetado, identificador do registro, dados anteriores e novos, usuário responsável e data/hora da ocorrência.
 - Para partidas, exibe o placar anterior e o novo quando houver alteração.
