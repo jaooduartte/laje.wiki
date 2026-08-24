@@ -144,8 +144,8 @@ Operação em tempo real das partidas. Destinado a operadores de mesa e administ
 - O registro de resultado abre no próprio card da sessão, uma prova por vez. Tempo em milissegundos define a ordem crescente para provas cronometradas e marca em centímetros define a ordem decrescente para arremesso e salto. Empates precisam de resolução da arbitragem antes da confirmação.
 - O W.O. é aplicado por atlética em uma única prova, remove classificação, vale zero ponto e não altera outras provas. Em revisão, início, retorno, encerramento, W.O. e registro de resultados permanecem bloqueados também no banco.
 - A aba Jogos apresenta essas sessões ao final da listagem de jogos coletivos, no mesmo formato horizontal: modalidade e badges, resumo da sessão e menu de ações. O conteúdo é adaptado para provas, sem simular um confronto entre duas atléticas; o menu oferece o atalho para registrar resultados na área de Provas Individuais.
-- Em revisão, Jogos e Controle de jogos ficam disponíveis para conferência, mas iniciar ou encerrar partidas, lançar placar, W.O. e operar sessões individuais continua bloqueado.
-- As abas operacionais completas só aparecem quando a edição já foi gerada e o campeonato está em andamento ou encerrado.
+- Em revisão, a aba Jogos permite editar partidas para perfis com permissão de edição. Controle de jogos permanece disponível somente para conferência, sem iniciar ou encerrar partidas, lançar placar, W.O. ou operar sessões individuais.
+- Em revisão, Classificação e Conferência de Súmula também ficam disponíveis para consulta, sem controles de edição. Sorteios permanece oculto até o campeonato entrar em andamento.
 
 ---
 
@@ -282,12 +282,28 @@ Controle centralizado da visibilidade pública do sistema. Permite ativar janela
 
 Controle do ciclo de vida de cada campeonato, com impacto direto sobre operação e visibilidade.
 
-- Alteração de status entre: planejamento, em breve, em andamento e encerrado.
+- Alteração de status entre: planejamento, em breve, em revisão, em andamento e encerrado.
 - O status controla quais campeonatos aparecem como ativos nas páginas públicas e no contexto padrão das operações.
 - Campeonatos em andamento são priorizados na página Ao Vivo e no contexto padrão do painel.
 - A transição para encerrado indica que o campeonato não recebe mais alterações operacionais.
 - Relacionado à geração de chaveamento e jogos, pois operações de criação de estrutura dependem do estado do campeonato.
 - A temporada ativa também carrega configuração sazonal de divisões, usada para decidir se a edição opera com divisões separadas ou unificadas.
+
+---
+
+### Bônus da Abertura do INTERLAJE
+
+Configuração sazonal exclusiva do INTERLAJE para conceder pontos às atléticas presentes na cerimônia de abertura.
+
+- A aba exige a permissão independente `Bônus da abertura`, com níveis de visualização e edição configuráveis por perfil.
+- A pontuação é um número inteiro positivo, único para cada campeonato e temporada.
+- Alterar a pontuação recalcula o bônus de todas as atléticas já confirmadas naquela temporada.
+- O valor pode ser configurado de Em breve até Em andamento; em Encerrado, fica disponível apenas para consulta.
+- As atléticas podem ser marcadas ou desmarcadas apenas em Em revisão e Em andamento.
+- As alterações de presença são selecionadas localmente e persistidas por um único comando de salvar; o atalho `Selecionar todas` inclui todas as atléticas ativas.
+- Na aba Classificação, o filtro `Todas` exibe a classificação geral do INTERLAJE, somando o bônus às colocações oficiais; pontos de partidas não entram nesse total.
+- A classificação geral lista apenas as atléticas ativas inscritas na edição da temporada, inclusive sem pontuação ou bônus configurado, e é atualizada após a gravação.
+- Em revisão, as demais abas operacionais permanecem somente leitura; o bônus da abertura é a exceção de escrita para perfis com a permissão correspondente.
 
 ---
 
