@@ -128,7 +128,8 @@ Gerenciamento completo das partidas do calendário competitivo.
 
 Operação em tempo real das partidas. Destinado a operadores de mesa e administradores com permissão de edição na aba.
 
-- Lista partidas agendadas e ao vivo do campeonato selecionado.
+- A visão operacional padrão mostra todas as partidas ao vivo e, em cada combinação de local e quadra, somente os dois próximos jogos agendados. Jogos sem quadra formam uma fila própria dentro do local.
+- A ação **Ver fila completa** recupera a listagem paginada, com os mesmos filtros, para consulta da programação inteira; **Voltar à visão operacional** retorna à fila reduzida.
 - Permite iniciar uma partida, alterando o status para ao vivo.
 - Atualização de placar por pontos para modalidades que utilizam essa regra.
 - Atualização de sets e parciais para modalidades que utilizam sets como critério de resultado.
@@ -139,27 +140,23 @@ Operação em tempo real das partidas. Destinado a operadores de mesa e administ
 - Atualizações propagadas em tempo real para as páginas públicas e para outros clientes conectados ao painel.
 - Usuários sem permissão de edição na aba de controle só visualizam, sem acesso às ações de operação.
 - Os filtros reúnem modalidades coletivas e individuais, naipe, divisão, grupo, local, quadra e a visualização exclusiva de jogos ao vivo. As opções são calculadas a partir dos jogos e sessões existentes, portanto um naipe sem modalidade configurada não é exibido.
-- Sessões individuais configuradas para Atletismo e Natação aparecem na mesma lista visual dos jogos coletivos. No filtro "Todas", ficam ao final da última página dos jogos coletivos e não alteram a paginação; ao selecionar uma modalidade individual sem jogos coletivos, a lista mostra diretamente as sessões daquele esporte.
-- A data da sessão é exibida em `dd/MM/aaaa` e as atléticas participantes são lidas da configuração da combinação modalidade, naipe e divisão do campeonato, mesmo antes de existirem inscrições em provas.
+- Sessões individuais de Atletismo e Natação aparecem na mesma lista visual dos jogos coletivos. A visão operacional exibe todas as sessões ao vivo e a próxima sessão agendada ou pendente de agenda por local e quadra; a fila completa mantém a paginação conjunta para consulta.
+- Cards agendados são compactos e exibem equipes, modalidade, local, posição na fila, W.O. e início. Placares, sets, cartões e rascunhos são criados somente para cartões ao vivo.
+- A data da sessão é exibida em `dd/MM/aaaa`. Ao abrir uma prova, o operador informa atlética, atleta e raia. Quando necessário, pode cadastrar o atleta pelo nome na própria modal; documentos e elegibilidade continuam conferidos na súmula física.
 - Uma sessão com agendamento completo inicia em qualquer data quando o campeonato está em andamento. Enquanto está ao vivo, pode voltar para agendada mediante confirmação, preservando os resultados não encerrados; também pode ser encerrada ou reaberta. Sessões pendentes de agenda não disponibilizam ações operacionais.
-- O registro de resultado abre no próprio card da sessão, uma prova por vez. Tempo em milissegundos define a ordem crescente para provas cronometradas e marca em centímetros define a ordem decrescente para arremesso e salto. Empates precisam de resolução da arbitragem antes da confirmação.
-- O W.O. é aplicado por atlética em uma única prova, remove classificação, vale zero ponto e não altera outras provas. Em revisão, início, retorno, encerramento, W.O. e registro de resultados permanecem bloqueados também no banco.
-- A aba Jogos apresenta essas sessões ao final da listagem de jogos coletivos, no mesmo formato horizontal: modalidade e badges, resumo da sessão e menu de ações. O conteúdo é adaptado para provas, sem simular um confronto entre duas atléticas; o menu oferece o atalho para registrar resultados na área de Provas Individuais.
+- O registro de resultado abre em uma modal da sessão, uma prova por vez. Participantes, atletas, provas e registros são carregados somente ao abrir essa modal. Tempo em milissegundos define a ordem crescente; salto e arremesso registram três tentativas em centímetros e usam a maior marca. Empates precisam de resolução da arbitragem antes da confirmação.
+- O W.O. e a desclassificação manual são aplicados em uma única prova, removem classificação e valem zero ponto. Natação permite até três atletas por atlética em provas individuais; Atletismo exige ao menos duas atléticas confirmadas. O sistema limita o cadastro a 18 atletas por atlética, modalidade e naipe e desclassifica automaticamente todas as participações de quem exceder quatro provas, inclusive revezamento. Em revisão, início, retorno, encerramento, W.O. e registro de resultados permanecem bloqueados também no banco.
+- A aba Jogos apresenta essas sessões ao final da listagem de jogos coletivos. Para sessões agendadas, o menu **Editar sessão** permite reprogramar data, horário, local, quadra e reserva exclusiva com a mesma validação da agenda; sessões ao vivo, encerradas ou canceladas não podem ser editadas.
 - Em revisão, a aba Jogos permite editar partidas para perfis com permissão de edição. Controle de jogos permanece disponível somente para conferência, sem iniciar ou encerrar partidas, lançar placar, W.O. ou operar sessões individuais.
 - Em revisão, Classificação e Conferência de Súmula também ficam disponíveis para consulta, sem controles de edição. Sorteios permanece oculto até o campeonato entrar em andamento.
 
 ---
 
-### Provas Individuais
+### Modalidades Individuais
 
-Fluxo administrativo dedicado a Atletismo e Natação, separado do motor tradicional de partidas.
+Não existe aba administrativa separada. Ao concluir a configuração do campeonato, as provas oficiais e sessões são sincronizadas automaticamente. A logística é editada em **Jogos**, a operação acontece no **Controle ao Vivo** e a consulta fica em **Classificação**, no admin e no público. Resultados novos exibem atleta, atlética e raia; registros legados continuam consultáveis. Pela área de Classificação, usuários com edição podem desclassificar uma atlética por modalidade, naipe e, apenas em temporadas separadas, divisão, em revisão, em andamento ou encerrado. Nas modalidades individuais, essa decisão bloqueia a atlética no Controle ao Vivo, invalida os registros do mesmo recorte e a mantém com zero ponto, em último e identificada como desclassificada nas classificações administrativa e pública.
 
-- Mantém atletas, inscrições, provas, sessões e classificação de modalidades individuais.
-- Permite sincronizar provas oficiais do setup do campeonato e gerar sessões por modalidade, naipe e divisão quando aplicável.
-- Opera resultados por colocação final oficial, com cálculo de pontos por prova e consolidação da pontuação por sessão.
-- Reaproveita a mesma agenda do campeonato para selecionar dia, período e recurso compatível com a modalidade individual.
-- Permanece acessível em preparação do campeonato, antes do início operacional das partidas coletivas. O lançamento de colocações e resultados é feito nesta área, após a sessão correspondente estar disponível no Controle de jogos ou na aba Jogos.
-- Na página pública de Classificação, os resultados por prova ficam no mesmo painel da classificação e só aparecem quando houver resultado oficial lançado; provas apenas agendadas ou com inscrições sem colocação não são exibidas.
+O sistema controla máximo de quatro provas por atleta, desclassificação automática por excesso, limite de 18 atletas por modalidade/naipe e quatro titulares no revezamento. A súmula física permanece obrigatória para documentos, elegibilidade e demais punições disciplinares.
 
 ---
 

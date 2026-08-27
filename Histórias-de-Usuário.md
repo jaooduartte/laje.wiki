@@ -93,6 +93,8 @@
 - Ao encerrar a partida, o status muda para finalizado e o sistema recalcula classificação e progressão no chaveamento.
 - As atualizações se propagam quase em tempo real por meio de eventos do sistema para as páginas públicas e para outros clientes conectados.
 - Em cenários de alterações simultâneas, o sistema deve priorizar o último estado persistido, conforme comportamento do backend.
+- A visão operacional deve mostrar todas as partidas ao vivo e no máximo dois jogos agendados por local e quadra; a fila completa paginada deve permanecer acessível sem perder os filtros aplicados.
+- Um jogo agendado deve exibir apenas informações de fila, W.O. e início. Controles de placar, sets e cartões são disponibilizados somente depois que ele estiver ao vivo.
 
 ---
 
@@ -157,9 +159,15 @@
 
 - Cada sessão individual é configurada por modalidade, naipe e divisão quando aplicável.
 - O operador acessa uma sessão geral, não uma sequência de partidas tradicionais entre duas atléticas.
-- Dentro da sessão, o operador registra resultados de provas com colocação final oficial para todas as atléticas participantes.
+- Dentro da sessão, o operador abre uma modal por prova e informa atlética, atleta, raia, situação e resultado. Quando necessário, cadastra somente o nome do atleta na própria modal.
+- Provas cronometradas usam o menor tempo; salto e arremesso recebem três tentativas e usam a maior marca. W.O. e desclassificação não pontuam.
+- Cada atlética pode ter até três registros em prova individual de Natação, revezamento tem um registro por atlética e pontuação dobrada, e Atletismo exige ao menos duas atléticas confirmadas.
+- O sistema limita a 18 atletas por atlética, modalidade e naipe e desclassifica automaticamente o atleta que exceder quatro provas, inclusive no revezamento. Documentos e punições disciplinares permanecem na conferência da súmula física.
+- Um usuário com permissão de edição de Classificação pode desclassificar uma atlética antes ou durante o campeonato, no recorte de modalidade, naipe e divisão. A ação está disponível em revisão, em andamento e encerrado e não pode ser revertida pela interface.
+- Uma atlética desclassificada não aparece para cadastro de atleta nem lançamento no Controle ao Vivo. Se já houver resultados naquele recorte, eles passam a `DSQ`, não pontuam e as demais posições são recalculadas.
+- A atlética permanece visível em último lugar, com zero ponto e selo de desclassificada, tanto na classificação administrativa quanto na pública.
 - A pontuação parcial da sessão pode ser acompanhada antes do encerramento oficial.
-- Apenas sessões encerradas consolidam a pontuação oficial na classificação do campeonato.
+- A pontuação é recalculada ao confirmar cada prova e permanece consultável na classificação do admin e no painel público.
 - A classificação geral passa a considerar as modalidades individuais junto das modalidades coletivas.
 
 ---

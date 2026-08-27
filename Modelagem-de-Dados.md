@@ -230,12 +230,13 @@ Conjunto de entidades usado por Atletismo e Natação, separado do motor tradici
 
 - `championship_individual_sessions` — sessão operacional única por modalidade, naipe e divisão quando aplicável
 - `championship_individual_events` — provas oficiais vinculadas a uma sessão
-- `championship_individual_event_entries` — inscrições por prova
-- `championship_individual_event_entry_members` — composição de revezamentos
+- `championship_individual_event_entries` — registros por prova. Provas individuais referenciam atlética, atleta e raia; para campo, armazenam três tentativas e a melhor marca derivada.
+- `championship_individual_event_entry_members` — quatro titulares efetivos de cada registro de revezamento
 - `championship_individual_team_standings` — pontuação agregada por atlética dentro da modalidade individual
-- `championship_award_players` — reaproveitada como base operacional de atletas cadastrados no campeonato
+- `championship_award_players` — cadastro reutilizado pela modal operacional, limitado a 18 atletas por atlética, modalidade e naipe
+- `championship_competition_team_disqualifications` — desclassificação irreversível de atlética por campeonato, temporada, modalidade, naipe e divisão; é compartilhada entre modalidades coletivas e individuais
 
-Resultados de provas registram a métrica canônica por inscrição: milissegundos para provas cronometradas e centímetros para arremesso ou salto. A colocação e os pontos são derivados da métrica; W.O. não recebe colocação nem pontuação. A classificação geral do campeonato consolida standings coletivos e standings de modalidades individuais.
+Resultados de provas registram a métrica canônica por inscrição: milissegundos para provas cronometradas e três tentativas em centímetros para arremesso ou salto. A colocação e os pontos são derivados da métrica; W.O. e desclassificação não recebem colocação nem pontuação. Ao exceder quatro provas na mesma modalidade e naipe, o atleta é desclassificado de todas as participações, inclusive revezamento, e a classificação é recalculada. A desclassificação da atlética prevalece sobre novos cadastros e lançamentos; ao ser aplicada, invalida os registros existentes do recorte e preserva uma linha zerada na classificação. Sessões e provas oficiais são sincronizadas automaticamente ao salvar a configuração.
 
 ---
 
