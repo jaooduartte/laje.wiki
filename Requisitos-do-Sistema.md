@@ -86,6 +86,10 @@
 - A ordenação aplica a regra de desempate definida para a modalidade no contexto do campeonato.
 - Quando a modalidade suporta cartões, eles são computados nas estatísticas de classificação.
 - A classificação geral oficial pode consolidar modalidades coletivas e modalidades individuais na mesma temporada.
+- No filtro `Todas` do Interlaje, a classificação geral é atualizada a cada alteração das classificações de modalidade e soma os pontos efetivos das modalidades ao bônus de abertura; colocações finais não são adicionadas ao total.
+- A classificação geral do Interlaje considera somente atléticas ativas inscritas na edição da temporada e pode ter a ordem de empates positivos definida manualmente.
+- Em temporadas `UNIFIED`, o filtro de divisão não é exibido e a consulta não é restringida por divisão. Em temporadas `SEPARATED`, exibe apenas `Divisão Principal` e `Divisão de Acesso`, aplicando o recorte escolhido. Ao trocar campeonato ou temporada, o filtro é normalizado para uma opção válida.
+- A prévia de movimentação de divisões fica disponível apenas para administradores após o encerramento do campeonato e quando a temporada tem política de movimentação configurada. Abrir a prévia é somente consulta; confirmar é a única ação que atualiza as divisões das atléticas e registra o histórico sazonal.
 - Para Handebol, a ordenação oficial pode considerar cartões azuis e penalidades de 2 minutos conforme a regra da modalidade.
 
 ---

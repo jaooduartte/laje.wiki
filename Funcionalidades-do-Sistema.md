@@ -124,13 +124,26 @@ Gerenciamento completo das partidas do calendário competitivo.
 
 ---
 
+### Conferência de Súmula
+
+Revisão administrativa dos jogos encerrados.
+
+- Permite filtrar jogos encerrados por modalidade, data, naipe, divisão, grupo, local, quadra e atlética.
+- Permite marcar ou desmarcar em lote os jogos filtrados como revisados.
+- A revisão individual com autores dos gols é obrigatória somente para partidas sem W.O. de Futebol Society da Copa Laje Society quando a modalidade estiver configurada com premiações individuais. Nos demais campeonatos e modalidades, inclusive o Interlaje, a revisão em lote não exige autores dos gols.
+- O indicador da aba mostra os jogos encerrados ainda não revisados no campeonato e temporada selecionados. Ele é carregado independentemente da abertura das abas Jogos e Conferência de Súmula e é atualizado em tempo real quando um jogo é alterado.
+
+---
+
 ### Controle ao Vivo
 
 Operação em tempo real das partidas. Destinado a operadores de mesa e administradores com permissão de edição na aba.
 
 - A visão operacional padrão mostra todas as partidas ao vivo e, em cada combinação de local e quadra, somente os dois próximos jogos agendados. Jogos sem quadra formam uma fila própria dentro do local.
+- Enquanto a fila operacional ou os eventos individuais necessários aos filtros estão carregando, a tela mantém o skeleton; a mensagem de fila vazia só é exibida após a conclusão dessas consultas.
 - A ação **Ver fila completa** recupera a listagem paginada, com os mesmos filtros, para consulta da programação inteira; **Voltar à visão operacional** retorna à fila reduzida.
 - Permite iniciar uma partida, alterando o status para ao vivo.
+- Uma quadra física comporta apenas um jogo coletivo ao vivo por data. A ocupação é definida pela combinação de data programada, local e nome da quadra, independentemente da modalidade; enquanto ocupada, as próximas partidas dessa mesma quadra não podem ser iniciadas.
 - Atualização de placar por pontos para modalidades que utilizam essa regra.
 - Atualização de sets e parciais para modalidades que utilizam sets como critério de resultado.
 - Registro de cartões amarelos e vermelhos por time quando a modalidade suporta.
@@ -154,7 +167,7 @@ Operação em tempo real das partidas. Destinado a operadores de mesa e administ
 
 ### Modalidades Individuais
 
-Não existe aba administrativa separada. Ao concluir a configuração do campeonato, as provas oficiais e sessões são sincronizadas automaticamente. A logística é editada em **Jogos**, a operação acontece no **Controle ao Vivo** e a consulta fica em **Classificação**, no admin e no público. Resultados novos exibem atleta, atlética e raia; registros legados continuam consultáveis. Pela área de Classificação, usuários com edição podem desclassificar uma atlética por modalidade, naipe e, apenas em temporadas separadas, divisão, em revisão, em andamento ou encerrado. Nas modalidades individuais, essa decisão bloqueia a atlética no Controle ao Vivo, invalida os registros do mesmo recorte e a mantém com zero ponto, em último e identificada como desclassificada nas classificações administrativa e pública.
+Não existe aba administrativa separada. Ao concluir a configuração do campeonato, as provas oficiais e sessões são sincronizadas automaticamente. A logística é editada em **Jogos**, a operação acontece no **Controle ao Vivo** e a consulta fica em **Classificação**, no admin e no público. Resultados novos exibem atleta, atlética e raia; registros legados continuam consultáveis. Pela área de Classificação, usuários com edição podem desclassificar uma atlética por modalidade, naipe e, apenas em temporadas separadas, divisão, em revisão, em andamento ou encerrado. Nas modalidades individuais, essa decisão bloqueia a atlética no Controle ao Vivo, invalida os registros do mesmo recorte e a mantém com zero ponto, em último e identificada como desclassificada nas classificações administrativa e pública. A desclassificação por recorte não marca a atlética como desclassificada na classificação geral do Interlaje.
 
 O sistema controla máximo de quatro provas por atleta, desclassificação automática por excesso, limite de 18 atletas por modalidade/naipe e quatro titulares no revezamento. A súmula física permanece obrigatória para documentos, elegibilidade e demais punições disciplinares.
 
@@ -301,7 +314,7 @@ Configuração sazonal exclusiva do INTERLAJE para conceder pontos às atlética
 - O valor pode ser configurado de Em breve até Em andamento; em Encerrado, fica disponível apenas para consulta.
 - As atléticas podem ser marcadas ou desmarcadas apenas em Em revisão e Em andamento.
 - As alterações de presença são selecionadas localmente e persistidas por um único comando de salvar; a lista e o atalho `Selecionar todas` incluem somente atléticas ativas inscritas na edição da temporada.
-- Na aba Classificação, o filtro `Todas` exibe a classificação geral do INTERLAJE, somando o bônus às colocações oficiais; pontos de partidas não entram nesse total.
+- Na aba Classificação, o filtro `Todas` exibe a classificação geral do INTERLAJE, somando o bônus de abertura aos pontos efetivos das modalidades e atualizando o total após cada resultado. Colocações finais não são adicionadas ao total.
 - A classificação geral lista apenas as atléticas ativas inscritas na edição da temporada, inclusive sem pontuação ou bônus configurado, é atualizada após a gravação e sinaliza as atléticas com desempate geral pendente.
 - Em revisão, as demais abas operacionais permanecem somente leitura; o bônus da abertura é a exceção de escrita para perfis com a permissão correspondente.
 
