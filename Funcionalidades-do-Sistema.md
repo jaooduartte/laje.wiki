@@ -189,6 +189,8 @@ Base de participantes do sistema. Usada em jogos, chaveamento e eventos da liga.
 
 Configuração das regras esportivas que impactam diretamente a operação de partidas e o cálculo de classificação.
 
+- Para modalidades por sets, a configuração de W.O. define os pontos de cada set e a quantidade de sets concedidos ao vencedor. O Controle ao Vivo e a desclassificação administrativa aplicam a mesma configuração; partidas normais continuam com sua finalização operacional inalterada.
+
 - Cadastro e manutenção de modalidades com nome e configuração por campeonato.
 - Definição do modo de naipe: masculino, feminino, misto ou combinação.
 - Configuração da regra de resultado: por pontos (gols) ou por sets.
@@ -314,8 +316,9 @@ Configuração sazonal exclusiva do INTERLAJE para conceder pontos às atlética
 - O valor pode ser configurado de Em breve até Em andamento; em Encerrado, fica disponível apenas para consulta.
 - As atléticas podem ser marcadas ou desmarcadas apenas em Em revisão e Em andamento.
 - As alterações de presença são selecionadas localmente e persistidas por um único comando de salvar; a lista e o atalho `Selecionar todas` incluem somente atléticas ativas inscritas na edição da temporada.
-- Na aba Classificação, o filtro `Todas` exibe a classificação geral do INTERLAJE, somando o bônus de abertura aos pontos efetivos das modalidades e atualizando o total após cada resultado. Colocações finais não são adicionadas ao total.
+- Na aba Classificação, o filtro `Todas` exibe a classificação geral do INTERLAJE, somando o bônus de abertura aos pontos efetivos das modalidades, inclusive os pontos equalizados para chaves com menos atléticas, e atualizando o total após cada resultado. Colocações finais não são adicionadas ao total.
 - A classificação geral lista apenas as atléticas ativas inscritas na edição da temporada, inclusive sem pontuação ou bônus configurado, é atualizada após a gravação e sinaliza as atléticas com desempate geral pendente.
+- Esse sinal só é exibido no admin e na página pública após o encerramento de todas as partidas e sessões individuais da temporada, quando persistir um empate positivo sem ordem de desempate definida.
 - Em revisão, as demais abas operacionais permanecem somente leitura; o bônus da abertura é a exceção de escrita para perfis com a permissão correspondente.
 
 ---
