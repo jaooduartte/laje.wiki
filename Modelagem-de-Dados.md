@@ -222,6 +222,12 @@ Estruturas operacionais usadas na geração do campeonato e no agendamento das m
 
 Essas estruturas compõem a base da agenda gerada automaticamente, da redistribuição operacional e da prévia transacional do wizard. Para jogos coletivos, o backend prioriza as matrizes por data; o modelo por período só é consultado quando as janelas novas não estiverem presentes.
 
+Jogos podem receber uma exceção operacional de agenda pelos campos `is_manual_schedule_override`, `manual_schedule_override_reason` e `manual_schedule_override_notes`. A exceção registra o motivo da realocação, protege data, local, quadra e horário contra sobrescrita automática e é auditada pelo log administrativo de alterações de jogos. A realocação pode antecipar `championship_bracket_days.start_time`; esse limite continua pertencendo à data, enquanto a reorganização imediata é restrita à quadra de destino.
+
+Jogos aguardando nova decisão de agenda usam `is_pending_manual_relocation`, motivo, observação, autor/data, `pending_manual_relocation_previous_schedule` e `pending_manual_relocation_previous_label`. Enquanto a marca está ativa, os campos de programação do jogo permanecem nulos e o registro é excluído das consultas e da redistribuição operacional; modalidade, naipe e participantes não são alterados. A aplicação de uma realocação manual limpa esses campos na mesma transação.
+
+O encaixe individual em slot não adiciona campos persistidos a `matches`. A prévia retorna identificadores opacos de slots calculados a partir da programação vigente; a aplicação recebe a revisão esperada, recalcula o slot e grava somente a partida selecionada e os jogos agendados posteriores que precisem ser reposicionados. Jogos selecionados recebem a mesma proteção de exceção manual da realocação emergencial e, se estavam aguardando realocação, têm a retenção limpa na transação.
+
 ---
 
 ### Modalidades individuais

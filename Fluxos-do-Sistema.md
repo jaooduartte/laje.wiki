@@ -88,6 +88,12 @@ Controle em tempo real de partidas.
 6. Jogo é finalizado
 7. Classificação e chaveamento são atualizados
 
+### Desempenho da aba
+
+Os cards operacionais de jogos agendados, jogos ao vivo e sessões individuais usam uma superfície leve, sem efeito de desfoque. Durante a rolagem, apenas os cards visíveis são renderizados integralmente. Jogos ao vivo continuam destacados por borda e fundo vermelho suave.
+
+Ao abrir a aba, a fila recebe uma única atualização. As atualizações posteriores continuam ocorrendo pelas ações do operador e pelos eventos em tempo real.
+
 ---
 
 ```mermaid

@@ -116,6 +116,9 @@
 - A classificação exibida deve refletir exatamente os dados persistidos no banco após cada atualização.
 - Não deve existir divergência entre classificação pública e administrativa.
 - A atualização da classificação ocorre de forma consistente com os dados persistidos no banco.
+- Ao selecionar uma modalidade e um naipe com fase de grupos, a classificação é exibida em tabelas independentes por grupo.
+- Cada tabela de grupo inclui todas as atléticas participantes daquele recorte, inclusive as que ainda não disputaram partidas, com zero jogo e zero ponto quando aplicável.
+- Sem filtro simultâneo de modalidade e naipe, ou sem grupos configurados, a classificação permanece em uma tabela única; não são incluídas atléticas fora do recorte selecionado.
 
 ---
 

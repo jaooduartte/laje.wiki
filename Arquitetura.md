@@ -108,8 +108,10 @@ Além disso, a solução deve evoluir com:
 5. A resposta retorna ao frontend, que atualiza estado e interface.
  
 ### Atualização em tempo real
- 
+
 A atualização em tempo real permanece como capacidade importante do produto, mas a tecnologia definitiva ainda está em definição. A arquitetura futura deve preservar compatibilidade com esse tipo de comunicação.
+
+Para a visualização de chaveamento, atualizações automáticas devem ser restritas ao campeonato e à temporada abertos pelo usuário. Alterações estruturais de outros campeonatos não podem disparar nova leitura da visão consolidada, que é uma resposta de grande volume.
  
 ---
  
