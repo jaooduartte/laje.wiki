@@ -81,6 +81,7 @@ erDiagram
   teams ||--o{ league_event_organizer_teams : "organiza"
 
   matches ||--o{ match_sets : "possui"
+  matches ||--o{ match_yellow_card_players : "registra amarelos individuais"
   matches ||--o{ championship_bracket_matches : "vincula"
 
   championship_bracket_editions ||--o{ championship_bracket_groups : "contém"
@@ -116,11 +117,19 @@ O status do campeonato controla quais operações estão disponíveis e quais ed
 Camada que especializa a edição anual do campeonato e substitui decisões hardcoded de formato operacional.
 
 - `championship_season_settings` — configuração por `championship_id` e `season_year`
+- `yellow_card_reset_phase` — momento único de reset disciplinar da temporada: nenhum, quartas de final ou semifinal
 - `division_format` — define se a temporada opera com divisões separadas ou unificadas
 - `division_settlement_mode` — define a política de fechamento sazonal e movimentação entre divisões
 - `principal_slots_count`, `principal_relegation_count`, `access_promotion_count` — parâmetros de promoção, rebaixamento e composição da divisão principal
 
 Essa estrutura é a fonte principal de verdade para o formato da temporada ativa, inclusive no wizard, na geração e no fechamento da temporada.
+
+### Cartões individuais e disciplina
+
+- `match_yellow_card_players` — um registro por cartão amarelo individual, vinculado a partida, equipe e atleta do cadastro de premiações.
+- Cada posição de cartão é única por partida e equipe, preservando a possibilidade de haver cartões totais na súmula sem atleta associado.
+- `match_red_card_players` — um registro obrigatório por cartão vermelho direto, com posição única por partida e equipe e sem permitir dois vermelhos diretos ao mesmo atleta no mesmo jogo.
+- A consulta disciplinar é derivada dos registros individuais, dos jogos encerrados e da configuração sazonal. Ela calcula totais históricos, amarelos vigentes, vermelhos diretos, vermelhos por acúmulo, suspensão pendente ou cumprida e próxima partida sem duplicar estatísticas em tabela própria.
 
 ---
 

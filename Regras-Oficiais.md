@@ -102,6 +102,10 @@ O Estatuto define a estrutura organizacional da liga, os papéis institucionais,
 - O status da partida segue o ciclo: **agendado → ao vivo → finalizado**.
 - O placar é registrado por pontos ou por parciais conforme a regra da modalidade.
 - Cartões são registrados por time quando a modalidade suporta.
+- Para modalidades com cartões, o cartão amarelo pode ser associado opcionalmente a um atleta durante a Conferência de Súmula. Cada cartão vermelho direto exige um atleta identificado. Os vínculos individuais nunca alteram os totais de cartões da equipe na partida.
+- Dois cartões amarelos no mesmo contexto competitivo geram vermelho disciplinar derivado e uma suspensão para a próxima partida da equipe. Após a partida seguinte ser encerrada, o par é consumido para o novo ciclo; o histórico permanece consultável. A identificação é informativa nesta versão e não bloqueia fluxos operacionais.
+- O reset de amarelos é único por campeonato e temporada: sem reset, quartas de final ou semifinal. Se a fase escolhida não existir em uma chave, aplica-se a próxima fase eliminatória disponível na ordem quartas, semifinal e final. Não há reset em campeonato sem mata-mata.
+- Cartão vermelho direto suspende o atleta na próxima partida em qualquer campeonato e modalidade que use cartões. O reset de amarelos não cancela uma suspensão por vermelho direto. Vermelho direto e vermelho por acúmulo no mesmo jogo resultam em uma única suspensão, com os dois motivos registrados.
 - No Handebol, cartões azuis e penalidades de 2 minutos também podem ser registrados por time.
 - Ao finalizar uma partida, a classificação é recalculada automaticamente e a progressão na chave é atualizada.
 - Ao excluir uma partida, os dados derivados afetados são reconstruídos.

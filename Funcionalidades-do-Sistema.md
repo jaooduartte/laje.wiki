@@ -40,6 +40,8 @@ Visão institucional e histórica de cada campeonato. Permite acompanhar a ediç
 - Permite filtrar resultados e classificação por time ou atlética.
 - Permite filtrar por grupo quando o campeonato tiver fase de grupos.
 - Exibe informações de campeão e vice quando disponíveis para a temporada selecionada.
+- A aba pública **Cartões** fica entre **Classificação** e **Campeões** e apresenta o histórico individual por atleta e partida, incluindo cartões amarelos, vermelhos diretos e situação disciplinar. Ela permite filtrar por temporada, modalidade, naipe, divisão quando a temporada usa divisões separadas, atlética, atleta e somente suspensos, além de ordenar por nome, cartões ou suspensão. As opções de modalidade, naipe e atlética são formadas somente pelos registros individuais de cartões existentes no recorte selecionado.
+- Na Agenda pública, a troca de modalidade ou de outro filtro preserva cabeçalho, abas e controles visíveis; somente a área dos cards de jogos e sessões exibe skeleton durante a atualização do recorte. Os filtros usam largura mínima responsiva e ocupam o espaço livre da linha quando algum controle não se aplica ao campeonato.
 
 ---
 
@@ -55,6 +57,7 @@ Organiza os jogos do calendário competitivo para facilitar o planejamento do p�
 ### Reprogramar agenda (Admin)
 
 - A área administrativa é organizada em Agenda, Sessões individuais, Classificação para o mata-mata, Prioridades de quadra e Prioridades do mata-mata.
+- A aba **Reprogramar agenda** só é exibida quando o campeonato está **Em revisão**; em qualquer outro status, ela não aparece na navegação administrativa.
 - As abas usam o mesmo indicador deslizante de seleção do painel administrativo.
 - A aba Agenda reproduz a distribuição da etapa 7 de Agenda: em cada dia expansível, a coluna lateral concentra início, fim e os campos de início e fim do intervalo geral, que permanecem visíveis mesmo sem intervalo configurado; não há ação para incluir um novo intervalo geral. Os horários são exibidos e editados em `HH:mm`, sem segundos. Os intervalos específicos ficam dentro do card da respectiva quadra, em uma grade de até três colunas. O cabeçalho inteiro alterna a expansão e, recolhido, resume os horários em `HH:mm` e os intervalos configurados. Dias, locais e quadras não podem ser incluídos ou removidos nessa etapa; o botão para salvar os horários e intervalos ocupa toda a largura da coluna e fica no rodapé dela, alinhado às ações de locais e quadras. Os nomes de local e de suas quadras são globais para a edição e só podem ser alterados pelo ícone de edição, em modal que replica a alteração para todos os dias que usam o local, sem recriar a estrutura do local ou das quadras. A replicação considera o mesmo local e a posição de cada quadra em todos os dias da edição, inclusive em agendas antigas que gravaram identificadores de grupo diferentes por dia. Os nomes persistidos nos jogos gerados, nas reservas projetadas e nos campos planejados do mata-mata também são sincronizados, para que os cards administrativos, o controle ao vivo e as telas públicas exibam a mesma identificação da agenda. Essa atualização é apenas nominal: não gera prévia, não redistribui jogos e não altera data, horário, slot ou a revisão da agenda.
 - A Agenda recupera os intervalos gerais da configuração do dia e os bloqueios manuais específicos por quadra definidos na configuração inicial, preservando como prioridade os intervalos já persistidos para a reprogramação.
@@ -126,17 +129,23 @@ Gerenciamento completo das partidas do calendário competitivo.
 - O menu contextual de um jogo agendado oferece **Encaixar em horário livre** tanto na programação ativa quanto na subaba de jogos aguardando realocação. A CO escolhe dia, local e quadra, busca cards cronológicos de pontos elegíveis e confirma uma prévia antes de aplicar. O encaixe pode ocupar uma lacuna ou reposicionar apenas os jogos agendados posteriores da mesma quadra; jogos ao vivo, encerrados e reservas manuais são âncoras. Opções posteriores a jogo ao vivo são identificadas como projeção do término previsto e são recalculadas na confirmação.
 - Ao editar um jogo, as atléticas já vinculadas permanecem visíveis mesmo quando o jogo legado não tiver divisão gravada. Nesse caso, a modal indica `Sem divisão` e não restringe as opções por divisão. Os horários disponíveis são carregados conforme a data, local, quadra, modalidade, naipe e atléticas selecionados; falhas no carregamento encerram o estado de espera e informam o erro ao administrador. Quando o jogo foi realocado manualmente para um horário fora da grade regular, a modal também apresenta o `start_time` persistido como o horário atual, sem tratá-lo como vaga reutilizável. Nesse caso, o ajuste isolado de representação da CO grava somente o override de representação e preserva a agenda manual.
 - A listagem administrativa de jogos possui filtro de data com todos os dias cadastrados na configuração do campeonato.
+- Os filtros da aba administrativa **Jogos** usam largura mínima responsiva e ocupam o espaço livre da linha quando algum filtro condicional não se aplica à temporada. A listagem não oferece criação manual de jogo; a programação é gerada pelo fluxo do campeonato.
 - No Handebol, suporte a cartões azuis e penalidades de 2 minutos com reflexo na classificação oficial. Os cards administrativos e públicos (Ao Vivo, Agenda e Campeonato) exibem o indicador de cartão azul por equipe, inclusive quando a contagem está zerada.
 
 ---
 
-### Conferência de Súmula
+### Conferência de Súmula e Disciplina
 
 Revisão administrativa dos jogos encerrados.
 
 - Permite filtrar jogos encerrados por modalidade, data, naipe, divisão, grupo, local, quadra e atlética.
 - Permite marcar ou desmarcar em lote os jogos filtrados como revisados.
 - A revisão individual com autores dos gols é obrigatória somente para partidas sem W.O. de Futebol Society da Copa Laje Society quando a modalidade estiver configurada com premiações individuais. Nos demais campeonatos e modalidades, inclusive o Interlaje, a revisão em lote não exige autores dos gols.
+- Em qualquer modalidade configurada com cartões, a revisão individual permite vincular opcionalmente cada cartão amarelo do placar e exige um atleta para cada cartão vermelho direto. As vagas acompanham os totais registrados na partida; amarelos sem atleta informado continuam válidos, mas o salvamento não é permitido enquanto houver vermelho sem atleta.
+- A aba **Disciplina** usa a mesma permissão de Conferência de Súmula e a aba pública **Cartões** consolida atleta, equipe, amarelos históricos e vigentes, vermelhos diretos, situação disciplinar, próxima partida e histórico expansível por jogo. A expansão é identificada por ícone e, no desktop, distribui o histórico à esquerda e a situação disciplinar à direita. Cada partida do histórico informa a mesma numeração visual usada na listagem de Jogos, data, horário, confronto, fase e somente os cartões efetivamente recebidos, com os mesmos ícones amarelo e vermelho dos cards de jogos. Os rótulos do histórico são exibidos em português e o status de suspensão usa badge cinza, preservando o vermelho para cartões. A área administrativa permite filtrar temporada, modalidade, naipe, atlética, atleta e somente suspensos, além de ordenar por nome, cartões ou situação disciplinar; o filtro de divisão só é exibido em temporadas com divisões separadas.
+- Vermelho direto e cada par de amarelos na mesma equipe, modalidade, naipe, divisão e temporada geram suspensão informativa para a próxima partida. O acúmulo de dois amarelos é exibido exclusivamente como motivo da suspensão e não como cartão vermelho, nem altera o total vermelho lançado para a equipe na súmula. Se as duas causas ocorrerem no mesmo jogo, há uma única suspensão com ambos os motivos.
+- Uma suspensão é considerada cumprida quando a próxima partida desse mesmo contexto é encerrada. Após o cumprimento por dois amarelos, o par é consumido para o novo ciclo disciplinar; o histórico permanece visível. A identificação não bloqueia geração, edição, início ou encerramento de jogos. Quando a próxima partida não estiver definida, a interface informa que a suspensão vale para a próxima partida da equipe.
+- A configuração de reset só pode ser alterada na Configuração do Campeonato ou em Reprogramar agenda enquanto a temporada estiver Em revisão e não houver partida iniciada. Se a fase selecionada não existir para uma chave, o reset é aplicado na próxima fase eliminatória disponível; sem mata-mata, não há reset.
 - O indicador da aba mostra os jogos encerrados ainda não revisados no campeonato e temporada selecionados. Ele é carregado independentemente da abertura das abas Jogos e Conferência de Súmula e é atualizado em tempo real quando um jogo é alterado.
 
 ---
@@ -145,8 +154,10 @@ Revisão administrativa dos jogos encerrados.
 
 Operação em tempo real das partidas. Destinado a operadores de mesa e administradores com permissão de edição na aba.
 
+- Nos cards de partidas agendadas e ao vivo que usam cartões, o alerta **Atletas suspensos para esta partida** mostra somente os nomes pendentes para aquele confronto, separados entre mandante e visitante. O aviso é informativo, não exibe atletas liberados ou motivos disciplinares e não bloqueia controles operacionais.
+
 - A visão operacional padrão mostra somente itens da data atual no fuso de São Paulo: partidas ao vivo e, em cada combinação de local e quadra, o próximo jogo agendado do dia. Jogos sem quadra formam uma fila própria dentro do local.
-- Enquanto a fila operacional ou os eventos individuais necessários aos filtros estão carregando, a tela mantém o skeleton; a mensagem de fila vazia só é exibida após a conclusão dessas consultas.
+- Enquanto a fila operacional ou os eventos individuais necessários aos filtros estão carregando, a tela mantém o skeleton; a mensagem de fila vazia só é exibida após a conclusão dessas consultas. Sem itens na visão operacional, a mensagem centralizada informa `Nenhum jogo agendado para hoje.`.
 - A ação **Ver fila completa** recupera a listagem paginada, com os mesmos filtros, para consulta de todas as datas da programação; **Voltar à visão operacional** retorna à fila reduzida do dia atual.
 - Permite iniciar uma partida, alterando o status para ao vivo.
 - Uma quadra física comporta apenas um jogo coletivo ao vivo por data. A ocupação é definida pela combinação de data programada, local e nome da quadra, independentemente da modalidade; enquanto ocupada, as próximas partidas dessa mesma quadra não podem ser iniciadas.
@@ -158,7 +169,7 @@ Operação em tempo real das partidas. Destinado a operadores de mesa e administ
 - Encerramento da partida com atualização de status para finalizado, disparando recalculo de classificação e progressão no chaveamento.
 - Atualizações propagadas em tempo real para as páginas públicas e para outros clientes conectados ao painel.
 - Usuários sem permissão de edição na aba de controle só visualizam, sem acesso às ações de operação.
-- Os filtros reúnem modalidades coletivas e individuais, naipe, divisão, grupo, local, quadra e a visualização exclusiva de jogos ao vivo. As opções são calculadas a partir dos jogos e sessões existentes, portanto um naipe sem modalidade configurada não é exibido.
+- Os filtros reúnem modalidades coletivas e individuais, naipe, divisão quando a temporada usa divisões separadas, grupo, local, quadra e a visualização exclusiva de jogos ao vivo. Os controles de grupo, local e quadra permanecem visíveis na visão operacional mesmo sem jogo ou sessão exibido no dia atual. A lista de modalidades inclui todas as modalidades configuradas no campeonato, inclusive quando não houver jogo ou sessão exibido no dia atual. As opções de naipe são calculadas a partir das modalidades configuradas ou dos jogos e sessões existentes, portanto um naipe sem modalidade configurada não é exibido.
 - Sessões individuais de Atletismo e Natação aparecem na mesma lista visual dos jogos coletivos. Na visão operacional, aparecem somente as sessões da data atual, com a próxima sessão agendada por local e quadra; a fila completa mantém a paginação conjunta para consulta de todas as datas.
 - Cards agendados são compactos e exibem equipes, modalidade, local, posição na fila, W.O. e início. Placares, sets, cartões e rascunhos são criados somente para cartões ao vivo.
 - A data da sessão é exibida em `dd/MM/aaaa`. Ao abrir uma prova, o operador informa atlética, atleta e raia. Quando necessário, pode cadastrar o atleta pelo nome na própria modal; documentos e elegibilidade continuam conferidos na súmula física.
@@ -231,6 +242,7 @@ Assistente administrativo em múltiplas etapas para montar a edição sazonal do
 - Após distribuir os grupos, a prévia compacta cada segmento físico jogável: uma janela vazia só pode permanecer depois do último jogo do segmento. A reorganização tenta antecipação, swap e cadeias de busca progressiva, preservando o descanso padrão de quatro jogos; a redução para três só vale para a partida pendente que esgotou sua busca estrita. As tentativas são registradas em telemetria privada por nível FAST, MEDIUM e DEEP.
 - Blocos manuais de final são restrições autoritativas: escopo de divisão, sequência de naipes, ordem e duração configurada produzem partidas projetadas, em vez de uma reserva genérica. Se o bloco não comportar a final ou anteceder suas semifinais, a prévia falha com diagnóstico. Todos os dias de `schedule_days` aparecem na revisão, inclusive quando só possuem finais, intervalos, reservas ou sessões.
 - Os diagnósticos operacionais permanecem abaixo do resumo para apontar indisponibilidades, bloqueios, conflitos e falta de espaço; a programação exata do backend continua sendo uma ação manual. A assinatura de geração incorpora grupos e mata-mata e a criação materializa as reservas eliminatórias derivadas da mesma prévia.
+- A configuração da temporada define o reset disciplinar de cartões amarelos como sem reset, nas quartas de final ou na semifinal. A opção vale para todas as modalidades com cartões da edição.
 
 ---
 
