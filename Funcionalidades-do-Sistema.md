@@ -292,7 +292,7 @@ Permite que o usuário logado gerencie os próprios dados de acesso sem depender
 
 Auditoria centralizada das ações administrativas realizadas no sistema.
 
-- Registro automático de criação, edição e exclusão de jogos, times, modalidades, campeonatos, eventos da liga, usuários e configurações de acesso.
+- Registro automático de criação, edição e exclusão de jogos, times, modalidades, campeonatos, eventos da liga, usuários e configurações de acesso, além das alterações de bônus da abertura e penalidades por W.O.
 - Alterações de perfis administrativos identificam o perfil e registram o estado anterior e o novo de cada permissão modificada por aba; a criação do perfil é registrada como criação.
 - Rastreio de eventos de acesso, encerramento de sessão e alteração de senha.
 - Cada registro contém: tipo de ação, recurso afetado, identificador do registro, dados anteriores e novos, usuário responsável e data/hora da ocorrência.
@@ -327,18 +327,25 @@ Controle do ciclo de vida de cada campeonato, com impacto direto sobre operaçã
 
 ---
 
-### Bônus da Abertura do INTERLAJE
+### Ajustes da Classificação Geral do INTERLAJE
 
-Configuração sazonal exclusiva do INTERLAJE para conceder pontos às atléticas presentes na cerimônia de abertura.
+Configuração sazonal exclusiva do INTERLAJE para administrar a pontuação por colocação, o bônus da cerimônia de abertura e as penalidades manuais por W.O.
 
-- A aba exige a permissão independente `Bônus da abertura`, com níveis de visualização e edição configuráveis por perfil.
-- A pontuação é um número inteiro positivo, único para cada campeonato e temporada.
-- Alterar a pontuação recalcula o bônus de todas as atléticas já confirmadas naquela temporada.
-- O valor pode ser configurado de Em breve até Em andamento; em Encerrado, fica disponível apenas para consulta.
+- A aba exige a permissão independente `Ajustes da classificação geral`, com níveis de visualização e edição configuráveis por perfil; internamente, ela preserva a chave de permissão existente para manter os perfis já configurados.
+- O bônus da abertura continua com pontuação inteira positiva, única por campeonato e temporada; alterar o valor recalcula o bônus de todas as atléticas já confirmadas.
+- A pontuação por colocação possui vinte valores inteiros não negativos, do 1º ao 20º lugar, únicos por campeonato e temporada. A configuração inicial segue o regulamento: 24, 22, 20, 18, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2 e 1 ponto.
+- Ao abrir uma nova temporada do INTERLAJE, a tabela de pontos por colocação é copiada da temporada anterior.
+- A penalidade por W.O. possui um valor inteiro positivo, único por campeonato e temporada, e um contador manual por atlética ativa inscrita na edição.
+- O desconto é calculado dinamicamente como `quantidade de W.O. × pontos descontados por W.O.`; contador zero remove a penalidade da atlética.
+- Os valores globais e os contadores de W.O. podem ser alterados de Planejamento até Em andamento; em Encerrado, ficam disponíveis apenas para consulta.
+- Cada alteração de pontuação, elegibilidade de bônus e contagem de W.O. registra no log administrativo o responsável, o contexto da edição e os valores anterior e novo.
 - As atléticas podem ser marcadas ou desmarcadas apenas em Em revisão e Em andamento.
 - As alterações de presença são selecionadas localmente e persistidas por um único comando de salvar; a lista e o atalho `Selecionar todas` incluem somente atléticas ativas inscritas na edição da temporada.
-- Na aba Classificação, o filtro `Todas` exibe a classificação geral do INTERLAJE, somando o bônus de abertura aos pontos efetivos das modalidades, inclusive os pontos equalizados para chaves com menos atléticas, e atualizando o total após cada resultado. Colocações finais não são adicionadas ao total.
+- Na aba Classificação, com modalidade e naipe selecionados, as subabas `Por grupos` e `Geral da modalidade` preservam a consulta por chave e apresentam, respectivamente, a classificação consolidada de todas as atléticas do recorte. Em temporadas separadas, cada divisão possui sua própria classificação consolidada.
+- A classificação geral do INTERLAJE soma os pontos atribuídos à posição atual de cada atlética na classificação geral da modalidade, do naipe e da divisão. A ordem considera os pontos de partidas e os critérios de desempate configurados para a modalidade; posições após o 20º lugar recebem zero ponto. Um recorte sem resultado concluído ainda não concede pontos de colocação a nenhuma atlética. Atléticas desclassificadas naquele recorte permanecem identificadas na classificação, em último, mas recebem zero ponto de colocação e não influenciam a soma geral.
+- O bônus de abertura é adicionado e as penalidades por W.O. são descontadas após a soma dos pontos de colocação. Os mesmos dados de classificação por modalidade ficam disponíveis no admin e na página pública.
 - A classificação geral lista apenas as atléticas ativas inscritas na edição da temporada, inclusive sem pontuação ou bônus configurado, é atualizada após a gravação e sinaliza as atléticas com desempate geral pendente.
+- Na classificação geral do INTERLAJE, no admin e no público, cada atlética pode exibir os badges `Bônus abertura +N pts` e `W.O. N · −M pts`.
 - Esse sinal só é exibido no admin e na página pública após o encerramento de todas as partidas e sessões individuais da temporada, quando persistir um empate positivo sem ordem de desempate definida.
 - Em revisão, as demais abas operacionais permanecem somente leitura; o bônus da abertura é a exceção de escrita para perfis com a permissão correspondente.
 
