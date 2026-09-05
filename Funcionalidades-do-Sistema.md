@@ -172,6 +172,7 @@ Operação em tempo real das partidas. Destinado a operadores de mesa e administ
 - Atualização de placar por pontos para modalidades que utilizam essa regra.
 - Atualização de sets e parciais para modalidades que utilizam sets como critério de resultado.
 - Ao encerrar um set, o sistema registra sua parcial, atualiza o placar principal com os sets vencidos e inicia a parcial do próximo set em `0 × 0`.
+- Durante o encerramento de set, a finalização da partida ou o W.O., o card indica `Processando`, bloqueia interações concorrentes e só libera a operação após a gravação e a atualização da partida.
 - Registro de cartões amarelos e vermelhos por time quando a modalidade suporta.
 - No Handebol, cartões amarelos, vermelhos, azuis e penalidades de 2 minutos são registrados por time no mesmo painel disciplinar; cartões azuis e penalidades de 2 minutos permanecem como contagens independentes. Na edição de jogo encerrado, cartões azuis e penalidades de 2 minutos usam controles de diminuir e aumentar para cada equipe.
 - Alterações são salvas automaticamente com intervalo de espera, sem necessidade de confirmação manual a cada ação.
