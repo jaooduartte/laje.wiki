@@ -55,6 +55,7 @@
 - Lista jogos e sessões individuais agendadas organizados por data.
 - Exibe para cada item agendado: campeonato, modalidade, naipe, divisão quando aplicável, times ou sessão individual, local, recurso/quadra, horário e placar quando disponível.
 - Permite filtrar por campeonato, time, modalidade e grupo.
+- Permite adicionar partidas e sessões futuras com horário confirmado ao calendário, assinando atualizações de um item, modalidade e naipe ou atlética dentro da edição do campeonato exibida. A alternativa de download `.ics` permanece disponível para dispositivos que não abrirem assinaturas `webcal`.
 
 **Calendário da Liga**
 - Lista eventos da liga organizados por mês e ano.
