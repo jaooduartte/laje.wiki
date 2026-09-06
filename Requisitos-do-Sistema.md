@@ -228,8 +228,11 @@
 ### Performance e escalabilidade
 
 - Assinaturas ou mecanismos de atualização em tempo real devem ser escopados por campeonato e temporada, evitando que clientes recebam eventos de contextos que não estão visualizando.
+- Eventos Realtime em rajada devem ser consolidados por recurso e recorte ativo, com atualização visual em até um segundo e sem consultas concorrentes para a mesma chave.
 - Operações de placar e controle ao vivo aplicam intervalo de espera antes de persistir, reduzindo o volume de escritas durante operação contínua.
 - Consultas e atualizações devem ser sempre filtradas por campeonato, temporada, modalidade ou naipe conforme o contexto ativo.
+- A classificação coletiva permanece derivada do resultado das partidas, mas sua persistência deve atualizar apenas linhas efetivamente alteradas; alterações operacionais que não afetam o resultado não podem reconstruí-la.
+- A evolução de performance deve acompanhar escritas em classificação, duração das atualizações de partidas, latência das RPCs críticas e falhas do cron, sem aumentar limites de conexão ou mascarar saturação com timeouts.
 - O build de produção do frontend deve ser compatível com publicação na `Vercel`, enquanto backend e banco devem operar em infraestrutura dedicada e estável.
 - Cada página deve carregar apenas os dados necessários para seu contexto, sem consultas globais de todo o campeonato.
 

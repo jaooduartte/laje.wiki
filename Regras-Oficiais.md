@@ -94,7 +94,7 @@ O Estatuto define a estrutura organizacional da liga, os papéis institucionais,
 
 ### Classificação e desempate do Interlaje
 
-A política oficial é persistida em `championship_sports.classification_policy`, é somente leitura na administração e é retornada junto da classificação. A interface não pode usar nome de atlética como critério esportivo; se todos os critérios forem esgotados, a classificação fica pendente até o sorteio ou decisão registrada.
+A política oficial é persistida em `championship_sports.classification_policy`, é somente leitura na administração e é retornada junto da classificação. Na aba **Modalidades**, o INTERLAJE exibe essa política persistida para cada modalidade, sem permitir edição. A interface não pode usar nome de atlética como critério esportivo; se todos os critérios forem esgotados, a classificação fica pendente até o sorteio ou decisão registrada.
 
 | Modalidade | Ordem aplicada |
 | --- | --- |
