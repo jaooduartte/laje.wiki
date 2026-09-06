@@ -92,6 +92,23 @@ O Estatuto define a estrutura organizacional da liga, os papéis institucionais,
 - A duração padrão da partida é usada na geração automática de agenda.
 - No Interlaje, **Atletismo** e **Natação** usam configuração própria de prova e pontuação, sem depender do motor de partidas entre duas atléticas.
 
+### Classificação e desempate do Interlaje
+
+A política oficial é persistida em `championship_sports.classification_policy`, é somente leitura na administração e é retornada junto da classificação. A interface não pode usar nome de atlética como critério esportivo; se todos os critérios forem esgotados, a classificação fica pendente até o sorteio ou decisão registrada.
+
+| Modalidade | Ordem aplicada |
+| --- | --- |
+| Basquete | pontos, pontos average, confronto direto entre exatamente duas equipes, saldo, pontos pró, menos pontos sofridos, menos expulsões, sorteio |
+| Futsal | pontos, confronto direto entre exatamente duas equipes, saldo, gols pró, menos vermelhos, menos amarelos, sorteio |
+| Handebol | pontos, confronto direto entre exatamente duas equipes, saldo, menos gols sofridos, menos azuis, menos vermelhos, menos amarelos, menos penalidades de 2 minutos, sorteio |
+| Voleibol | pontos, sets average, confronto direto entre exatamente duas equipes, sets vencidos, pontos de rally vencidos, menos sets perdidos, menos pontos de rally sofridos, menos vermelhos, menos amarelos, sorteio |
+
+Em Basquete e Voleibol, o average é a razão entre produção e sofridos. Quando o divisor é zero e a produção é positiva, o valor é máximo. Os pontos de rally do Voleibol são métricas próprias, apuradas de `match_sets`, e não reutilizam campos de gol.
+
+Na Natação, a menor marca de tempo classifica cada prova e um empate exige swim-off de 50 m na mesma categoria. No Atletismo, corrida usa o menor tempo e salto/arremesso a maior marca; empate de marca exige repetição até definir o primeiro colocado, e corrida pode ser resolvida por câmera e arbitragem. Essas decisões exigem justificativa e ficam registradas com a prova. Em ambas, revezamento vale em dobro e o desempate geral segue pontos, depois maior número de primeiros lugares, segundos lugares e assim sucessivamente até os vigésimos lugares.
+
+Quando a política altera classificados de uma competição, a auditoria deve comparar as vagas atuais. A regeneração da chave só é permitida se todos os confrontos eliminatórios estiverem agendados; se houver jogo ao vivo ou finalizado, as vagas e a programação são preservadas e a divergência é registrada para decisão administrativa.
+
 ---
 
 ### Jogos
