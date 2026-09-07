@@ -99,6 +99,7 @@ Fluxo de autenticação em duas etapas que resolve o estado do usuário antes de
 - Se a senha estiver ativa, solicita a senha e autentica pelo backend dedicado.
 - Se a senha estiver pendente (primeiro acesso), abre o fluxo de criação de senha com confirmação antes de autenticar.
 - Após autenticação bem-sucedida, o sistema valida no servidor se o usuário tem permissão real de acesso ao painel.
+- A validação de permissões ocorre após a confirmação da sessão pelo mecanismo de autenticação, evitando concorrência no armazenamento local da sessão.
 - Usuários autenticados sem perfil adequado são bloqueados e redirecionados com mensagem de acesso negado.
 - O encerramento de sessão limpa os dados do usuário na interface.
 
