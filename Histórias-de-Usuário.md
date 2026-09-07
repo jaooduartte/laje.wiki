@@ -95,6 +95,7 @@
 - Em cenários de alterações simultâneas, o sistema deve priorizar o último estado persistido, conforme comportamento do backend.
 - A visão operacional deve mostrar todas as partidas ao vivo e no máximo dois jogos agendados por local e quadra; a fila completa paginada deve permanecer acessível sem perder os filtros aplicados.
 - Um jogo agendado deve exibir apenas informações de fila, W.O. e início. Controles de placar, sets e cartões são disponibilizados somente depois que ele estiver ao vivo.
+- Em mata-mata empatado de Futebol Society, Beach Soccer ou Futsal, o operador pode marcar que a decisão foi nos pênaltis e informar o placar de cada atlética. A disputa precisa definir vencedor; o resultado mantém o placar regulamentar, registra a vitória e derrota conforme a pontuação configurada e avança o vencedor na chave.
 
 ---
 
@@ -114,6 +115,7 @@
 - Os critérios de desempate (pontos, saldo, gols pró, confronto direto, cartões, etc.) seguem as regras definidas para cada modalidade.
 - Ao excluir uma partida, a classificação afetada é reconstruída automaticamente.
 - A classificação exibida deve refletir exatamente os dados persistidos no banco após cada atualização.
+- Quando um mata-mata dessas modalidades for decidido nos pênaltis, o vencedor oficial recebe os pontos de vitória configurados e o perdedor os de derrota; os gols da disputa não entram em gols pró, contra ou saldo.
 - Não deve existir divergência entre classificação pública e administrativa.
 - A atualização da classificação ocorre de forma consistente com os dados persistidos no banco.
 - Ao selecionar uma modalidade e um naipe com fase de grupos, a classificação é exibida em tabelas independentes por grupo.

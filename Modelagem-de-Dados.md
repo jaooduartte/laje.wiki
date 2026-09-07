@@ -163,6 +163,7 @@ Entidade operacional central. Conecta campeonato, modalidade, times, local e res
 - `location`, `court_name`, `scheduled_date`, `start_time`, `end_time`
 - `status` — agendado, ao vivo, finalizado
 - `home_score`, `away_score`
+- `home_penalty_score`, `away_penalty_score` — placar da disputa de pênaltis somente quando um mata-mata empatado de Futebol Society, Beach Soccer ou Futsal exige vencedor; esses valores definem o vencedor oficial sem alterar os gols regulamentares.
 - Sets e cartões podem ser registrados em estruturas associadas quando a modalidade exige.
 - Em Handebol, também podem existir agregados como `blue_cards` e `two_minute_penalties` por time na partida.
 
