@@ -303,6 +303,9 @@ Entidade de **configuração operacional**. Controla a visibilidade do sistema p
 - `global_block` — bloqueia todo o acesso público
 - `block_live`, `block_championships`, `block_agenda`, `block_calendar` — bloqueio por página
 - `maintenance_message` — mensagem exibida quando uma página está bloqueada
+- `announcement_message` — versão em texto simples do aviso global, preservada para compatibilidade
+- `announcement_content` — conteúdo estruturado do aviso, com segmentos de texto e marcas de negrito, itálico e sublinhado
+- `announcement_type` — tipo visual do aviso: `IMPROVEMENT`, `NOTICE` ou `PROBLEM`
 
 Administradores autenticados contornam os bloqueios.
 

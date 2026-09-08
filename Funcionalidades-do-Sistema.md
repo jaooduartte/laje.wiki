@@ -324,6 +324,8 @@ Controle centralizado da visibilidade pública do sistema. Permite ativar janela
 - Habilitação e desabilitação do bloqueio global de acesso público ao site.
 - Bloqueio individual por página pública: Ao Vivo, Campeonatos, Agenda e Calendário da Liga.
 - Edição da mensagem de manutenção exibida para visitantes quando uma página estiver bloqueada.
+- Edição de aviso global em linha única, com negrito, itálico e sublinhado; o aviso permanece animado horizontalmente quando não cabe na tela.
+- Classificação visual do aviso como Melhoria (verde), Aviso (amarelo) ou Problema (vermelho), com Aviso como padrão para conteúdos legados.
 - Administradores autenticados continuam acessando todas as páginas públicas mesmo com bloqueio ativo.
 - Restrita a usuários com permissão de edição na aba de Configurações.
 
