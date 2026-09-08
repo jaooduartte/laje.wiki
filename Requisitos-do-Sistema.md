@@ -38,6 +38,7 @@
 - Sessões individuais são exibidas como cards da programação, tanto em Ao Vivo quanto na Agenda.
 - Exibe a tabela de classificação associada ao campeonato e contexto esportivo selecionado.
 - Exibe a chave do campeonato quando houver fase de mata-mata em andamento.
+- Em cada posição da chave, equipes, horário e número do jogo vêm da mesma partida vinculada. Trocas de programação não alteram o lado estrutural definido para a partida na chave.
 - Permite filtrar jogos por modalidade.
 - Permite filtrar a classificação por esporte e naipe.
 - Atualiza jogos, placar e classificação em tempo real sem recarregamento da página.
