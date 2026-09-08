@@ -126,7 +126,7 @@ Essa estrutura é a fonte principal de verdade para o formato da temporada ativa
 
 ### Cartões individuais e disciplina
 
-- `match_yellow_card_players` — um registro por cartão amarelo individual, vinculado a partida, equipe e atleta do cadastro de premiações.
+- `match_yellow_card_players` — um registro por cartão amarelo individual, vinculado a partida, equipe e atleta do cadastro de premiações. Quando o total amarelo de uma equipe é reduzido na edição do jogo, os vínculos que excedem o novo total são removidos automaticamente.
 - Cada posição de cartão é única por partida e equipe, preservando a possibilidade de haver cartões totais na súmula sem atleta associado.
 - `match_red_card_players` — um registro obrigatório por cartão vermelho direto, com posição única por partida e equipe e sem permitir dois vermelhos diretos ao mesmo atleta no mesmo jogo.
 - A consulta disciplinar é derivada dos registros individuais, dos jogos encerrados e da configuração sazonal. Ela calcula totais históricos, amarelos vigentes, vermelhos diretos, vermelhos por acúmulo, suspensão pendente ou cumprida e próxima partida sem duplicar estatísticas em tabela própria.
