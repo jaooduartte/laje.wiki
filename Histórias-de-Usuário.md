@@ -119,6 +119,8 @@
 - Não deve existir divergência entre classificação pública e administrativa.
 - A atualização da classificação ocorre de forma consistente com os dados persistidos no banco.
 - Ao selecionar uma modalidade e um naipe com fase de grupos, a classificação é exibida em tabelas independentes por grupo.
+- A classificação por grupos é calculada exclusivamente com jogos finalizados da fase de grupos; partidas de mata-mata não alteram pontos, saldo, cartões nem ordem dos classificados desse recorte.
+- No admin, os filtros de melhores primeiros e melhores segundos consultam exclusivamente jogos finalizados da fase de grupos. Neles, PTS exibe o valor proporcional entre grupos de tamanhos diferentes; após empate em pontos comparativos, saldo e os demais critérios oficiais permanecem brutos.
 - Cada tabela de grupo inclui todas as atléticas participantes daquele recorte, inclusive as que ainda não disputaram partidas, com zero jogo e zero ponto quando aplicável.
 - Sem filtro simultâneo de modalidade e naipe, ou sem grupos configurados, a classificação permanece em uma tabela única; não são incluídas atléticas fora do recorte selecionado.
 
@@ -149,6 +151,8 @@
 - Para gerar o mata-mata, o sistema verifica se há empates pendentes de resolução; se houver, exige resolução antes de prosseguir.
 - A visualização da chave é atualizada automaticamente quando resultados ou estrutura forem alterados.
 - Times classificados para fases seguintes devem ser corretamente derivados dos resultados anteriores, sem reutilização indevida de participantes fixos.
+- O lado estrutural de cada confronto é definido pelo modo de pareamento e pela classificação histórica da fase de grupos, nunca pelo horário, fila ou número exibido do jogo.
+- Trocas de agenda entre jogos da mesma fase preservam slot, participantes e vínculos de progressão. Se uma correção encontrar jogo finalizado sem correspondência única com o slot esperado, ela é bloqueada e não reescreve resultado nem participantes.
 
 ---
 
