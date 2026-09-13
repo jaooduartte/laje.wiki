@@ -105,9 +105,13 @@ A política oficial é persistida em `championship_sports.classification_policy`
 
 Em Basquete e Voleibol, o average é a razão entre produção e sofridos. Quando o divisor é zero e a produção é positiva, o valor é máximo. Os pontos de rally do Voleibol são métricas próprias, apuradas de `match_sets`, e não reutilizam campos de gol.
 
-Na Natação, a menor marca de tempo classifica cada prova e um empate exige swim-off de 50 m na mesma categoria. No Atletismo, corrida usa o menor tempo e salto/arremesso a maior marca; empate de marca exige repetição até definir o primeiro colocado, e corrida pode ser resolvida por câmera e arbitragem. Essas decisões exigem justificativa e ficam registradas com a prova. Em ambas, revezamento vale em dobro e o desempate geral segue pontos, depois maior número de primeiros lugares, segundos lugares e assim sucessivamente até os vigésimos lugares.
+Para preencher e ordenar as sementes de uma chave eliminatória de Voleibol do Interlaje com grupos de tamanhos diferentes, a comparação entre grupos preserva a classificação interna de cada grupo e normaliza as métricas acumuladas pelo total programado de confrontos do grupo. A ordem entre primeiros, segundos ou demais posições comparáveis é: pontos proporcionais, saldo de pontos de rally proporcional, pontos de rally vencidos proporcionais, menos pontos de rally sofridos proporcionais, sets average, sets vencidos proporcionais, menos sets perdidos proporcionais, menos vermelhos proporcionais, menos amarelos proporcionais e sorteio. Os filtros administrativos de melhores primeiros e melhores segundos consultam essa mesma classificação e mostram essas métricas normalizadas; J, V, E e D permanecem como o registro real da fase de grupos. O modo de cruzamento configurado na competição apenas distribui essas sementes nos slots; horários, quadras, números dos jogos e caminhos de semifinal são preservados.
 
-Quando a política altera classificados de uma competição, a auditoria deve comparar as vagas atuais. A regeneração da chave só é permitida se todos os confrontos eliminatórios estiverem agendados; se houver jogo ao vivo ou finalizado, as vagas e a programação são preservadas e a divergência é registrada para decisão administrativa.
+Na Natação, a menor marca de tempo classifica cada prova e um empate exige swim-off de 50 m na mesma categoria. No Atletismo, corrida usa o menor tempo e salto/arremesso a maior marca; empate de marca exige repetição até definir o primeiro colocado, e corrida pode ser resolvida por câmera e arbitragem. Esses critérios são apurados pela arbitragem e pela súmula física; o sistema recebe somente a colocação final das atléticas. Em ambas, revezamento vale em dobro e o desempate geral segue pontos, depois maior número de primeiros lugares, segundos lugares e assim sucessivamente até os vigésimos lugares.
+
+Quando a política altera classificados de uma competição, a auditoria deve comparar as vagas atuais. Havendo jogo eliminatório ao vivo ou finalizado, a chave torna-se histórica: uma atlética que não participa desse eliminatório pode receber os W.O.s na fase de grupos sem regenerar o mata-mata; uma atlética participante não pode ser desclassificada por esse fluxo. A classificação pode ser atualizada sem modificar resultado ou programação já existente.
+
+Uma desclassificação administrativa mantém os W.O.s e a nova classificação da fase de grupos. Enquanto todos os eliminatórios estiverem agendados, o sistema recalcula os classificados e os distribui nos mesmos slots conforme o modo de cruzamento configurado para a competição na temporada, preservando horários, quadras, números e caminhos de semifinal. Quando já houver eliminatório ao vivo ou finalizado, a chave não é regenerada; a regra só permite a desclassificação se a atlética não participar desses jogos históricos.
 
 ---
 
@@ -120,10 +124,10 @@ Quando a política altera classificados de uma competição, a auditoria deve co
 - O placar é registrado por pontos ou por parciais conforme a regra da modalidade.
 - Cartões são registrados por time quando a modalidade suporta.
 - Para modalidades com cartões, o cartão amarelo pode ser associado opcionalmente a um atleta durante a Conferência de Súmula. Cada cartão vermelho direto exige um atleta identificado. Os vínculos individuais nunca alteram os totais de cartões da equipe na partida e são removidos quando excedem o total amarelo corrigido na edição do jogo.
-- Dois cartões amarelos no mesmo contexto competitivo geram vermelho disciplinar derivado e uma suspensão para a próxima partida da equipe. Após a partida seguinte ser encerrada, o par é consumido para o novo ciclo; o histórico permanece consultável. A identificação é informativa nesta versão e não bloqueia fluxos operacionais.
+- Exceto no Handebol, dois cartões amarelos no mesmo contexto competitivo geram vermelho disciplinar derivado e uma suspensão para a próxima partida da equipe. Após a partida seguinte ser encerrada, o par é consumido para o novo ciclo; o histórico permanece consultável. A identificação é informativa nesta versão e não bloqueia fluxos operacionais.
 - O reset de amarelos é único por campeonato e temporada: sem reset, quartas de final ou semifinal. Se a fase escolhida não existir em uma chave, aplica-se a próxima fase eliminatória disponível na ordem quartas, semifinal e final. Não há reset em campeonato sem mata-mata.
-- Cartão vermelho direto suspende o atleta na próxima partida em qualquer campeonato e modalidade que use cartões. O reset de amarelos não cancela uma suspensão por vermelho direto. Vermelho direto e vermelho por acúmulo no mesmo jogo resultam em uma única suspensão, com os dois motivos registrados.
-- No Handebol, cartões azuis e penalidades de 2 minutos também podem ser registrados por time.
+- Exceto no Handebol, cartão vermelho direto suspende o atleta na próxima partida. O reset de amarelos não cancela uma suspensão por vermelho direto. Vermelho direto e vermelho por acúmulo no mesmo jogo resultam em uma única suspensão, com os dois motivos registrados.
+- No Handebol, cartões amarelos e vermelhos diretos permanecem no histórico individual, mas não acumulam pendência, não geram suspensão para a próxima partida e não exibem histórico de suspensão cumprida. A eventual consequência disciplinar de cartão azul continua fora da automação atual.
 - Ao finalizar uma partida, a classificação é recalculada automaticamente e a progressão na chave é atualizada.
 - Ao excluir uma partida, os dados derivados afetados são reconstruídos.
 - A geração automática de agenda valida conflitos de horário, local e quadra, exibindo mensagens de conflito ao administrador.
@@ -155,7 +159,10 @@ Quando a política altera classificados de uma competição, a auditoria deve co
 - **Atletismo** e **Natação** operam por sessões únicas por modalidade, naipe e divisão quando aplicável.
 - Cada sessão tem dia, período e recurso oficial definidos na configuração do campeonato.
 - Provas individuais usam colocação final oficial como entrada de resultado.
-- O admin registra a colocação apurada oficialmente em campo; tempos, distâncias e critérios técnicos de desempate permanecem sob responsabilidade da arbitragem presencial.
+- O admin registra somente a atlética de cada colocação apurada oficialmente em campo. A mesma atlética pode ocupar posições repetidas e posições não preenchidas não recebem pontuação; a conferência da súmula é manual.
+- O W.O. é declarado por prova, vale zero ponto e não produz retirada automática da modalidade nem efeito cumulativo entre provas.
+- A desclassificação da atlética na modalidade é uma decisão administrativa da aba Classificação: zera os registros dela e preserva as posições das demais atléticas.
+- Tempos, distâncias, atletas, titulares de revezamento e critérios técnicos de desempate permanecem sob responsabilidade da arbitragem presencial.
 - A pontuação das modalidades individuais é configurada no wizard por modalidade, em uma tabela explícita de colocações (`1º..Nº`) com pontos por posição.
 - O preset inicial do Interlaje continua sendo **24, 22, 20, 18, 16, 15 ... até 1 ponto**, mas o operador pode ajustar a quantidade de colocações pontuadas e o valor de cada posição.
 - O multiplicador de revezamento continua configurável por modalidade, com padrão **2x**.
