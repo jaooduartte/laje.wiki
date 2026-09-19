@@ -90,7 +90,7 @@
 - Todas as alterações são salvas automaticamente com atraso controlado (debounce), evitando múltiplas gravações em sequência.
 - O sistema não exige confirmação manual para persistência das alterações.
 - Em caso de falha na persistência, o sistema deve indicar erro e permitir nova tentativa.
-- Ao encerrar a partida, o status muda para finalizado e o sistema recalcula classificação e progressão no chaveamento.
+- Ao encerrar a partida, o status muda para finalizado e o sistema recalcula classificação e progressão no chaveamento. Quando for a final, registra o vencedor e atualiza a chave sem tentar criar uma rodada posterior.
 - As atualizações se propagam quase em tempo real por meio de eventos do sistema para as páginas públicas e para outros clientes conectados.
 - Em cenários de alterações simultâneas, o sistema deve priorizar o último estado persistido, conforme comportamento do backend.
 - A visão operacional deve mostrar todas as partidas ao vivo e no máximo dois jogos agendados por local e quadra; a fila completa paginada deve permanecer acessível sem perder os filtros aplicados.
@@ -120,6 +120,7 @@
 - A atualização da classificação ocorre de forma consistente com os dados persistidos no banco.
 - Ao selecionar uma modalidade e um naipe com fase de grupos, a classificação é exibida em tabelas independentes por grupo.
 - A classificação por grupos é calculada exclusivamente com jogos finalizados da fase de grupos; partidas de mata-mata não alteram pontos, saldo, cartões nem ordem dos classificados desse recorte.
+- No Voleibol, as visões por grupos e geral da modalidade exibem as métricas de sets e pontos de rally da mesma fonte: `PC`, `SP`, `SV`, `PR`, `PA`, `SA` e `PTS`. `PR` fica à direita de `SV`, e `PA` é a razão entre pontos de rally vencidos e sofridos.
 - No admin, os filtros de melhores primeiros e melhores segundos consultam exclusivamente jogos finalizados da fase de grupos. Neles, PTS exibe o valor proporcional entre grupos de tamanhos diferentes; após empate em pontos comparativos, saldo e os demais critérios oficiais permanecem brutos.
 - Cada tabela de grupo inclui todas as atléticas participantes daquele recorte, inclusive as que ainda não disputaram partidas, com zero jogo e zero ponto quando aplicável.
 - Sem filtro simultâneo de modalidade e naipe, ou sem grupos configurados, a classificação permanece em uma tabela única; não são incluídas atléticas fora do recorte selecionado.
