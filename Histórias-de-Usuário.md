@@ -95,6 +95,7 @@
 - Em cenários de alterações simultâneas, o sistema deve priorizar o último estado persistido, conforme comportamento do backend.
 - A visão operacional deve mostrar todas as partidas ao vivo e no máximo dois jogos agendados por local e quadra; a fila completa paginada deve permanecer acessível sem perder os filtros aplicados.
 - Um jogo agendado deve exibir apenas informações de fila, W.O. e início. Controles de placar, sets e cartões são disponibilizados somente depois que ele estiver ao vivo.
+- No Voleibol do INTERLAJE, partidas fora da final são melhor de três sets; a final principal da chave é melhor de cinco e só pode ser encerrada em 3 × 0, 3 × 1 ou 3 × 2. A disputa de terceiro lugar segue a regra das demais partidas.
 - Em mata-mata empatado de Futebol Society, Beach Soccer ou Futsal, o operador pode marcar que a decisão foi nos pênaltis e informar o placar de cada atlética. A disputa precisa definir vencedor; o resultado mantém o placar regulamentar, registra a vitória e derrota conforme a pontuação configurada e avança o vencedor na chave.
 
 ---
