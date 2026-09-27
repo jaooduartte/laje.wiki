@@ -38,6 +38,7 @@ O sistema centraliza em um único ambiente:
 |--------|-----------|
 | [Núcleo do Sistema](https://github.com/jaooduartte/laje/wiki/N%C3%BAcleo-do-Sistema) | Estrutura central da aplicação |
 | [Arquitetura](https://github.com/jaooduartte/laje/wiki/Arquitetura) | Stack, camadas e diagrama geral |
+| [Migração do Supabase para AWS](https://github.com/jaooduartte/laje/wiki/Migra%C3%A7%C3%A3o-do-Supabase-para-AWS) | Inventário técnico e direcionamento da migração para AWS |
 | [Modelagem de Dados](https://github.com/jaooduartte/laje/wiki/Modelagem-de-Dados) | Entidades, relacionamentos e dados derivados |
 | [Fluxos do Sistema](https://github.com/jaooduartte/laje/wiki/Fluxos-do-Sistema) | Fluxogramas dos principais fluxos operacionais |
 | [Funcionalidades do Sistema](https://github.com/jaooduartte/laje/wiki/Funcionalidades-do-Sistema) | O que cada módulo e página fazem |
@@ -68,6 +69,7 @@ Documentação estrutural, arquitetural e conceitual do sistema.
  
 - [Núcleo do Sistema](https://github.com/jaooduartte/laje/wiki/N%C3%BAcleo-do-Sistema)
 - [Arquitetura](https://github.com/jaooduartte/laje/wiki/Arquitetura)
+- [Migração do Supabase para AWS](https://github.com/jaooduartte/laje/wiki/Migra%C3%A7%C3%A3o-do-Supabase-para-AWS)
 - [Modelagem de Dados](https://github.com/jaooduartte/laje/wiki/Modelagem-de-Dados)
 - [Fluxos do Sistema](https://github.com/jaooduartte/laje/wiki/Fluxos-do-Sistema)
  
