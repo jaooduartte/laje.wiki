@@ -1,12 +1,12 @@
 ## Visão Geral
  
-Para fins de Portfólio, o LAJE passa a ser documentado como uma aplicação web com frontend em React publicável na `Vercel`, backend dedicado em `Node.js + Express`, banco `PostgreSQL` e infraestrutura operacional própria para API, banco e observabilidade.
+Para fins de Portfólio, o LAJE passa a ser documentado como uma aplicação web com frontend em React publicável na `Vercel`, backend dedicado em `Node.js + Express`, banco `PostgreSQL` no Amazon RDS e infraestrutura operacional própria para API, banco e observabilidade.
  
 A arquitetura se organiza em quatro blocos principais:
  
 - **Frontend web** — React 18 + TypeScript + Vite, responsável pela interface pública e pelo painel administrativo.
 - **Backend dedicado (`laje-api`)** — API responsável por autenticação, autorização, regras de negócio e contratos do sistema.
-- **Banco de dados** — PostgreSQL relacional com schema versionado por migrations.
+- **Banco de dados** — PostgreSQL 17 relacional no Amazon RDS, com schema versionado por migrations e acesso exclusivo da API.
 - **Infraestrutura operacional** — deploy e operação do frontend na `Vercel` e do backend/banco em provedor dedicado definido pela arquitetura final.
  
 O sistema atende dois contextos distintos:
@@ -84,7 +84,7 @@ A arquitetura operacional aprovada considera:
 
 - frontend publicável na `Vercel`;
 - backend `laje-api` em provedor dedicado;
-- banco `PostgreSQL` gerenciado;
+- Amazon RDS for PostgreSQL 17 como banco gerenciado transacional;
 - operação desacoplada do `Supabase` como backend principal.
 
 Além disso, a solução deve evoluir com:
