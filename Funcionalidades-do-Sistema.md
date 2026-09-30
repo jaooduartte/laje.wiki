@@ -171,6 +171,7 @@ Operação em tempo real das partidas. Destinado a operadores de mesa e administ
 - A ação **Ver fila completa** recupera a listagem paginada, com os mesmos filtros, para consulta de todas as datas da programação; **Voltar à visão operacional** retorna à fila reduzida do dia atual.
 - Permite iniciar uma partida, alterando o status para ao vivo.
 - Uma partida ao vivo pode voltar para agendada mediante confirmação. A ação limpa placar, parciais, cartões, W.O., desempates e os horários reais, preservando logística, posição e horário programado; o horário programado é mantido separadamente para não se confundir com o início real.
+- Com a API dedicada configurada, início, autosave de placar/cartões/parciais, finalização, W.O. e retorno ao agendamento usam um comando HTTP administrativo único e auditado; o Supabase permanece somente como fallback temporário dos ambientes legados.
 - Uma quadra física comporta apenas um jogo coletivo ao vivo por data. A ocupação é definida pela combinação de data programada, local e nome da quadra, independentemente da modalidade; enquanto ocupada, as próximas partidas dessa mesma quadra não podem ser iniciadas.
 - Atualização de placar por pontos para modalidades que utilizam essa regra.
 - Atualização de sets e parciais para modalidades que utilizam sets como critério de resultado.
@@ -246,6 +247,7 @@ Assistente administrativo em múltiplas etapas para montar a edição sazonal do
 
 - Permite configurar formato da temporada, modalidades ativas, participantes, vínculos por modalidade, naipes, grupos, agenda, sessões individuais, disponibilidades, reservas de recursos, sorteio e revisão.
 - O formato sazonal pode ser separado por divisões ou unificado, com regras próprias de fechamento da temporada.
+- Com a API dedicada configurada, a gravação da configuração sazonal, a abertura da próxima temporada e a remoção de jogos/chaveamento para nova configuração usam contratos administrativos HTTP; o caminho direto no Supabase é restrito à compatibilidade legada.
 - A agenda usa catálogo global de locais e recursos, reutilizável entre campeonatos.
 - Sessões de Atletismo e Natação recebem slot oficial próprio com dia, período e recurso.
 - A etapa de sessões individuais permite configurar a pontuação por modalidade com quantidade customizável de colocações pontuadas e tabela explícita de pontos por posição em navegação horizontal, facilitando a revisão de muitas colocações na mesma tela.
