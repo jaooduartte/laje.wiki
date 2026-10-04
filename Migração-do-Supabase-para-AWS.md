@@ -96,3 +96,9 @@ A transferência acontece em uma execução temporária controlada, dentro da re
 As credenciais e sessões do Supabase Auth não são copiadas. O RDS mantém os perfis administrativos e os deixa em `PENDING` para primeiro acesso pela `laje-api`.
 
 O corte só pode abrir escrita no RDS depois de LAJE-33, LAJE-37 e LAJE-89 estarem concluídas e dos smoke tests validarem autenticação, leitura pública, administração de eventos, reservas e operações de campeonatos. Antes de liberar escrita, qualquer falha retorna o tráfego ao Supabase. Após a liberação, o rollback exige reconciliação reversa aprovada ou recuperação controlada do RDS.
+
+### Estado verificado em 04/10/2026
+
+O Supabase LAJE está acessível para consultas de leitura. O schema `public` possui 67 tabelas, 37 enums, 149 FKs e 204 índices. As 39 solicitações de reserva permanecem na origem: 23 aprovadas, 2 pendentes e 14 rejeitadas, sem vínculos inválidos de equipe ou evento aprovado. Nenhum dado pessoal foi copiado para a documentação.
+
+Na AWS, apenas o RDS privado de staging estava provisionado; não havia RDS de produção nem cluster ECS na região `sa-east-1`. A consulta de créditos mostrou US$ 137,18 de saldo registrado e US$ 134,13 estimados após cobranças em aberto. LAJE-33, LAJE-37, LAJE-89, LAJE-126 e LAJE-136 estavam pendentes no Jira. A criação do RDS produtivo e o corte aguardam o backend e os fluxos dependentes do Supabase estarem prontos, além da revisão atualizada de custos.
