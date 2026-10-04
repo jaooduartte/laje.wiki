@@ -84,3 +84,15 @@ Nenhuma Edge Function exige `verify_jwt` no deploy atual. Essa configuração n�
 - Funções e triggers copiados devem ser reproduzíveis em PostgreSQL 17 no RDS e ter teste de integração.
 - Regras que recebiam `auth.uid()` devem ter o usuário autenticado validado pela API antes da transação.
 - Nenhuma migration pode carregar chaves de serviço, dados produtivos ou conteúdo do Vault.
+
+## Cutover de dados da LAJE-88
+
+O corte final usa Amazon RDS PostgreSQL 17 de produção privado, separado do staging, com credenciais próprias no AWS Secrets Manager e TLS obrigatório. A configuração inicial prevista é Single-AZ `db.t4g.micro`, 20 GiB gp3, sete dias de backup automático, proteção contra exclusão e snapshot final.
+
+A transferência acontece em uma execução temporária controlada, dentro da rede autorizada, usando `pg_dump` e `psql` conectados por pipe. Dumps produtivos não são gravados em disco, versionados ou enviados a GitHub, Jira e logs. A validação compara contagens e hashes de chaves primárias de todas as tabelas `public`.
+
+`league_event_reservation_requests` contém dados pessoais e recebe validação adicional sem expor valores: contagem esperada de 39 registros, conjunto de IDs, checksum de campos, distribuição de status e integridade de `team_id` e `approved_league_event_id`. A transferência preserva IDs, timestamps, status e metadados de revisão.
+
+As credenciais e sessões do Supabase Auth não são copiadas. O RDS mantém os perfis administrativos e os deixa em `PENDING` para primeiro acesso pela `laje-api`.
+
+O corte só pode abrir escrita no RDS depois de LAJE-33, LAJE-37 e LAJE-89 estarem concluídas e dos smoke tests validarem autenticação, leitura pública, administração de eventos, reservas e operações de campeonatos. Antes de liberar escrita, qualquer falha retorna o tráfego ao Supabase. Após a liberação, o rollback exige reconciliação reversa aprovada ou recuperação controlada do RDS.
