@@ -91,6 +91,8 @@ O corte final usa Amazon RDS PostgreSQL 17 de produção privado, separado do st
 
 A transferência acontece em uma execução temporária controlada, dentro da rede autorizada, usando `pg_dump` e `psql` conectados por pipe. Dumps produtivos não são gravados em disco, versionados ou enviados a GitHub, Jira e logs. A validação compara contagens e hashes de chaves primárias de todas as tabelas `public`.
 
+A sincronização confere antes da limpeza que as URLs de origem e destino apontam para bancos distintos, inclusive quando nomes de host diferentes chegam ao mesmo servidor PostgreSQL.
+
 `league_event_reservation_requests` contém dados pessoais e recebe validação adicional sem expor valores: contagem esperada de 39 registros, conjunto de IDs, checksum de campos, distribuição de status e integridade de `team_id` e `approved_league_event_id`. A transferência preserva IDs, timestamps, status e metadados de revisão.
 
 As credenciais e sessões do Supabase Auth não são copiadas. O RDS mantém os perfis administrativos e os deixa em `PENDING` para primeiro acesso pela `laje-api`.
@@ -102,5 +104,7 @@ O corte só pode abrir escrita no RDS depois de LAJE-33, LAJE-37 e LAJE-89 estar
 O Supabase LAJE está acessível para consultas de leitura. O schema `public` possui 67 tabelas, 37 enums, 149 FKs e 204 índices. As 39 solicitações de reserva permanecem na origem: 23 aprovadas, 2 pendentes e 14 rejeitadas, sem vínculos inválidos de equipe ou evento aprovado. Nenhum dado pessoal foi copiado para a documentação.
 
 Na AWS, apenas o RDS privado de staging estava provisionado; não havia RDS de produção nem cluster ECS na região `sa-east-1`. A consulta de créditos mostrou US$ 137,18 de saldo registrado e US$ 134,13 estimados após cobranças em aberto. LAJE-33, LAJE-37, LAJE-89, LAJE-126 e LAJE-136 estavam pendentes no Jira. A criação do RDS produtivo e o corte aguardam o backend e os fluxos dependentes do Supabase estarem prontos, além da revisão atualizada de custos.
+
+Não havia executor gerenciado por SSM nem segredo de conexão à origem na AWS. A configuração local da API aponta para um banco local. A configuração Terraform de produção passou na validação sintática em uma cópia temporária, mas o plano de recursos exigiu credenciais AWS indisponíveis no ambiente local; nenhum recurso foi criado.
 
 O CI da PR #20 passou no ensaio sintético PostgreSQL 17: 67 tabelas e 1.345 objetos estruturais conciliados, 39 reservas sintéticas verificadas por contagem, IDs, campos, status e FKs, e preservação do destino após falha induzida na exportação. Ainda falta executar a transferência da origem real para um destino AWS controlado e repetir a paridade antes do corte.
