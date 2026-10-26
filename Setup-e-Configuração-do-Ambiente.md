@@ -88,3 +88,27 @@ A entrega final do projeto deve considerar:
 ## Observação
 
 Esta página registra o **direcionamento técnico aprovado** de setup e infraestrutura do software. Os detalhes finais do provedor do backend e da operação podem ser refinados pela decisão arquitetural, mas o frontend em `Vercel` e o desacoplamento do `Supabase` como backend principal permanecem como premissas do estado-alvo final.
+
+## Testar o login local com a API AWS
+
+O API Gateway de staging permite a origem `https://laje-tcc.vercel.app`. Para executar o frontend em `localhost` sem alterar o CORS remoto, configure o proxy local do Vite para encaminhar as chamadas à API AWS.
+
+No arquivo ignorado pelo Git `laje/.env.local`, defina:
+
+```env
+VITE_BACKEND_PROVIDER=aws
+VITE_API_URL=http://127.0.0.1:8080/api/v1
+API_PROXY_TARGET=https://rkckaptyaf.execute-api.sa-east-1.amazonaws.com
+```
+
+Depois, execute o frontend:
+
+```bash
+cd laje
+npm install
+npm run dev -- --host 127.0.0.1 --port 8080
+```
+
+Abra o endereço local exibido pelo Vite e use a tela administrativa. O navegador envia as chamadas para `localhost:8080`; o servidor Vite as encaminha para o endpoint AWS de staging, que usa o RDS da AWS. Com `VITE_BACKEND_PROVIDER=aws`, o cliente Supabase não é inicializado. Não é necessário executar `laje-api` localmente para este teste.
+
+Na aba Network do navegador, confirme que `POST /api/v1/auth/login-state` retorna o estado da conta e que o login ativo chama `POST /api/v1/auth/sessions`. O cookie de refresh é `HttpOnly`; a aplicação o encaminha automaticamente. Use uma conta de teste já preparada no banco AWS. Para uma conta `PENDING`, a definição de senha grava a nova credencial no RDS de staging.
