@@ -109,6 +109,6 @@ npm install
 npm run dev -- --host 127.0.0.1 --port 8080
 ```
 
-Abra o endereço local exibido pelo Vite e use a tela administrativa. O navegador envia as chamadas para `localhost:8080`; o servidor Vite as encaminha para o endpoint AWS de staging, que usa o RDS da AWS. Com `VITE_BACKEND_PROVIDER=aws`, o cliente Supabase não é inicializado. Não é necessário executar `laje-api` localmente para este teste.
+Abra `http://127.0.0.1:8080` e use a tela administrativa. O navegador envia as chamadas para `127.0.0.1:8080`; o servidor Vite as encaminha para o endpoint AWS de staging, que usa o RDS da AWS. Com `VITE_BACKEND_PROVIDER=aws`, o cliente Supabase não é inicializado. Não é necessário executar `laje-api` localmente para este teste.
 
 Na aba Network do navegador, confirme que `POST /api/v1/auth/login-state` retorna o estado da conta e que o login ativo chama `POST /api/v1/auth/sessions`. O cookie de refresh é `HttpOnly`; a aplicação o encaminha automaticamente. Use uma conta de teste já preparada no banco AWS. Para uma conta `PENDING`, a definição de senha grava a nova credencial no RDS de staging.
