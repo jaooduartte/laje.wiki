@@ -119,8 +119,8 @@ Camada que especializa a edição anual do campeonato e substitui decisões hard
 - `championship_season_settings` — configuração por `championship_id` e `season_year`
 - `yellow_card_reset_phase` — momento único de reset disciplinar da temporada: nenhum, quartas de final ou semifinal
 - `division_format` — define se a temporada opera com divisões separadas ou unificadas
-- `division_settlement_mode` — define a política de fechamento sazonal e movimentação entre divisões
-- `principal_slots_count`, `principal_relegation_count`, `access_promotion_count` — parâmetros de promoção, rebaixamento e composição da divisão principal
+- `division_settlement_mode` — define a política de fechamento sazonal e movimentação entre divisões, usada exclusivamente pelo INTERLAJE
+- `principal_slots_count`, `principal_relegation_count`, `access_promotion_count` — parâmetros de movimentação sazonal exclusivos do INTERLAJE
 
 Essa estrutura é a fonte principal de verdade para o formato da temporada ativa, inclusive no wizard, na geração e no fechamento da temporada.
 

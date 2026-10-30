@@ -75,7 +75,7 @@ O Estatuto define a estrutura organizacional da liga, os papéis institucionais,
 - O status determina quais campeonatos aparecem como ativos nas páginas públicas e quais operações estão disponíveis no painel.
 - Campeonatos podem operar com divisões separadas ou unificadas por temporada, o que afeta segmentação de times, geração da chave e leitura da classificação.
 - A temporada é representada por `season_year` dentro do campeonato e dos jogos, permitindo histórico por edição sem duplicar entidades.
-- A política de divisões da temporada é confirmada no fechamento sazonal, preservando o histórico da classificação concluída.
+- A movimentação sazonal entre divisões é exclusiva do INTERLAJE e ocorre no fechamento sazonal, preservando o histórico da classificação concluída.
 
 ---
 
