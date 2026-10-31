@@ -245,7 +245,7 @@ Configuração das regras esportivas que impactam diretamente a operação de pa
 
 Assistente administrativo em múltiplas etapas para montar a edição sazonal do campeonato antes da geração dos jogos.
 
-- Permite configurar formato da temporada, modalidades ativas, participantes, vínculos por modalidade, naipes, grupos, agenda, sessões individuais, disponibilidades, reservas de recursos, sorteio e revisão.
+- Permite configurar formato da temporada, modalidades ativas, participantes, vínculos por modalidade, naipes, grupos, agenda, disponibilidades, reservas de recursos, sorteio e revisão. A etapa de sessões individuais só aparece quando Atletismo ou Natação estiver ativa entre as modalidades selecionadas.
 - O formato sazonal pode ser separado por divisões ou unificado. A configuração de promoção e rebaixamento entre divisões é exclusiva do INTERLAJE.
 - Com a API dedicada configurada, a gravação da configuração sazonal, a abertura da próxima temporada e a remoção de jogos/chaveamento para nova configuração usam contratos administrativos HTTP; o caminho direto no Supabase é restrito à compatibilidade legada.
 - A agenda usa catálogo global de locais e recursos, reutilizável entre campeonatos.
