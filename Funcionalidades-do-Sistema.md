@@ -378,6 +378,7 @@ Controle do ciclo de vida de cada campeonato, com impacto direto sobre operaçã
 - Movimentações de divisão confirmadas são revertidas para a divisão anterior apenas quando a divisão atual da atlética ainda corresponde ao destino registrado. Se houver divergência, a operação inteira é cancelada.
 - Não é permitido reiniciar diretamente um campeonato Encerrado. É necessário reabri-lo como Em andamento e, então, confirmar a volta para Em breve.
 - Cadastros gerais do campeonato, equipes e modalidades, temporadas anteriores e logs de auditoria são preservados. O reset registra um log com usuário, temporada, status anterior e quantidades removidas.
+- Filtros configurados nos links públicos por campeonato e ano são preservados para reutilização após a recriação dos dados da temporada.
 - A API dedicada e o caminho Supabase executam a mesma regra transacional. Atualizações diretas do status para Em breve são bloqueadas para impedir que contornem o reset.
 
 ---

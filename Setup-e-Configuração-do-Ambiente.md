@@ -116,13 +116,13 @@ Na aba Network do navegador, confirme que `POST /api/v1/auth/login-state` retorn
 
 Para testar alterações locais de `laje-api` usando o RDS hospedado, use o túnel SSM do repositório `laje-api`. O RDS de staging é privado e não deve ser exposto para permitir conexões diretas do notebook.
 
-Configure `DATABASE_URL` ou as variáveis `DATABASE_HOST`, `DATABASE_PORT`, `DATABASE_NAME`, `DATABASE_USER`, `DATABASE_PASSWORD` e `DATABASE_SSLMODE` no `laje-api/.env` para conectar a `127.0.0.1:15432` com TLS habilitado. Confirme que AWS CLI, Session Manager Plugin e uma sessão AWS válida estão disponíveis. No diretório `laje-api`, inicie os recursos e o túnel:
+Configure `DATABASE_URL` ou as variáveis `DATABASE_HOST`, `DATABASE_PORT`, `DATABASE_NAME`, `DATABASE_USER`, `DATABASE_PASSWORD` e `DATABASE_SSLMODE` no `laje-api/.env` para conectar a `127.0.0.1:15432` com TLS habilitado. Preencha localmente as variáveis de conta, cluster, serviço e instância RDS exigidas pelo script; o `.env.example` não contém identificadores reais da infraestrutura. Confirme que AWS CLI, Session Manager Plugin e uma sessão AWS válida estão disponíveis. No diretório `laje-api`, inicie os recursos e o túnel:
 
 ```bash
-npm start
+npm run dev:aws
 ```
 
-Esse comando verifica a conta AWS esperada, inicia o RDS se necessário, configura uma tarefa no serviço ECS e aguarda a disponibilidade antes de abrir o túnel. Em outro terminal, inicie a API local:
+Esse comando verifica a conta AWS esperada, inicia recursos que estavam parados e abre o túnel após aguardar a disponibilidade. Recursos que já estavam ativos são preservados quando a sessão termina. `npm start` inicia a API compilada em `dist/server.js`, após executar `npm run build`. Em outro terminal, inicie a API local em modo watch:
 
 ```bash
 npm run dev
@@ -130,6 +130,6 @@ npm run dev
 
 Para usar o frontend local junto da API local, configure `API_PROXY_TARGET=http://localhost:3100` no `laje/.env`, mantenha `VITE_BACKEND_PROVIDER=aws` e `VITE_API_URL=http://localhost:8080/api/v1`, reinicie o Vite e abra `http://localhost:8080`. As requisições do frontend passam então pelo Vite para a API local, que acessa o RDS pelo túnel.
 
-Ao terminar, pare a API e pressione `Ctrl+C` no terminal do `npm start`; isso encerra a sessão SSM e desliga ECS/RDS, aguardando as tarefas terminarem antes de parar o banco. O fechamento do terminal ou o sinal `SIGTERM` também dispara o desligamento. Se a sessão SSM cair sozinha por falha de rede, os recursos permanecem ligados; execute `npm run aws:off` manualmente quando terminar. `npm run aws:on` inicia os recursos sem abrir o túnel. Ao parar, o script consulta o estado do RDS a cada 15 segundos até ele ficar `stopped`, por no máximo 30 minutos; se exceder esse limite, informa o último estado observado. O RDS pode reiniciar automaticamente após sete dias consecutivos parado; ALB e API Gateway permanecem ativos e podem manter custos.
+Ao terminar, pare a API e pressione `Ctrl+C` no terminal do `npm run dev:aws`. Uma falha na inicialização, o encerramento inesperado da sessão SSM ou sinais `SIGINT`, `SIGTERM` e `SIGHUP` também acionam o cleanup. Ele encerra a sessão SSM e para somente ECS/RDS que foram iniciados por essa execução, aguardando as tarefas terminarem antes de parar o banco. `npm run aws:on` inicia os recursos sem abrir o túnel e `npm run aws:off` para todos explicitamente. Ao parar o RDS, o script consulta o estado a cada 15 segundos por até 30 minutos. O RDS pode reiniciar automaticamente após sete dias consecutivos parado; ALB e API Gateway permanecem ativos e podem manter custos.
 
 Esse fluxo usa dados compartilhados do ambiente de staging. Faça os testes com uma conta e registros de teste; a conexão não deve ser apontada para produção.

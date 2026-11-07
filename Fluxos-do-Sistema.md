@@ -259,6 +259,7 @@ Reinicia a edição corrente quando o campeonato volta para Em breve, preservand
 5. Se as validações passarem, reverte as divisões confirmadas elegíveis, remove primeiro os vínculos de mata-mata às partidas e depois os jogos e demais dados sazonais, e define o status como Em breve. Uma falha reverte toda a operação.
 6. Registra o usuário, o status anterior, a temporada e as quantidades removidas nos logs de auditoria; mantém o ano corrente, os cadastros gerais e o histórico de temporadas anteriores.
 7. Na API AWS, a tabela auxiliar de atletas punidos com dois minutos só é removida quando existe no schema implantado; quando ausente, o log registra a tabela ignorada e o reset continua com as demais relações disponíveis.
+8. Os filtros dos links públicos por campeonato e ano são preservados para que os links configurados continuem válidos ao refazer os dados da temporada.
 
 ---
 
