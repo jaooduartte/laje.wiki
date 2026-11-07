@@ -81,6 +81,14 @@ A entrega final do projeto deve considerar:
 
 Os workflows de `laje` e `laje-api` executam os testes e publicam os relatórios de cobertura como artefatos da CI. Na PR, um job separado cria ou atualiza um comentário com o resultado, a porcentagem e a contagem de linhas cobertas, branches, funções e o commit avaliado. O web mantém o mínimo de 25% de cobertura de linhas; a API mantém o mínimo de 75%. O comentário informa o resultado e não substitui nem altera esses gates.
 
+### Análise SonarQube Cloud — LAJE-151
+
+A integração SonarQube Cloud está sendo preparada separadamente para os repositórios `laje` e `laje-api`. A análise cobre PRs internas para `main` e atualizações de `main`, aguarda o Quality Gate e usa os relatórios LCOV gerados pela CI: `coverage/frontend/lcov.info` no frontend e `coverage/backend/lcov.info` na API. PRs de forks não recebem secrets do GitHub e não executam a análise Sonar.
+
+Cada repositório requer as variáveis GitHub `SONAR_ORGANIZATION` e `SONAR_PROJECT_KEY`, o secret `SONAR_TOKEN` e um projeto Sonar Cloud vinculado ao respectivo repositório. O token deve permanecer somente no gerenciador de secrets.
+
+As metas globais de cobertura permanecem em 25% para o frontend e 75% para a API. Elas são independentes da condição de 80% de cobertura em código novo aplicada pelo Quality Gate padrão Sonar way no plano Free. Durante a validação da integração, CodeQL permanece ativo; sua remoção isolada depende de análises Sonar aprovadas em PR e em `main` para ambos os repositórios. Testes, lint, typecheck, builds, `npm audit` e Dependency Review continuam ativos.
+
 ### Diretriz de deploy por componente
 
 - **Frontend (`laje`)** — publicação em `Vercel`, com build de produção, variáveis de ambiente próprias e URL pública estável.
