@@ -77,6 +77,10 @@ A entrega final do projeto deve considerar:
 - ambiente público estável para demonstração;
 - observabilidade e monitoramento como evolução técnica.
 
+### Validação automatizada nas PRs
+
+Os workflows de `laje` e `laje-api` executam os testes e publicam os relatórios de cobertura como artefatos da CI. Na PR, um job separado cria ou atualiza um comentário com o resultado, a porcentagem e a contagem de linhas cobertas, branches, funções e o commit avaliado. O web mantém o mínimo de 25% de cobertura de linhas; a API mantém o mínimo de 75%. O comentário informa o resultado e não substitui nem altera esses gates.
+
 ### Diretriz de deploy por componente
 
 - **Frontend (`laje`)** — publicação em `Vercel`, com build de produção, variáveis de ambiente próprias e URL pública estável.
