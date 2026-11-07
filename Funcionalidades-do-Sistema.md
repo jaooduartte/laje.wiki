@@ -24,7 +24,7 @@ Principal vitrine operacional do sistema durante a realização de partidas. Agr
 - Exibe chaveamento relacionado quando o campeonato tiver fase de mata-mata em andamento.
 - Permite filtrar jogos por modalidade e naipe.
 - Permite filtrar a classificação por esporte e naipe.
-- Atualiza jogos, placar e classificação em tempo real sem necessidade de recarregar a página. No backend AWS, a página consulta a lista filtrada de partidas ao vivo a cada 30 segundos; quando ela não muda, mantém os cards e a agenda sem refazer essas consultas. Mudanças de placar atualizam os cards ao vivo, enquanto entradas ou saídas do estado ao vivo também atualizam a agenda e o chaveamento. O chaveamento mantém uma atualização de segurança a cada 90 segundos.
+- Atualiza jogos, placar e classificação em tempo real sem necessidade de recarregar a página. No backend AWS, a página consulta a lista filtrada de partidas ao vivo a cada 30 segundos e reutiliza esse payload quando detecta uma mudança; sem mudança, mantém os dados atuais. Mudanças de placar atualizam os cards ao vivo, enquanto entradas ou saídas do estado ao vivo também atualizam a agenda, o contexto operacional e o chaveamento. O chaveamento mantém uma atualização de segurança a cada 90 segundos.
 - Exibe contagem de visitantes online quando a funcionalidade de presença estiver ativa.
 
 ---
