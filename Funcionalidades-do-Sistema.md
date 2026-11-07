@@ -24,7 +24,7 @@ Principal vitrine operacional do sistema durante a realização de partidas. Agr
 - Exibe chaveamento relacionado quando o campeonato tiver fase de mata-mata em andamento.
 - Permite filtrar jogos por modalidade e naipe.
 - Permite filtrar a classificação por esporte e naipe.
-- Atualiza jogos, placar e classificação em tempo real sem necessidade de recarregar a página.
+- Atualiza jogos, placar e classificação em tempo real sem necessidade de recarregar a página. No backend AWS, a página consulta a lista filtrada de partidas ao vivo a cada 30 segundos; quando ela não muda, mantém os cards e a agenda sem refazer essas consultas. Mudanças de placar atualizam os cards ao vivo, enquanto entradas ou saídas do estado ao vivo também atualizam a agenda e o chaveamento. O chaveamento mantém uma atualização de segurança a cada 90 segundos.
 - Exibe contagem de visitantes online quando a funcionalidade de presença estiver ativa.
 
 ---
@@ -35,11 +35,13 @@ Visão institucional e histórica de cada campeonato. Permite acompanhar a ediç
 
 - Permite selecionar campeonato e navegar entre temporadas por ano.
 - Exibe classificação segmentada por modalidade, naipe e divisão conforme o campeonato.
+- Na classificação por grupos, após selecionar modalidade e naipe, considera somente partidas da fase de grupos. A classificação geral da modalidade soma os pontos das partidas concluídas na fase de grupos e nas eliminatórias.
 - Exibe chaveamento completo (fase de grupos e mata-mata) com times, resultados e vencedores por temporada.
 - Lista próximos jogos agendados e resultados de jogos já realizados.
 - Permite filtrar resultados e classificação por time ou atlética.
 - Permite filtrar por grupo quando o campeonato tiver fase de grupos.
 - Exibe informações de campeão e vice quando disponíveis para a temporada selecionada.
+- A aba **Campeões** mostra somente os pódios concluídos da temporada atual do campeonato; se ainda não houver final concluída nessa temporada, exibe o estado sem campeões mesmo que temporadas anteriores tenham resultados.
 - A aba pública **Cartões** fica entre **Classificação** e **Campeões** e apresenta o histórico individual por atleta e partida, incluindo cartões amarelos, vermelhos diretos e situação disciplinar. Ela permite filtrar por temporada, modalidade, naipe, divisão quando a temporada usa divisões separadas, atlética, atleta e somente suspensos, além de ordenar por nome, cartões ou suspensão. As opções de modalidade, naipe e atlética são formadas somente pelos registros individuais de cartões existentes no recorte selecionado.
 - Na Agenda pública, a troca de modalidade ou de outro filtro preserva cabeçalho, abas e controles visíveis; somente a área dos cards de jogos e sessões exibe skeleton durante a atualização do recorte. Os filtros usam largura mínima responsiva e ocupam o espaço livre da linha quando algum controle não se aplica ao campeonato.
 
@@ -158,6 +160,16 @@ Revisão administrativa dos jogos encerrados.
 
 ---
 
+### Sorteios
+
+Resolução administrativa dos empates que ainda afetam vagas ou classificação para a próxima fase.
+
+- Lista somente empates de chaves já encerradas que continuam pendentes para a progressão do mata-mata.
+- O administrador pode ordenar as atléticas manualmente ou sortear uma ordem e salvar o desempate individualmente ou confirmar os desempates pendentes para gerar o mata-mata.
+- No ambiente AWS, o salvamento e a geração da edição passam pela API. Após validar a edição do campeonato, a API processa suas competições e sincroniza o status da chave na mesma transação.
+- A API rejeita com erro de validação o salvamento de uma ordem sem pelo menos duas atléticas distintas com identificadores válidos.
+- Atualizações automáticas e em tempo real atualizam os empates pendentes sem apagar as escolhas locais ainda não salvas. Falhas temporárias de consulta mantêm os últimos contextos válidos na tela. Seleções de participantes que deixaram o contexto são limpas; mudar a edição descarta os rascunhos da edição anterior.
+
 ### Controle ao Vivo
 
 Operação em tempo real das partidas. Destinado a operadores de mesa e administradores com permissão de edição na aba.
@@ -167,6 +179,7 @@ Operação em tempo real das partidas. Destinado a operadores de mesa e administ
 - Nos cards de partidas agendadas e ao vivo que usam cartões, o alerta **Atletas suspensos para esta partida** mostra somente os nomes pendentes para aquele confronto, separados entre mandante e visitante. O aviso é informativo, não exibe atletas liberados ou motivos disciplinares e não bloqueia controles operacionais.
 
 - A visão operacional padrão sempre mostra partidas e sessões individuais ao vivo, independentemente da data programada. Para itens agendados, mostra somente os da data atual no fuso de São Paulo e, em cada combinação de local e quadra, o próximo jogo do dia. Em empate de slot, o horário programado define a próxima partida antes da posição de fila. Jogos sem quadra formam uma fila própria dentro do local.
+- Os cards de partidas agendadas e ao vivo exibem badges de naipe, divisão quando informada na partida e fase do chaveamento quando disponível, usando os rótulos e cores padronizados do sistema.
 - Enquanto a fila operacional inicial está carregando, a tela mantém o skeleton; a mensagem de fila vazia só é exibida após a conclusão dessa consulta. Sem itens na visão operacional, a mensagem centralizada informa `Nenhum jogo agendado para hoje.`.
 - A ação **Ver fila completa** recupera a listagem paginada, com os mesmos filtros, para consulta de todas as datas da programação; **Voltar à visão operacional** retorna à fila reduzida do dia atual.
 - Permite iniciar uma partida, alterando o status para ao vivo.
@@ -185,7 +198,7 @@ Operação em tempo real das partidas. Destinado a operadores de mesa e administ
 - Atualizações propagadas em tempo real para as páginas públicas e para outros clientes conectados ao painel.
 - Atualizações em tempo real do chaveamento, disciplina e desempates são agrupadas por até um segundo e reutilizam uma única consulta por campeonato, temporada e edição ativa. A operação mantém a atualização imediata ao salvar ações administrativas, reduzindo consultas redundantes durante picos de eventos.
 - Usuários sem permissão de edição na aba de controle só visualizam, sem acesso às ações de operação.
-- Os filtros reúnem modalidades coletivas e individuais, naipe, divisão quando a temporada usa divisões separadas, grupo, local e quadra. Os controles de grupo, local e quadra permanecem visíveis na visão operacional mesmo sem jogo ou sessão exibido no dia atual. A lista de modalidades inclui todas as modalidades configuradas no campeonato, inclusive quando não houver jogo ou sessão exibido no dia atual. As opções de naipe são calculadas a partir das modalidades configuradas ou dos jogos e sessões existentes, portanto um naipe sem modalidade configurada não é exibido.
+- Os filtros reúnem modalidades coletivas e individuais, naipe, divisão quando a temporada usa divisões separadas, grupo, local e quadra. A lista de modalidades respeita `enabled_sport_ids` da edição ativa e permanece filtrada mesmo sem jogo ou sessão no dia atual; competições geradas são fallback para edições legadas sem essa configuração. Os controles de grupo, local e quadra permanecem visíveis na visão operacional mesmo sem itens no dia. As opções de naipe são calculadas a partir das modalidades habilitadas ou dos jogos e sessões existentes, portanto um naipe sem modalidade habilitada não é exibido.
 - Sessões individuais de Atletismo e Natação aparecem na mesma lista visual dos jogos coletivos. Na visão operacional, sessões ao vivo aparecem independentemente da data programada; entre as agendadas, aparece a próxima sessão do dia por local e quadra. A fila completa mantém a paginação conjunta para consulta de todas as datas.
 - Cards agendados são compactos e exibem equipes, modalidade, local, posição na fila, W.O. e início. Placares, sets, cartões e rascunhos são criados somente para cartões ao vivo.
 - A data da sessão é exibida em `dd/MM/aaaa`. A modal de classificação abre imediatamente; eventuais consultas de participantes elegíveis e posições são carregadas dentro dela, sem substituir a fila operacional por skeleton. Ao trocar de prova, a modal preserva sua altura e exibe apenas o spinner vermelho no conteúdo.
@@ -248,6 +261,11 @@ Assistente administrativo em múltiplas etapas para montar a edição sazonal do
 - Permite configurar formato da temporada, modalidades ativas, participantes, vínculos por modalidade, naipes, grupos, agenda, disponibilidades, reservas de recursos, sorteio e revisão. A etapa de sessões individuais só aparece quando Atletismo ou Natação estiver ativa entre as modalidades selecionadas.
 - O formato sazonal pode ser separado por divisões ou unificado. A configuração de promoção e rebaixamento entre divisões é exclusiva do INTERLAJE.
 - Com a API dedicada configurada, a gravação da configuração sazonal, a abertura da próxima temporada e a remoção de jogos/chaveamento para nova configuração usam contratos administrativos HTTP; o caminho direto no Supabase é restrito à compatibilidade legada.
+- Cada avanço ou retorno de etapa grava o snapshot JSON do assistente em `championship_bracket_editions.payload_snapshot` pela API dedicada. Enquanto a navegação salva e muda de etapa, o botão acionado exibe carregamento e os controles de navegação ficam bloqueados para evitar cliques duplicados. Se a gravação remota falhar, o assistente mantém o backup local, avisa o administrador e não muda de etapa; ao recarregar, snapshots legados armazenados como string JSON são interpretados sem apagar dados locais válidos. Os logs de avanço e salvamento também usam a API dedicada e são gravados em `admin_action_logs`; `Supabase.rpc` permanece somente no modo legado.
+- Na criação pela API AWS, a preferência de exibição do horário estimado nos cards de Beach Soccer é enviada junto com a prévia aprovada e persistida na mesma transação que materializa o chaveamento. O modo legado salva essa preferência pelo Supabase.
+- Os filtros de modalidade de jogos, controle de jogos, disciplina, classificação, agenda, ao vivo e página pública de campeonatos respeitam `enabled_sport_ids` no snapshot da edição, inclusive quando a lista está vazia. As competições geradas são usadas como fallback para edições sem essa configuração. Em consultas de todas as temporadas, são consideradas as modalidades ativas em cada edição disponível.
+- A geração pela prévia exata registra em `admin_action_logs` a criação do chaveamento e dos jogos na mesma transação da API. Se uma etapa posterior à criação falhar, o assistente informa que os jogos já foram salvos, atualiza a visão do painel e impede uma segunda tentativa de criação nessa instância.
+- **Salvar rascunho** só fica habilitado quando os campos editáveis da etapa aberta diferem dos últimos dados persistidos; mudanças em outras etapas e estados derivados não alternam o botão.
 - A agenda usa catálogo global de locais e recursos, reutilizável entre campeonatos.
 - Sessões de Atletismo e Natação recebem slot oficial próprio com dia, período e recurso.
 - A etapa de sessões individuais permite configurar a pontuação por modalidade com quantidade customizável de colocações pontuadas e tabela explícita de pontos por posição em navegação horizontal, facilitando a revisão de muitas colocações na mesma tela.
@@ -255,16 +273,22 @@ Assistente administrativo em múltiplas etapas para montar a edição sazonal do
 - As etapas de disponibilidade das modalidades e das atléticas usam grade de datas em três colunas com janelas reais por dia (`FULL_DAY`, `CUSTOM`, `UNAVAILABLE`), preservando `MATUTINO`/`VESPERTINO` apenas como compatibilidade temporária do payload e de fluxos manuais.
 - Na disponibilidade das atléticas, a tela agora agrupa cada modalidade por abas de naipe (`Feminino`/`Masculino`), com busca e filtro por atlética para reduzir a rolagem da página.
 - A disponibilidade das atléticas só mostra datas ainda liberadas para a competição na etapa anterior; a edição da atlética acontece sobre a interseção `agenda do dia × modalidade × atlética`.
+- Na etapa de prioridade e programação, modalidades coletivas compatíveis com a quadra começam em modo Automático. A estimativa usa as atléticas participantes e os grupos configurados, mesmo antes do sorteio; ao escolher Manual, a seleção e a quantidade informada são mantidas no rascunho.
+- Ao materializar partidas do mata-mata, a posição de fila é validada contra os jogos já existentes no mesmo campeonato, temporada, data, modalidade, naipe e divisão. Se a posição planejada estiver ocupada, a partida recebe a próxima posição livre e o chaveamento e sua reserva são sincronizados.
+- Na etapa de sorteio, cada sorteio percorre visualmente as atléticas ainda não atribuídas à competição, escolhe uma opção aleatória e a atribui ao próximo grupo equilibrado. A ordem do grupo é atualizada junto com a atribuição; ao confirmar ou fechar o resultado, o rascunho é persistido. O resultado continua visível quando a última atlética é sorteada, e nomes longos quebram linha dentro do modal.
+- A validação da etapa de prioridade considera as quantidades efetivas do modo Automático e exige ao menos um jogo previsto por modalidade coletiva na agenda inteira. Os outros dias podem ficar com zero jogos de grupos para reservar espaço ao mata-mata.
 - O rascunho é reconciliado automaticamente entre etapas: se uma modalidade coletiva ficar sem janela jogável em um dia, as metas e preferências daquela modalidade na quadra são removidas; blocos manuais de final retiram os naipes indisponíveis e desaparecem quando nenhum naipe do escopo continua jogável. O sistema informa o ajuste e preserva os vínculos físicos da quadra e bloqueios manuais independentes.
 - A revisão final apresenta, de forma resumida, a quantidade prevista de jogos coletivos por modalidade, naipe e divisão, considerando grupos, mata-mata e final, sem disputa de terceiro lugar. Modalidades individuais aparecem separadamente pela quantidade de sessões configuradas.
 - A programação exata v8 trata `sport_match_targets` como metas rígidas da fase de grupos: além da soma por modalidade, cada combinação de data, quadra e modalidade precisa receber exatamente a quantidade configurada. O preflight também compara a duração solicitada com as janelas físicas depois de intervalos, reservas e demais bloqueios.
 - A Etapa 13 é a prévia estrutural do campeonato inteiro. Além dos grupos, ela projeta a árvore eliminatória com as regras de classificados, melhores segundos, byes, pareamento, vencedor ou perdedor de confronto; programa todas as rodadas, incluindo quartas, semifinais, terceiro lugar e finais, respeitando as dependências temporais.
 - Sem bloco manual de final correspondente, a projeção automática inclui a partida final nas metas em modo Automático e a distribui por quadras compatíveis, respeitando as janelas disponíveis e a capacidade. Quando há bloco manual correspondente, ele substitui essa projeção e determina escopo, sequência de naipes, ordem e duração, sem duplicar a final.
 - Na prévia estrutural, os indicadores das quadras, badges e dados de cada bloco são centralizados em linhas separadas para manter a leitura em colunas estreitas; nomes de modalidade quebram linha sem truncamento.
+- Na prévia exata, o cabeçalho de cada quadra centraliza e empilha o nome, a quantidade de jogos e os tempos disponíveis, reservados e livres. Cada badge e informação de partida ocupa sua própria linha, e os nomes dos confrontos, das modalidades e das origens dos classificados podem quebrar linha sem truncamento. O rascunho mantém somente a quantidade de jogos para revalidar uma prévia restaurada, sem persistir a cronologia; se o status do job voltar vazio, os dias ainda são reconstruídos da agenda local e carregam os jogos ao serem expandidos.
 - Quando a classificação final ocupar menos vagas do que a próxima potência de dois, os BYEs reais são definidos na materialização da primeira rodada. Eles preservam a árvore e as reservas estruturais aprovadas, sem impedir o encerramento do último jogo de grupos.
 - Após distribuir os grupos, a prévia compacta cada segmento físico jogável: uma janela vazia só pode permanecer depois do último jogo do segmento. A reorganização tenta antecipação, swap e cadeias de busca progressiva, preservando o descanso padrão de quatro jogos; a redução para três só vale para a partida pendente que esgotou sua busca estrita. As tentativas são registradas em telemetria privada por nível FAST, MEDIUM e DEEP.
 - Blocos manuais de final são restrições autoritativas: escopo de divisão, sequência de naipes, ordem e duração configurada produzem partidas projetadas, em vez de uma reserva genérica. Se o bloco não comportar a final ou anteceder suas semifinais, a prévia falha com diagnóstico. Todos os dias de `schedule_days` aparecem na revisão, inclusive quando só possuem finais, intervalos, reservas ou sessões.
 - Os diagnósticos operacionais permanecem abaixo do resumo para apontar indisponibilidades, bloqueios, conflitos e falta de espaço; a programação exata do backend continua sendo uma ação manual. A assinatura de geração incorpora grupos e mata-mata e a criação materializa as reservas eliminatórias derivadas da mesma prévia.
+- Uma prévia concluída com zero partidas não libera a criação quando a revisão estrutural prevê jogos; nesse caso, a programação exata deve ser recalculada.
 - A configuração da temporada define o reset disciplinar de cartões amarelos como sem reset, nas quartas de final ou na semifinal. A opção vale para todas as modalidades com cartões da edição.
 
 ---
@@ -316,6 +340,8 @@ Auditoria centralizada das ações administrativas realizadas no sistema.
 - Alterações de perfis administrativos identificam o perfil e registram o estado anterior e o novo de cada permissão modificada por aba; a criação do perfil é registrada como criação.
 - Rastreio de eventos de acesso, encerramento de sessão e alteração de senha.
 - Cada registro contém: tipo de ação, recurso afetado, identificador do registro, dados anteriores e novos, usuário responsável e data/hora da ocorrência.
+- O ator é identificado pelo nome da conta; o perfil de acesso, como Admin, permanece registrado separadamente como papel.
+- Os estados anterior e novo são armazenados como objetos JSON e apresentados com as diferenças dos campos alterados. Registros históricos armazenados como texto JSON são interpretados na consulta.
 - Para partidas, exibe o placar anterior e o novo quando houver alteração.
 - Nas penalidades por W.O., identifica cada atlética cuja contagem mudou, com os valores anterior e novo; uma remoção é apresentada como mudança para zero.
 - Para reprogramação de partidas, exibe uma única alteração de número de jogo a partir do slot agendado; posições técnicas de fila e transições temporárias não são apresentadas.
@@ -347,6 +373,12 @@ Controle do ciclo de vida de cada campeonato, com impacto direto sobre operaçã
 - A transição para encerrado indica que o campeonato não recebe mais alterações operacionais.
 - Relacionado à geração de chaveamento e jogos, pois operações de criação de estrutura dependem do estado do campeonato.
 - A temporada ativa também carrega configuração sazonal de divisões, usada para decidir se a edição opera com divisões separadas ou unificadas.
+- Ao mudar de qualquer status diferente de Em breve para Em breve, o painel exige confirmação para reiniciar a edição da temporada atual. Cancelar mantém status e dados; escolher Em breve quando o campeonato já está nesse estado não executa o reset.
+- A confirmação apaga, em uma única transação, jogos e resultados, cartões e registros de súmula, chaveamentos, desempates, classificações, configurações operacionais sazonais, eventos individuais e prévias de programação da temporada atual. O ano da temporada é mantido.
+- Movimentações de divisão confirmadas são revertidas para a divisão anterior apenas quando a divisão atual da atlética ainda corresponde ao destino registrado. Se houver divergência, a operação inteira é cancelada.
+- Não é permitido reiniciar diretamente um campeonato Encerrado. É necessário reabri-lo como Em andamento e, então, confirmar a volta para Em breve.
+- Cadastros gerais do campeonato, equipes e modalidades, temporadas anteriores e logs de auditoria são preservados. O reset registra um log com usuário, temporada, status anterior e quantidades removidas.
+- A API dedicada e o caminho Supabase executam a mesma regra transacional. Atualizações diretas do status para Em breve são bloqueadas para impedir que contornem o reset.
 
 ---
 

@@ -82,6 +82,7 @@ Nenhuma Edge Function exige `verify_jwt` no deploy atual. Essa configuração n�
 
 - Toda migration deve declarar o domínio, os objetos de origem e a classificação aplicada neste inventário.
 - Funções e triggers copiados devem ser reproduzíveis em PostgreSQL 17 no RDS e ter teste de integração.
+- Ao portar tabelas com identificadores gerados por sequência, preservar o `DEFAULT nextval(...)` e a associação da sequência à coluna; inserts que omitem o identificador dependem desse contrato.
 - Regras que recebiam `auth.uid()` devem ter o usuário autenticado validado pela API antes da transação.
 - Nenhuma migration pode carregar chaves de serviço, dados produtivos ou conteúdo do Vault.
 

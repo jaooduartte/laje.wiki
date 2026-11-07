@@ -88,6 +88,14 @@ Controle em tempo real de partidas.
 6. Jogo é finalizado
 7. Classificação e chaveamento são atualizados
 
+### Integridade do encerramento
+
+O placar, a classificação e a atualização do chaveamento são processados na mesma transação. Em edições de chaveamento `async-exact-v8`, ao terminar a última partida da fase de grupos, a API calcula os classificados e prepara o mata-mata. Se uma etapa falhar, a transação é revertida e a partida continua ao vivo.
+
+Os nomes das funções PostgreSQL devem respeitar o limite de 63 bytes. A migration operacional `20261105004000_fix_bracket_qualification_pool_ranking_recursion.sql` substitui o nome longo usado para consultar a classificação dos grupos e atualiza seus chamadores. O nome anterior era truncado para o nome da função singular já existente, fazendo essa função chamar a si mesma até exceder a pilha do PostgreSQL.
+
+Ao fechar a confirmação de encerramento, o foco retorna ao controle que abriu o diálogo depois que o conteúdo modal é removido. Isso evita manter o foco dentro do diálogo enquanto a página está marcada como oculta para tecnologias assistivas.
+
 ### Desempenho da aba
 
 Os cards operacionais de jogos agendados, jogos ao vivo e sessões individuais usam uma superfície leve, sem efeito de desfoque. Durante a rolagem, apenas os cards visíveis são renderizados integralmente. Jogos ao vivo continuam destacados por borda e fundo vermelho suave.
@@ -233,6 +241,24 @@ flowchart TD
 
   J --> D
 ```
+
+---
+
+## Fluxo de Reinício da Temporada Atual
+
+### Descrição
+
+Reinicia a edição corrente quando o campeonato volta para Em breve, preservando cadastros compartilhados e temporadas anteriores.
+
+### Etapas e validações
+
+1. O administrador seleciona Em breve em um campeonato que ainda não está nesse status.
+2. O painel informa que os dados operacionais e de configuração da temporada atual serão apagados e solicita confirmação.
+3. Se cancelar, nada é alterado. Se confirmar, a API ou a função Supabase valida o ano atual e bloqueia o campeonato e as movimentações de divisão dentro de uma transação.
+4. A operação recusa o reset quando o campeonato está Encerrado ou quando uma divisão atual diverge do destino de uma movimentação confirmada.
+5. Se as validações passarem, reverte as divisões confirmadas elegíveis, remove primeiro os vínculos de mata-mata às partidas e depois os jogos e demais dados sazonais, e define o status como Em breve. Uma falha reverte toda a operação.
+6. Registra o usuário, o status anterior, a temporada e as quantidades removidas nos logs de auditoria; mantém o ano corrente, os cadastros gerais e o histórico de temporadas anteriores.
+7. Na API AWS, a tabela auxiliar de atletas punidos com dois minutos só é removida quando existe no schema implantado; quando ausente, o log registra a tabela ignorada e o reset continua com as demais relações disponíveis.
 
 ---
 
