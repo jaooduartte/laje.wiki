@@ -4,7 +4,7 @@ O **LAJE** é uma plataforma web para gestão administrativa e divulgação púb
  
 Esta Wiki é a **fonte principal de documentação do projeto**. Qualquer pessoa deve conseguir entender o sistema, sua arquitetura e sua operação sem precisar ler o código-fonte.
 
-Para fins de Portfólio, as páginas de arquitetura, setup e requisitos consideram o **direcionamento técnico aprovado do software**, com frontend em React publicável na `Vercel`, backend dedicado em `Node.js + Express`, banco `PostgreSQL` e infraestrutura operacional própria para API, banco, observabilidade e deploy.
+Para o Portfólio, esta Wiki documenta o ambiente web **`laje-tcc`**: frontend React publicado na Vercel, API `laje-api` em Node.js + Express e banco PostgreSQL no Amazon RDS, integrados pela infraestrutura AWS em `sa-east-1`.
  
 ---
  
@@ -38,7 +38,6 @@ O sistema centraliza em um único ambiente:
 |--------|-----------|
 | [Núcleo do Sistema](https://github.com/jaooduartte/laje/wiki/N%C3%BAcleo-do-Sistema) | Estrutura central da aplicação |
 | [Arquitetura](https://github.com/jaooduartte/laje/wiki/Arquitetura) | Stack, camadas e diagrama geral |
-| [Migração do Supabase para AWS](https://github.com/jaooduartte/laje/wiki/Migra%C3%A7%C3%A3o-do-Supabase-para-AWS) | Inventário técnico e direcionamento da migração para AWS |
 | [Modelagem de Dados](https://github.com/jaooduartte/laje/wiki/Modelagem-de-Dados) | Entidades, relacionamentos e dados derivados |
 | [Fluxos do Sistema](https://github.com/jaooduartte/laje/wiki/Fluxos-do-Sistema) | Fluxogramas dos principais fluxos operacionais |
 | [Funcionalidades do Sistema](https://github.com/jaooduartte/laje/wiki/Funcionalidades-do-Sistema) | O que cada módulo e página fazem |
@@ -69,7 +68,6 @@ Documentação estrutural, arquitetural e conceitual do sistema.
  
 - [Núcleo do Sistema](https://github.com/jaooduartte/laje/wiki/N%C3%BAcleo-do-Sistema)
 - [Arquitetura](https://github.com/jaooduartte/laje/wiki/Arquitetura)
-- [Migração do Supabase para AWS](https://github.com/jaooduartte/laje/wiki/Migra%C3%A7%C3%A3o-do-Supabase-para-AWS)
 - [Modelagem de Dados](https://github.com/jaooduartte/laje/wiki/Modelagem-de-Dados)
 - [Fluxos do Sistema](https://github.com/jaooduartte/laje/wiki/Fluxos-do-Sistema)
  
@@ -108,6 +106,6 @@ Setup, execução local e manutenção técnica.
 ## Princípios desta documentação
  
 - **Centralização** — a Wiki é a fonte principal; o `README` do repositório serve apenas como entrada rápida.
-- **Aderência ao produto** — o conteúdo preserva a base funcional do sistema e, nas páginas estruturais, registra o direcionamento técnico aprovado para a entrega do Portfólio.
+- **Aderência ao produto** — o conteúdo funcional descreve o sistema LAJE; arquitetura, setup e operação descrevem o ambiente `laje-tcc` com API e persistência AWS.
 - **Navegação** — cada página é autônoma e possui links cruzados para facilitar a leitura por qualquer ponto de entrada.
 - **Clareza** — preferência por listas objetivas, títulos descritivos e sem repetição desnecessária entre páginas.

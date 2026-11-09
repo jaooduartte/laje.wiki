@@ -1,111 +1,33 @@
-## Visão Geral
+# Setup do ambiente LAJE TCC
 
-Esta página documenta a referência de setup, publicação e infraestrutura considerada para a entrega final do projeto LAJE no Portfólio.
+## Escopo e ambiente atual
 
----
+Este guia cobre o frontend `laje-tcc` e a `laje-api` na AWS, que compõem o ambiente do Portfólio. O RDS chamado `laje-staging-postgres` é o único banco AWS escolhido para a entrega; o prefixo `staging` faz parte do identificador do recurso.
 
-## Repositórios previstos
+| Componente | Ambiente atual |
+|---|---|
+| Frontend | Vercel: `https://laje-tcc.vercel.app` |
+| API | AWS API Gateway: `https://rkckaptyaf.execute-api.sa-east-1.amazonaws.com/api/v1` |
+| Runtime | Amazon ECS/Fargate, região `sa-east-1` |
+| Banco | Amazon RDS for PostgreSQL 17, privado na VPC |
 
-- `laje` — frontend web
-- `laje-api` — backend dedicado
+Em 09/11/2026, o serviço ECS estava com 1 tarefa em execução e o RDS estava disponível. O frontend publicado e a API local acessada pelo túnel SSM usam esse mesmo RDS. Consulte os health checks e a execução mais recente de `Deploy AWS` antes de usar o ambiente, pois o estado remoto pode mudar.
 
----
+## Ferramentas
 
-## Stack planejada
+- Node.js 22 ou superior.
+- Git e npm.
+- Para executar a API localmente conectada ao RDS: AWS CLI, Session Manager Plugin, sessão AWS válida e permissões necessárias para abrir o túnel SSM.
 
-A solução futura passa a considerar:
+## Rodar o frontend local contra a API AWS
 
-- **Frontend** — React 18, TypeScript e Vite
-- **Backend** — Node.js + Express
-- **Banco de dados** — PostgreSQL
-- **Hospedagem do frontend** — Vercel
-- **Infraestrutura do backend** — provedor dedicado definido pela arquitetura final
-- **Qualidade** — CI/CD, testes, análise estática e observabilidade
-
----
-
-## Variáveis de ambiente esperadas
-
-### Frontend
-
-```env
-VITE_API_BASE_URL="https://api.seudominio.com"
-VITE_APP_ENV="development"
-```
-
-### Backend
-
-```env
-PORT="3000"
-NODE_ENV="development"
-DATABASE_URL="postgresql://user:password@host:5432/laje"
-JWT_SECRET="segredo"
-CORS_ORIGIN="http://localhost:8080"
-```
-
----
-
-## Execução local esperada
-
-### Frontend
+No repositório `laje`, instale as dependências:
 
 ```bash
-npm install
-npm run dev
+npm ci
 ```
 
-### Backend
-
-```bash
-npm install
-npm run dev
-```
-
-### Banco PostgreSQL
-
-O banco deve estar disponível localmente ou em ambiente remoto compatível com a aplicação.
-
----
-
-## Publicação e operação
-
-A entrega final do projeto deve considerar:
-
-- frontend publicado na `Vercel`;
-- backend e banco desacoplados do frontend;
-- pipeline de integração e entrega contínua;
-- ambiente público estável para demonstração;
-- observabilidade e monitoramento como evolução técnica.
-
-### Validação automatizada nas PRs
-
-Os workflows de `laje` e `laje-api` executam os testes e publicam os relatórios de cobertura como artefatos da CI. Na PR, um job separado cria ou atualiza um comentário com o resultado, a porcentagem e a contagem de linhas cobertas, branches, funções e o commit avaliado. O web mantém o mínimo de 25% de cobertura de linhas; a API mantém o mínimo de 75%. O comentário informa o resultado e não substitui nem altera esses gates.
-
-### Análise SonarQube Cloud — LAJE-151
-
-A integração SonarQube Cloud está ativa nos repositórios `laje` e `laje-api`. A análise cobre PRs internas para `main` e atualizações de `main`, aguarda o Quality Gate e usa os relatórios LCOV gerados pela CI: `coverage/frontend/lcov.info` no frontend e `coverage/backend/lcov.info` na API. PRs de forks não recebem secrets do GitHub e não executam a análise Sonar.
-
-Cada repositório requer as variáveis GitHub `SONAR_ORGANIZATION` e `SONAR_PROJECT_KEY`, o secret `SONAR_TOKEN` e um projeto Sonar Cloud vinculado ao respectivo repositório. O token deve permanecer somente no gerenciador de secrets.
-
-As metas globais de cobertura permanecem em 25% para o frontend e 75% para a API. Elas são independentes da condição de 80% de cobertura em código novo aplicada pelo Quality Gate padrão Sonar way no plano Free. O Sonar passou nas PRs #78 e #52 e nas análises de `main` após os merges ([frontend](https://github.com/jaooduartte/laje/actions/runs/42562099107), [API](https://github.com/jaooduartte/laje-api/actions/runs/42562091884)). Após essa validação, as PRs [frontend #79](https://github.com/jaooduartte/laje/pull/79) e [API #53](https://github.com/jaooduartte/laje-api/pull/53) removeram o CodeQL dos workflows ativos. Registros históricos de achados e execuções permanecem como histórico e não indicam análise ativa. SonarQube Cloud, testes, lint, typecheck, builds, `npm audit` e Dependency Review continuam ativos.
-
-### Diretriz de deploy por componente
-
-- **Frontend (`laje`)** — publicação em `Vercel`, com build de produção, variáveis de ambiente próprias e URL pública estável.
-- **Backend (`laje-api`)** — publicação em infraestrutura dedicada, sem depender do notebook do autor para execução contínua.
-- **Banco de dados** — `PostgreSQL` gerenciado, acessado pela API e tratado como persistência principal da solução.
-
----
-
-## Observação
-
-Esta página registra o **direcionamento técnico aprovado** de setup e infraestrutura do software. Os detalhes finais do provedor do backend e da operação podem ser refinados pela decisão arquitetural, mas o frontend em `Vercel` e o desacoplamento do `Supabase` como backend principal permanecem como premissas do estado-alvo final.
-
-## Testar o login local com a API AWS
-
-O API Gateway de staging permite a origem `https://laje-tcc.vercel.app`. Para executar o frontend em `localhost` sem alterar o CORS remoto, configure o proxy local do Vite para encaminhar as chamadas à API AWS.
-
-Não é necessário criar um arquivo temporário. Use o `laje/.env` que já existe e mantenha as configurações `VITE_SUPABASE_*` para quando precisar testar o Supabase. Para selecionar a API AWS no frontend local, configure:
+Configure um arquivo `.env.local` local, sem adicionar credenciais privadas:
 
 ```env
 VITE_BACKEND_PROVIDER=aws
@@ -113,35 +35,70 @@ VITE_API_URL=http://localhost:8080/api/v1
 API_PROXY_TARGET=https://rkckaptyaf.execute-api.sa-east-1.amazonaws.com
 ```
 
-O arquivo `.env.local` também pode ser usado como uma configuração local persistente, mas é opcional; quando existir, o Vite carrega seus valores sobre os de `.env`. Depois de alterar qualquer arquivo `.env`, reinicie o Vite:
+Inicie o frontend:
 
 ```bash
-cd laje
 npm run dev
 ```
 
-Abra `http://localhost:8080` e use a tela administrativa. O navegador chama o próprio Vite, que encaminha `/api/v1` para a API AWS de staging, conectada ao RDS da AWS. Use `localhost` tanto na página quanto em `VITE_API_URL`; `localhost` e `127.0.0.1` são origens diferentes no navegador. Com `VITE_BACKEND_PROVIDER=aws`, o cliente Supabase não é inicializado. Esse fluxo testa o frontend local contra a API AWS implantada; não executa o código local de `laje-api`.
+Abra `http://localhost:8080`. O navegador chama o servidor Vite local, que encaminha `/api/v1` para o endpoint AWS. Esse proxy permite desenvolver localmente sem mudar a allowlist CORS do ambiente publicado. Reinicie o Vite após alterar variáveis de ambiente.
 
-Na aba Network do navegador, confirme que `POST /api/v1/auth/login-state` retorna o estado da conta e que o login ativo chama `POST /api/v1/auth/sessions`. O cookie de refresh é `HttpOnly`; a aplicação o encaminha automaticamente. Use uma conta de teste já preparada no banco AWS. Para uma conta `PENDING`, a definição de senha grava a nova credencial no RDS de staging.
+## Rodar a API local contra o RDS AWS
 
-## Testar a API local com o RDS da AWS
-
-Para testar alterações locais de `laje-api` usando o RDS hospedado, use o túnel SSM do repositório `laje-api`. O RDS de staging é privado e não deve ser exposto para permitir conexões diretas do notebook.
-
-Configure `DATABASE_URL` ou as variáveis `DATABASE_HOST`, `DATABASE_PORT`, `DATABASE_NAME`, `DATABASE_USER`, `DATABASE_PASSWORD` e `DATABASE_SSLMODE` no `laje-api/.env` para conectar a `127.0.0.1:15432` com TLS habilitado. Preencha localmente as variáveis de conta, cluster, serviço e instância RDS exigidas pelo script; o `.env.example` não contém identificadores reais da infraestrutura. Confirme que AWS CLI, Session Manager Plugin e uma sessão AWS válida estão disponíveis. No diretório `laje-api`, inicie os recursos e o túnel:
+No repositório `laje-api`, use `.env.example` como referência para preencher localmente as variáveis de conta AWS e conexão PostgreSQL. Não copie valores de credenciais para a Wiki ou para arquivos versionados.
 
 ```bash
+npm ci
 npm run dev:aws
 ```
 
-Esse comando verifica a conta AWS esperada, inicia recursos que estavam parados e abre o túnel após aguardar a disponibilidade. Recursos que já estavam ativos são preservados quando a sessão termina. `npm start` inicia a API compilada em `dist/server.js`, após executar `npm run build`. Em outro terminal, inicie a API local em modo watch:
+O comando `dev:aws` abre o túnel SSM para o RDS privado em `127.0.0.1:15432`. Em outro terminal, inicie a API:
 
 ```bash
 npm run dev
 ```
 
-Para usar o frontend local junto da API local, configure `API_PROXY_TARGET=http://localhost:3100` no `laje/.env`, mantenha `VITE_BACKEND_PROVIDER=aws` e `VITE_API_URL=http://localhost:8080/api/v1`, reinicie o Vite e abra `http://localhost:8080`. As requisições do frontend passam então pelo Vite para a API local, que acessa o RDS pelo túnel.
+Para usar o frontend local com essa API local, configure no `.env.local` do frontend:
 
-Ao terminar, pare a API e pressione `Ctrl+C` no terminal do `npm run dev:aws`. Uma falha na inicialização, o encerramento inesperado da sessão SSM ou sinais `SIGINT`, `SIGTERM` e `SIGHUP` também acionam o cleanup. Ele encerra a sessão SSM e para somente ECS/RDS que foram iniciados por essa execução, aguardando as tarefas terminarem antes de parar o banco. `npm run aws:on` inicia os recursos sem abrir o túnel e `npm run aws:off` para todos explicitamente. Ao parar o RDS, o script consulta o estado a cada 15 segundos por até 30 minutos. O RDS pode reiniciar automaticamente após sete dias consecutivos parado; ALB e API Gateway permanecem ativos e podem manter custos.
+```env
+VITE_BACKEND_PROVIDER=aws
+VITE_API_URL=http://localhost:8080/api/v1
+API_PROXY_TARGET=http://localhost:3100
+```
 
-Esse fluxo usa dados compartilhados do ambiente de staging. Faça os testes com uma conta e registros de teste; a conexão não deve ser apontada para produção.
+A conexão utiliza o mesmo banco AWS do frontend publicado. Use uma conta e fixtures de homologação identificáveis, preserve os dados históricos da demonstração e não execute migrations ou operações de escrita remota sem autorização específica. Um banco PostgreSQL local não é requisito para desenvolvimento.
+
+## Validar a API
+
+O workflow de deploy valida estes endpoints antes do smoke funcional:
+
+```text
+GET /api/v1/health
+GET /api/v1/health/database
+```
+
+Para validação local, confira as respostas da API e os requests `/api/v1` no painel Network do navegador.
+
+## Publicação
+
+O frontend é publicado pelo projeto Vercel `laje-tcc`. O repositório `laje-api` publica a API AWS pelo workflow GitHub Actions `Deploy AWS`, acionado manualmente na branch `main`. A publicação aplica as migrations operacionais no RDS selecionado para o TCC e executa validações HTTPS, PostgreSQL, CORS e smoke E2E.
+
+O workflow atual provisiona e valida os recursos AWS usados pela entrega TCC. Os nomes dos recursos e algumas variáveis Terraform conservam o prefixo `staging`; isso não implica a necessidade de um segundo RDS.
+
+## Dados e reversão
+
+O RDS tem retenção automática configurada para um dia. Antes de qualquer alteração destrutiva no banco, crie um snapshot manual identificável e confira a versão da API em execução. Para restaurar, use primeiro uma instância temporária privada, valide integridade e contratos e só então avalie a troca controlada do endpoint. Para reverter uma publicação sem mudança incompatível de schema, publique novamente a imagem ECR imutável anterior. Não foi executado um ensaio de restauração nesta atualização documental.
+
+## Segurança
+
+- `VITE_*` é incorporado ao bundle público e não deve conter segredo.
+- Credenciais de banco, JWT e integrações permanecem em AWS Secrets Manager.
+- O acesso ao RDS é privado e mediado pela API ou pelo túnel controlado.
+- Não publique arquivos `.env`, credenciais, dados pessoais ou resultados de testes que identifiquem usuários.
+
+## Referências
+
+- [Arquitetura do ambiente TCC](Arquitetura)
+- [Arquitetura da `laje-api`](https://github.com/jaooduartte/laje-api/blob/main/docs/architecture.md)
+- [Deploy da API AWS](https://github.com/jaooduartte/laje-api/blob/main/docs/deployment.md)
+- [Runbook do ambiente AWS](https://github.com/jaooduartte/laje-api/blob/main/docs/staging-aws.md)

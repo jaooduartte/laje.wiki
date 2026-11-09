@@ -1,134 +1,111 @@
-## Visão Geral
- 
-Para fins de Portfólio, o LAJE passa a ser documentado como uma aplicação web com frontend em React publicável na `Vercel`, backend dedicado em `Node.js + Express`, banco `PostgreSQL` no Amazon RDS e infraestrutura operacional própria para API, banco e observabilidade.
- 
-A arquitetura se organiza em quatro blocos principais:
- 
-- **Frontend web** — React 18 + TypeScript + Vite, responsável pela interface pública e pelo painel administrativo.
-- **Backend dedicado (`laje-api`)** — API responsável por autenticação, autorização, regras de negócio e contratos do sistema.
-- **Banco de dados** — PostgreSQL 17 relacional no Amazon RDS, com schema versionado por migrations e acesso exclusivo da API.
-- **Infraestrutura operacional** — deploy e operação do frontend na `Vercel` e do backend/banco em provedor dedicado definido pela arquitetura final.
- 
-O sistema atende dois contextos distintos:
- 
-- **Experiência pública** — torcedores e visitantes acompanham jogos ao vivo, classificação, chaveamento, agenda e calendário da liga pelas rotas públicas.
-- **Operação administrativa** — administradores e operadores de mesa gerenciam partidas, campeonatos, times, usuários e configurações pelo painel `/admin`, com controle de acesso por perfil e aba.
- 
----
- 
-## Diagrama Geral da Arquitetura
- 
+# Arquitetura do LAJE TCC
+
+## Escopo
+
+Esta página descreve somente o ambiente web `laje-tcc`, usado como entrega do Portfólio. O frontend React/Vite é publicado na Vercel; a API `laje-api` e o único RDS PostgreSQL escolhido para a entrega são executados na AWS, na região `sa-east-1`.
+
+A Vercel é uma exceção aprovada especificamente para o frontend deste projeto. A API e os dados do ambiente TCC permanecem na AWS.
+
+## Diagrama de implantação atual
+
 ```mermaid
-flowchart TD
-  UP([Usuário público])
-  ADM([Administrador / Operador])
+flowchart LR
+  PUBLICO[Visitante] --> WEB
+  ADMIN[Administrador ou operador] --> WEB
 
-  subgraph Frontend
-    SPA[Frontend LAJE\nReact + TypeScript + Vite]
-    VERCEL[Vercel\nHospedagem do frontend]
+  subgraph VERCEL[Frontend do Portfólio]
+    WEB[Projeto Vercel laje-tcc\nReact + TypeScript + Vite]
   end
 
-  subgraph Backend
-    API[API dedicada\nNode.js + Express]
+  subgraph AWS[AWS sa-east-1]
+    APIGW[API Gateway HTTP API\nHTTPS público]
+    VPCLINK[VPC Link]
+    ALB[Application Load Balancer\ninterno]
+    ECS[ECS com AWS Fargate\nlaje-api]
+    RDS[(Amazon RDS\nPostgreSQL 17)]
+    SECRETS[AWS Secrets Manager]
+    LOGS[Amazon CloudWatch]
+    ECR[Amazon ECR]
+    SQS[Amazon SQS + DLQ]
+    SCHEDULER[EventBridge Scheduler]
   end
 
-  subgraph Dados
-    DB[(PostgreSQL)]
-  end
-
-  subgraph Infraestrutura
-    CLOUD[Infraestrutura dedicada\nAPI, banco e observabilidade]
-  end
-
-  UP --> SPA
-  ADM --> SPA
-  VERCEL --> SPA
-  SPA --> API
-  API --> DB
-  CLOUD --> API
-  CLOUD --> DB
+  WEB -->|HTTPS /api/v1| APIGW
+  APIGW --> VPCLINK --> ALB --> ECS
+  ECS -->|TLS| RDS
+  ECS --> SECRETS
+  ECS --> LOGS
+  ECR -. imagem versionada .-> ECS
+  ECS --> SQS
+  SCHEDULER --> SQS
 ```
- 
----
- 
-## Camadas do Sistema
- 
-### Frontend Web
- 
-Tecnologias previstas: React 18, TypeScript, Vite, Tailwind CSS, shadcn/ui, Radix UI e TanStack React Query.
- 
-O frontend continua sendo responsável por:
- 
-- rotas públicas e administrativas;
-- renderização e estado de interface;
-- consumo da API;
-- navegação, feedback visual e experiência do usuário.
- 
-### Backend Dedicado
- 
-O backend previsto ficará em repositório próprio (`laje-api`) e concentrará:
- 
-- autenticação e autorização;
-- regras de negócio;
-- validações de domínio;
-- APIs para frontend e integrações futuras;
-- centralização dos contratos do sistema.
- 
-### Banco de Dados
- 
-A persistência principal passa a ser tratada como banco relacional `PostgreSQL`, mantendo integridade de dados, rastreabilidade e suporte às regras do domínio.
- 
-### Infraestrutura e Operação
 
-A arquitetura operacional aprovada considera:
+## Estado verificado
 
-- frontend publicável na `Vercel`;
-- backend `laje-api` em provedor dedicado;
-- Amazon RDS for PostgreSQL 17 como banco gerenciado transacional;
-- operação desacoplada do `Supabase` como backend principal.
+Em 09/11/2026, o ambiente AWS usado pelo `laje-tcc` estava ativo. O endpoint público da API é `https://rkckaptyaf.execute-api.sa-east-1.amazonaws.com`; a aplicação usa a base `https://rkckaptyaf.execute-api.sa-east-1.amazonaws.com/api/v1`.
 
-Além disso, a solução deve evoluir com:
+| Camada | Configuração verificada |
+|---|---|
+| Frontend | `https://laje-tcc.vercel.app` |
+| API pública | API Gateway HTTP API com rota `$default` e integração HTTP proxy por VPC Link |
+| Aplicação | ECS/Fargate, serviço `laje-staging-api`, 1 tarefa desejada e em execução, task definition `:36` |
+| Entrada privada | ALB interno, acessível à API Gateway pelo VPC Link |
+| Banco | RDS PostgreSQL 17.9, instância `laje-staging-postgres`, disponível e sem acesso público |
+| Região | `sa-east-1` (São Paulo) |
+| CORS | origem `https://laje-tcc.vercel.app` |
 
-- deploy contínuo;
-- observabilidade;
-- análise estática;
-- testes automatizados;
-- documentação de operação.
- 
----
- 
-## Comunicação entre os Componentes
- 
-### Fluxo padrão
- 
-1. O usuário interage com o frontend.
-2. O frontend consome a API dedicada.
-3. O backend aplica autenticação, autorização e regras de negócio.
-4. O backend lê ou grava no PostgreSQL.
-5. A resposta retorna ao frontend, que atualiza estado e interface.
- 
-### Atualização em tempo real
+Esses recursos compõem a implantação AWS do TCC. Os nomes `staging` nos recursos refletem a nomenclatura do Terraform e não indicam um segundo RDS: `laje-staging-postgres` é o único banco AWS escolhido para a entrega. O estado de execução pode mudar; a validação de publicação deve consultar o workflow `Deploy AWS` e os health checks da aplicação.
 
-A atualização em tempo real permanece como capacidade importante do produto, mas a tecnologia definitiva ainda está em definição. A arquitetura futura deve preservar compatibilidade com esse tipo de comunicação.
+O desenvolvimento local e o frontend publicado `laje-tcc` usam esse mesmo RDS. No fluxo local, o acesso do backend passa por túnel SSM; no fluxo publicado, passa pela API Gateway, VPC Link, ALB interno e ECS. A separação entre desenvolvimento e uso publicado é lógica e deve usar contas/fixtures de teste, sem tratar o banco como descartável nem alterar dados históricos da demonstração.
 
-Para a visualização de chaveamento, atualizações automáticas devem ser restritas ao campeonato e à temporada abertos pelo usuário. Alterações estruturais de outros campeonatos não podem disparar nova leitura da visão consolidada, que é uma resposta de grande volume.
- 
----
- 
-## Segurança e Qualidade
- 
-- **Autenticação e autorização** — centralizadas no backend dedicado.
-- **Regras de negócio** — concentradas fora do frontend, evitando dependência de lógica implícita na interface.
-- **Controle de acesso** — aplicado tanto no backend quanto na persistência, conforme a modelagem final da solução.
-- **Auditoria** — ações administrativas relevantes devem continuar registradas.
-- **Qualidade técnica** — a solução deve evoluir com CI/CD, testes, análise estática e observabilidade.
- 
----
- 
-## Princípios Arquiteturais
- 
-- **Separação clara de responsabilidades** — frontend, backend, banco e infraestrutura com papéis definidos.
-- **Fonte única de verdade** — o estado persistido deve orientar classificação, chaveamento e exibição pública.
-- **Regras no backend** — a lógica crítica do domínio não deve ficar espalhada no frontend.
-- **Frontend independente do backend** — a hospedagem do frontend na `Vercel` não deve reintroduzir dependência estrutural do `Supabase` como backend principal.
-- **Evolução controlada** — a arquitetura deve permitir futuras integrações, mecanismos de tempo real e crescimento técnico do produto.
+## Responsabilidades por camada
+
+### Frontend `laje-tcc`
+
+- Renderiza as páginas públicas e o painel administrativo.
+- Usa `VITE_BACKEND_PROVIDER=aws` para selecionar a API dedicada.
+- Envia as requisições para `VITE_API_URL`, terminada em `/api/v1`.
+- Não acessa o banco diretamente.
+
+### API `laje-api`
+
+- Expõe os contratos HTTP consumidos pelo frontend.
+- Centraliza autenticação, autorização, validações e regras de negócio.
+- Persiste e consulta os dados no PostgreSQL.
+- Usa AWS Secrets Manager para segredos e CloudWatch para logs.
+- Executa processamento assíncrono de prévias de chaveamento com SQS, DLQ e worker da API.
+
+### Cobertura dos fluxos
+
+A revisão do frontend encontrou criação e exclusão de atléticas em `AdminTeams.tsx` e gravação da configuração de WO em `AdminSports.tsx` que ainda não usam endpoints da `laje-api`. Esses fluxos permanecem como lacunas da integração AWS e não devem ser apresentados como cobertura concluída até serem migrados e validados.
+
+### PostgreSQL no Amazon RDS
+
+- Armazena os dados do produto usados pela API.
+- Permanece em subnets privadas, com conexões TLS e acesso de rede restrito à aplicação.
+- Usa baseline e migrations versionados no repositório `laje-api`.
+
+## Comunicação e segurança
+
+1. O navegador carrega o frontend publicado em `laje-tcc`.
+2. O frontend envia chamadas HTTPS para `/api/v1` no endpoint público da API Gateway.
+3. A API Gateway encaminha a chamada pelo VPC Link ao ALB interno.
+4. O ALB encaminha a chamada para a task da `laje-api` no ECS/Fargate.
+5. A API valida a operação e acessa o RDS por conexão PostgreSQL com TLS.
+6. A resposta retorna pelo mesmo caminho ao frontend.
+
+O banco não é público. O ALB também é interno; o endpoint HTTPS gerenciado da API Gateway é a entrada externa da API. Credenciais e chaves ficam fora do frontend e do repositório, sob gestão do AWS Secrets Manager e dos papéis IAM.
+
+## Atualização automática dos dados
+
+O frontend consulta a API em intervalos específicos por fluxo: partidas ao vivo a cada 30 segundos; classificação e chaveamento a cada 90 segundos; demais consultas entre 60 e 180 segundos. O agendador compartilhado pausa as consultas quando a aba está oculta ou sem conexão e evita sobrepor requisições em andamento.
+
+## CI/CD e observabilidade
+
+Os repositórios mantêm CI em GitHub Actions. O workflow `Deploy AWS` da `laje-api` é acionado manualmente na branch `main`, usa GitHub OIDC, publica uma imagem imutável no ECR, aplica as migrations operacionais no RDS selecionado para o TCC e valida saúde da API, conexão com PostgreSQL, CORS e smoke E2E.
+
+Os logs da API são enviados ao grupo `/laje/staging/api`. O Terraform define seis alarmes CloudWatch para DLQ, idade da fila, CPU e armazenamento RDS e falhas na rotação de credenciais. Não há ação SNS configurada; a documentação não promete alertas por e-mail. A validação ampliada de observabilidade está vinculada à [LAJE-40](https://joaoduartte.atlassian.net/browse/LAJE-40). A configuração detalhada está na [documentação de arquitetura da API](https://github.com/jaooduartte/laje-api/blob/main/docs/architecture.md), no [runbook AWS](https://github.com/jaooduartte/laje-api/blob/main/docs/staging-aws.md) e no [setup do ambiente](Setup-e-Configuração-do-Ambiente).
+
+## Banco, snapshots e rollback
+
+O RDS atual é Single-AZ, criptografado, privado e tem retenção automática configurada para um dia. Antes de uma mudança destrutiva, capture um snapshot manual identificado com data, motivo e versão da API. A restauração deve ser feita primeiro para uma instância temporária privada, validada com o baseline e os dados necessários, antes de qualquer troca de endpoint. Para reverter somente uma publicação da API, use a imagem ECR imutável previamente aprovada. O runbook AWS registra esses passos e os limites conhecidos do ambiente.
