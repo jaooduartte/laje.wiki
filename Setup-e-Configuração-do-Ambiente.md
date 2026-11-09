@@ -1,23 +1,32 @@
-# Setup do ambiente LAJE TCC
+# Setup e configuração dos ambientes LAJE
 
 ## Escopo e ambiente atual
 
-Este guia cobre o frontend `laje-tcc` e a `laje-api` na AWS, que compõem o ambiente do Portfólio. O RDS chamado `laje-staging-postgres` é o único banco AWS escolhido para a entrega; o prefixo `staging` faz parte do identificador do recurso.
+Este guia cobre os deployments `laje` e `laje-tcc`. O projeto Vercel `laje` continua sendo a produção operacional permanente e usa Supabase. O projeto Vercel `laje-tcc` é o ambiente TCC/Portfólio, que usa a `laje-api` na AWS e o único RDS PostgreSQL selecionado para a entrega, `laje-staging-postgres`; o prefixo `staging` faz parte do identificador do recurso.
 
-| Componente | Ambiente atual |
-|---|---|
-| Frontend | Vercel: `https://laje-tcc.vercel.app` |
-| API | AWS API Gateway: `https://rkckaptyaf.execute-api.sa-east-1.amazonaws.com/api/v1` |
-| Runtime | Amazon ECS/Fargate, região `sa-east-1` |
-| Banco | Amazon RDS for PostgreSQL 17, privado na VPC |
+| Deployment | Frontend | Backend e persistência |
+|---|---|---|
+| Permanente `laje` | Projeto Vercel `laje` | Supabase |
+| TCC `laje-tcc` | `https://laje-tcc.vercel.app` | API Gateway → ECS/Fargate `laje-api` → RDS PostgreSQL 17 privado na AWS `sa-east-1` |
 
-Em 09/11/2026, o serviço ECS estava com 1 tarefa em execução e o RDS estava disponível. O frontend publicado e a API local acessada pelo túnel SSM usam esse mesmo RDS. Consulte os health checks e a execução mais recente de `Deploy AWS` antes de usar o ambiente, pois o estado remoto pode mudar.
+Consulta de somente leitura ao plano de controle AWS em 09/11/2026 mostrou 1 tarefa ECS em execução e o RDS disponível. O frontend publicado `laje-tcc` e a API local acessada pelo túnel SSM usam esse mesmo RDS. Isso não comprova saúde dos endpoints ou fluxo funcional; consulte health checks e a execução de `Deploy AWS` antes da apresentação.
 
 ## Ferramentas
 
 - Node.js 22 ou superior.
 - Git e npm.
 - Para executar a API localmente conectada ao RDS: AWS CLI, Session Manager Plugin, sessão AWS válida e permissões necessárias para abrir o túnel SSM.
+
+## Selecionar o backend do frontend
+
+O mesmo código de frontend é configurado por deployment. Defina explicitamente `VITE_BACKEND_PROVIDER`:
+
+| Provider | Uso | Variáveis exigidas |
+|---|---|---|
+| `supabase` | Produção operacional `laje` | `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` |
+| `aws` | TCC/Portfólio `laje-tcc` | `VITE_API_URL` apontando para a API `/api/v1` |
+
+O provider AWS não inicializa o cliente Supabase. Os deployments são independentes e não sincronizam dados. Variáveis `VITE_*` são públicas no bundle; não inclua credenciais privadas.
 
 ## Rodar o frontend local contra a API AWS
 
@@ -66,7 +75,7 @@ VITE_API_URL=http://localhost:8080/api/v1
 API_PROXY_TARGET=http://localhost:3100
 ```
 
-A conexão utiliza o mesmo banco AWS do frontend publicado. Use uma conta e fixtures de homologação identificáveis, preserve os dados históricos da demonstração e não execute migrations ou operações de escrita remota sem autorização específica. Um banco PostgreSQL local não é requisito para desenvolvimento.
+A conexão utiliza o mesmo RDS AWS do frontend publicado. Os testes de fluxo verificam se `DATABASE_URL` contém `laje_priority_flows`, mas essa verificação não prova que hostname ou base estejam isolados. Eles criam contas sintéticas como `laje38-ci` e `laje150-ci`, que não são contas de homologação provisionadas, e não limpam todos os registros ao terminar. Não execute testes de escrita na base da demonstração. A existência de uma base `laje_priority_flows` isolada na AWS não foi confirmada. Um PostgreSQL local efêmero pode ser usado para esses testes; não crie nem altere dados no RDS sem autorização específica.
 
 ## Validar a API
 
@@ -84,6 +93,34 @@ Para validação local, confira as respostas da API e os requests `/api/v1` no p
 O frontend é publicado pelo projeto Vercel `laje-tcc`. O repositório `laje-api` publica a API AWS pelo workflow GitHub Actions `Deploy AWS`, acionado manualmente na branch `main`. A publicação aplica as migrations operacionais no RDS selecionado para o TCC e executa validações HTTPS, PostgreSQL, CORS e smoke E2E.
 
 O workflow atual provisiona e valida os recursos AWS usados pela entrega TCC. Os nomes dos recursos e algumas variáveis Terraform conservam o prefixo `staging`; isso não implica a necessidade de um segundo RDS.
+
+## Ligar, desligar e verificar os recursos AWS
+
+Os comandos a seguir atuam sobre recursos AWS billable. Na raiz de `laje-api`, confira primeiro se a identidade AWS corresponde à conta configurada no `.env`.
+
+Para ligar RDS e ECS, definir uma tarefa e aguardar disponibilidade:
+
+```bash
+npm run aws:on
+```
+
+Para definir o serviço ECS sem tasks e parar o RDS:
+
+```bash
+npm run aws:off
+```
+
+`aws:on` não abre um túnel SSM. `npm run dev:aws` inicia os recursos necessários e mantém o túnel em `127.0.0.1:15432`; execute `npm run dev` em outro terminal para iniciar a API. Ao terminar, pare a API e encerre o túnel com `Ctrl+C`. O script fecha o túnel e desliga apenas os recursos que ele próprio iniciou. Se o túnel terminar inesperadamente ou os recursos já estivessem ligados, confira o estado e use `npm run aws:off` ao final da janela de uso.
+
+Confira RDS, serviço e tasks:
+
+```bash
+aws rds describe-db-instances --db-instance-identifier laje-staging-postgres --region sa-east-1 --query 'DBInstances[0].DBInstanceStatus' --output text
+aws ecs describe-services --cluster laje-staging-api --services laje-staging-api --region sa-east-1 --query 'services[0].{status:status,desired:desiredCount,running:runningCount,pending:pendingCount}' --output table
+aws ecs list-tasks --cluster laje-staging-api --service-name laje-staging-api --region sa-east-1
+```
+
+Depois de ligar, confirme RDS `available`, ECS `desired=1`/`running=1`, `/api/v1/health` e `/api/v1/health/database`; valide separadamente o fluxo funcional a apresentar. Depois de desligar, confirme RDS `stopped`, ECS `desired=0`/`running=0` e nenhuma task. O ALB, API Gateway e VPC Link continuam provisionados e podem gerar custo. A AWS pode reiniciar automaticamente o RDS após sete dias consecutivos parado; armazenamento e backups retidos continuam cobrados enquanto ele estiver parado ([documentação AWS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_StopInstance.html)).
 
 ## Dados e reversão
 

@@ -1,20 +1,35 @@
-# Arquitetura do LAJE TCC
+# Arquitetura dos ambientes LAJE
 
-## Escopo
+## Ambientes independentes
 
-Esta página descreve somente o ambiente web `laje-tcc`, usado como entrega do Portfólio. O frontend React/Vite é publicado na Vercel; a API `laje-api` e o único RDS PostgreSQL escolhido para a entrega são executados na AWS, na região `sa-east-1`.
+O projeto Vercel `laje` permanece na produção operacional da liga e usa Supabase. O projeto Vercel `laje-tcc` é o ambiente do TCC/Portfólio: usa a API `laje-api` na AWS e o único RDS PostgreSQL escolhido para a entrega, na região `sa-east-1`.
 
-A Vercel é uma exceção aprovada especificamente para o frontend deste projeto. A API e os dados do ambiente TCC permanecem na AWS.
+| Deployment | Frontend | Backend e persistência | Observação |
+| --- | --- | --- | --- |
+| Operação permanente | Vercel `laje` | Supabase Auth, PostgreSQL, funções SQL e recursos Realtime | Continua no Supabase; não é atendido pela API AWS. |
+| TCC/Portfólio | Vercel `laje-tcc` | `laje-api` e RDS PostgreSQL 17 na AWS | Caminho detalhado nesta página. |
+
+Os deployments são independentes, usam dados separados e não sincronizam alterações. O mesmo repositório de frontend seleciona o backend por configuração.
+
+A Vercel é uma exceção aprovada especificamente para o frontend do TCC. A API e os dados de `laje-tcc` permanecem na AWS.
 
 ## Diagrama de implantação atual
 
 ```mermaid
 flowchart LR
-  PUBLICO[Visitante] --> WEB
-  ADMIN[Administrador ou operador] --> WEB
+  PUBLICO[Visitante] --> WEB_LAJE
+  ADMIN[Administrador ou operador] --> WEB_LAJE
+  PUBLICO --> WEB_TCC
+  ADMIN --> WEB_TCC
 
-  subgraph VERCEL[Frontend do Portfólio]
-    WEB[Projeto Vercel laje-tcc\nReact + TypeScript + Vite]
+  subgraph PERMANENTE[Operação permanente]
+    WEB_LAJE[Projeto Vercel laje\nReact + TypeScript + Vite]
+    SUPABASE[Supabase\nAuth, PostgreSQL, funções SQL e Realtime]
+    WEB_LAJE --> SUPABASE
+  end
+
+  subgraph VERCEL[Frontend do TCC e Portfólio]
+    WEB_TCC[Projeto Vercel laje-tcc\nReact + TypeScript + Vite]
   end
 
   subgraph AWS[AWS sa-east-1]
@@ -30,7 +45,7 @@ flowchart LR
     SCHEDULER[EventBridge Scheduler]
   end
 
-  WEB -->|HTTPS /api/v1| APIGW
+  WEB_TCC -->|HTTPS /api/v1| APIGW
   APIGW --> VPCLINK --> ALB --> ECS
   ECS -->|TLS| RDS
   ECS --> SECRETS
@@ -42,7 +57,7 @@ flowchart LR
 
 ## Estado verificado
 
-Em 09/11/2026, o ambiente AWS usado pelo `laje-tcc` estava ativo. O endpoint público da API é `https://rkckaptyaf.execute-api.sa-east-1.amazonaws.com`; a aplicação usa a base `https://rkckaptyaf.execute-api.sa-east-1.amazonaws.com/api/v1`.
+Consulta de somente leitura ao plano de controle AWS em 09/11/2026 mostrou o ambiente `laje-tcc` ativo: ECS com 1 tarefa desejada e em execução e task definition `:36`; RDS disponível. O endpoint público da API é `https://rkckaptyaf.execute-api.sa-east-1.amazonaws.com`; a aplicação usa a base `https://rkckaptyaf.execute-api.sa-east-1.amazonaws.com/api/v1`. Esse estado não comprova health checks nem fluxos funcionais.
 
 | Camada | Configuração verificada |
 |---|---|
@@ -56,7 +71,7 @@ Em 09/11/2026, o ambiente AWS usado pelo `laje-tcc` estava ativo. O endpoint pú
 
 Esses recursos compõem a implantação AWS do TCC. Os nomes `staging` nos recursos refletem a nomenclatura do Terraform e não indicam um segundo RDS: `laje-staging-postgres` é o único banco AWS escolhido para a entrega. O estado de execução pode mudar; a validação de publicação deve consultar o workflow `Deploy AWS` e os health checks da aplicação.
 
-O desenvolvimento local e o frontend publicado `laje-tcc` usam esse mesmo RDS. No fluxo local, o acesso do backend passa por túnel SSM; no fluxo publicado, passa pela API Gateway, VPC Link, ALB interno e ECS. A separação entre desenvolvimento e uso publicado é lógica e deve usar contas/fixtures de teste, sem tratar o banco como descartável nem alterar dados históricos da demonstração.
+O desenvolvimento local e o frontend publicado `laje-tcc` usam esse mesmo RDS. No fluxo local, o acesso do backend passa por túnel SSM; no fluxo publicado, passa pela API Gateway, VPC Link, ALB interno e ECS. Os testes de fluxo exigem uma `DATABASE_URL` contendo `laje_priority_flows` e criam contas e registros sintéticos; a verificação não comprova que a base esteja isolada dentro do RDS AWS. Os usuários de teste não são contas de homologação provisionadas e os testes não limpam todos os registros. Não execute testes de escrita contra a base da demonstração.
 
 ## Responsabilidades por camada
 

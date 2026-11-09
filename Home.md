@@ -4,7 +4,14 @@ O **LAJE** é uma plataforma web para gestão administrativa e divulgação púb
  
 Esta Wiki é a **fonte principal de documentação do projeto**. Qualquer pessoa deve conseguir entender o sistema, sua arquitetura e sua operação sem precisar ler o código-fonte.
 
-Para o Portfólio, esta Wiki documenta o ambiente web **`laje-tcc`**: frontend React publicado na Vercel, API `laje-api` em Node.js + Express e banco PostgreSQL no Amazon RDS, integrados pela infraestrutura AWS em `sa-east-1`.
+Esta Wiki registra os dois deployments independentes do LAJE. O projeto Vercel **`laje`** continua sendo a produção operacional permanente e usa Supabase. O projeto Vercel **`laje-tcc`** atende o TCC/Portfólio com a API `laje-api` e Amazon RDS na AWS, região `sa-east-1`. Os ambientes têm dados separados e não sincronizam alterações.
+
+| Deployment | Frontend | Backend e banco | Uso |
+| --- | --- | --- | --- |
+| Permanente | Vercel `laje` | Supabase | Operação atual da LAJE. |
+| TCC e Portfólio | Vercel `laje-tcc` | API `laje-api` e RDS PostgreSQL na AWS | Demonstração da arquitetura própria do TCC. |
+
+Consulte [Arquitetura](Arquitetura) para os dois caminhos e [Setup e Configuração do Ambiente](Setup-e-Configuração-do-Ambiente) para desenvolvimento, publicação e operação AWS.
  
 ---
  
@@ -106,6 +113,6 @@ Setup, execução local e manutenção técnica.
 ## Princípios desta documentação
  
 - **Centralização** — a Wiki é a fonte principal; o `README` do repositório serve apenas como entrada rápida.
-- **Aderência ao produto** — o conteúdo funcional descreve o sistema LAJE; arquitetura, setup e operação descrevem o ambiente `laje-tcc` com API e persistência AWS.
+- **Aderência ao produto** — o conteúdo funcional descreve o sistema LAJE; arquitetura, setup e operação distinguem a produção permanente `laje`/Supabase do ambiente TCC `laje-tcc`/AWS.
 - **Navegação** — cada página é autônoma e possui links cruzados para facilitar a leitura por qualquer ponto de entrada.
 - **Clareza** — preferência por listas objetivas, títulos descritivos e sem repetição desnecessária entre páginas.
