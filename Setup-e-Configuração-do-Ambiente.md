@@ -83,11 +83,11 @@ Os workflows de `laje` e `laje-api` executam os testes e publicam os relatórios
 
 ### Análise SonarQube Cloud — LAJE-151
 
-A integração SonarQube Cloud está sendo preparada separadamente para os repositórios `laje` e `laje-api`. A análise cobre PRs internas para `main` e atualizações de `main`, aguarda o Quality Gate e usa os relatórios LCOV gerados pela CI: `coverage/frontend/lcov.info` no frontend e `coverage/backend/lcov.info` na API. PRs de forks não recebem secrets do GitHub e não executam a análise Sonar.
+A integração SonarQube Cloud está ativa nos repositórios `laje` e `laje-api`. A análise cobre PRs internas para `main` e atualizações de `main`, aguarda o Quality Gate e usa os relatórios LCOV gerados pela CI: `coverage/frontend/lcov.info` no frontend e `coverage/backend/lcov.info` na API. PRs de forks não recebem secrets do GitHub e não executam a análise Sonar.
 
 Cada repositório requer as variáveis GitHub `SONAR_ORGANIZATION` e `SONAR_PROJECT_KEY`, o secret `SONAR_TOKEN` e um projeto Sonar Cloud vinculado ao respectivo repositório. O token deve permanecer somente no gerenciador de secrets.
 
-As metas globais de cobertura permanecem em 25% para o frontend e 75% para a API. Elas são independentes da condição de 80% de cobertura em código novo aplicada pelo Quality Gate padrão Sonar way no plano Free. Durante a validação da integração, CodeQL permanece ativo; sua remoção isolada depende de análises Sonar aprovadas em PR e em `main` para ambos os repositórios. Testes, lint, typecheck, builds, `npm audit` e Dependency Review continuam ativos.
+As metas globais de cobertura permanecem em 25% para o frontend e 75% para a API. Elas são independentes da condição de 80% de cobertura em código novo aplicada pelo Quality Gate padrão Sonar way no plano Free. O Sonar passou nas PRs #78 e #52 e nas análises de `main` após os merges ([frontend](https://github.com/jaooduartte/laje/actions/runs/42562099107), [API](https://github.com/jaooduartte/laje-api/actions/runs/42562091884)). A etapa 2 da LAJE-151 propõe remover somente o CodeQL pelas PRs [frontend #79](https://github.com/jaooduartte/laje/pull/79) e [API #53](https://github.com/jaooduartte/laje-api/pull/53); os checks passaram e as PRs aguardam merge. O CodeQL continua ativo em `main` até esses merges. Testes, lint, typecheck, builds, `npm audit` e Dependency Review continuam ativos.
 
 ### Diretriz de deploy por componente
 
