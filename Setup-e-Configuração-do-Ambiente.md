@@ -94,6 +94,8 @@ O frontend é publicado pelo projeto Vercel `laje-tcc`. O repositório `laje-api
 
 O workflow atual provisiona e valida os recursos AWS usados pela entrega TCC. Os nomes dos recursos e algumas variáveis Terraform conservam o prefixo `staging`; isso não implica a necessidade de um segundo RDS.
 
+Para adquirir e liberar o lock operacional do deploy, o role OIDC `laje-github-actions-staging-deploy` precisa de `dynamodb:PutItem` e `dynamodb:DeleteItem` na tabela `laje-staging-rds-rotation-lock`, restritas à chave `LockId=laje-staging-api` por `dynamodb:LeadingKeys`. A tabela pode ser inferida pelo workflow quando `STAGING_OPERATION_LOCK_TABLE` estiver vazia. A role e sua policy são configuradas fora do Terraform deste repositório; em caso de falha na etapa `Acquire staging lifecycle operation lock`, verifique essas permissões.
+
 ## Ligar, desligar e verificar os recursos AWS
 
 Os comandos a seguir atuam sobre recursos AWS billable. Na raiz de `laje-api`, confira primeiro se a identidade AWS corresponde à conta configurada no `.env`.
