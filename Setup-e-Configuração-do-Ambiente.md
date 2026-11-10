@@ -104,13 +104,13 @@ Para ligar RDS e ECS, definir uma tarefa e aguardar disponibilidade:
 npm run aws:on
 ```
 
-Para definir o serviço ECS sem tasks e parar o RDS:
+Para sinalizar a drenagem do worker, aguardar as tasks ECS encerrarem e então parar o RDS:
 
 ```bash
 npm run aws:off
 ```
 
-`aws:on` não abre um túnel SSM. `npm run dev:aws` inicia os recursos necessários e mantém o túnel em `127.0.0.1:15432`; execute `npm run dev` em outro terminal para iniciar a API. Ao terminar, pare a API e encerre o túnel com `Ctrl+C`. O script fecha o túnel e desliga apenas os recursos que ele próprio iniciou. Se o túnel terminar inesperadamente ou os recursos já estivessem ligados, confira o estado e use `npm run aws:off` ao final da janela de uso.
+`aws:on` não abre um túnel SSM e registra um override manual de 12 horas para a agenda noturna. `npm run dev:aws` inicia os recursos necessários e mantém o túnel em `127.0.0.1:15432`; o override é renovado enquanto a sessão estiver ativa. Execute `npm run dev` em outro terminal para iniciar a API. Ao terminar, pare a API e encerre o túnel com `Ctrl+C`. O script fecha o túnel e desliga apenas os recursos que ele próprio iniciou. Se o túnel terminar inesperadamente ou os recursos já estivessem ligados, confira o estado e use `npm run aws:off` ao final da janela de uso.
 
 Confira RDS, serviço e tasks:
 
@@ -121,6 +121,12 @@ aws ecs list-tasks --cluster laje-staging-api --service-name laje-staging-api --
 ```
 
 Depois de ligar, confirme RDS `available`, ECS `desired=1`/`running=1`, `/api/v1/health` e `/api/v1/health/database`; valide separadamente o fluxo funcional a apresentar. Depois de desligar, confirme RDS `stopped`, ECS `desired=0`/`running=0` e nenhuma task. O ALB, API Gateway e VPC Link continuam provisionados e podem gerar custo. A AWS pode reiniciar automaticamente o RDS após sete dias consecutivos parado; armazenamento e backups retidos continuam cobrados enquanto ele estiver parado ([documentação AWS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_StopInstance.html)).
+
+As agendas diárias LAJE-152 desligam às 00h e iniciam às 09h em `America/Sao_Paulo`, mas permanecem desabilitadas por padrão até o fim da janela acadêmica de disponibilidade obrigatória. O horário das 09h marca o começo da inicialização, não uma garantia de prontidão. Para habilitá-las, a variável externa `STAGING_AUTOMATION_ALERT_EMAIL` deve ser configurada e a assinatura SNS confirmada; `STAGING_AUTOMATION_ALERT_EMAIL_CONFIRMED=true` só deve ser definido após a confirmação. A configuração e ativação remota não fazem parte do código versionado.
+
+A LAJE-152 registra como referência histórica aproximada de outubro de 2026 RDS US$ 29,68, ALB US$ 21,22 e ECS/Fargate US$ 12,73, antes de créditos e ajustes. Não são os valores líquidos atuais, e o Cost Explorer não foi consultado nesta implementação. A comparação após ciclos controlados deve incluir os custos da automação e do Cloud Map.
+
+O caminho principal da API continua passando pelo ALB. Cloud Map só pode ser testado pelo canário protegido por IAM e só poderá substituir o ALB após validação funcional, comparação de custos e autorização explícita. Nenhum ALB, API Gateway ou VPC Link é removido por esta mudança.
 
 ## Dados e reversão
 

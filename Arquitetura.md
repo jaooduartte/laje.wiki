@@ -43,16 +43,22 @@ flowchart LR
     ECR[Amazon ECR]
     SQS[Amazon SQS + DLQ]
     SCHEDULER[EventBridge Scheduler]
+    OPERATIONS[Step Functions + Lambda\noperações RDS/ECS]
+    CLOUDMAP[Cloud Map\ncanário opcional]
   end
 
   WEB_TCC -->|HTTPS /api/v1| APIGW
   APIGW --> VPCLINK --> ALB --> ECS
+  APIGW -. rota IAM de canário, opcional .-> CLOUDMAP -.-> ECS
   ECS -->|TLS| RDS
   ECS --> SECRETS
   ECS --> LOGS
   ECR -. imagem versionada .-> ECS
   ECS --> SQS
   SCHEDULER --> SQS
+  OPERATIONS --> ECS
+  OPERATIONS --> RDS
+  OPERATIONS --> SQS
 ```
 
 ## Estado verificado
@@ -119,7 +125,17 @@ O frontend consulta a API em intervalos específicos por fluxo: partidas ao vivo
 
 Os repositórios mantêm CI em GitHub Actions. O workflow `Deploy AWS` da `laje-api` é acionado manualmente na branch `main`, usa GitHub OIDC, publica uma imagem imutável no ECR, aplica as migrations operacionais no RDS selecionado para o TCC e valida saúde da API, conexão com PostgreSQL, CORS e smoke E2E.
 
-Os logs da API são enviados ao grupo `/laje/staging/api`. O Terraform define seis alarmes CloudWatch para DLQ, idade da fila, CPU e armazenamento RDS e falhas na rotação de credenciais. Não há ação SNS configurada; a documentação não promete alertas por e-mail. A validação ampliada de observabilidade está vinculada à [LAJE-40](https://joaoduartte.atlassian.net/browse/LAJE-40). A configuração detalhada está na [documentação de arquitetura da API](https://github.com/jaooduartte/laje-api/blob/main/docs/architecture.md), no [runbook AWS](https://github.com/jaooduartte/laje-api/blob/main/docs/staging-aws.md) e no [setup do ambiente](Setup-e-Configuração-do-Ambiente).
+Os logs da API são enviados ao grupo `/laje/staging/api`. A automação LAJE-152 adiciona Step Functions e Lambda para coordenar o ciclo do RDS/ECS e configura alertas SNS para falhas da máquina de estados; o endereço da assinatura é externo ao repositório e exige confirmação. Os alarmes de DLQ, idade da fila, CPU e armazenamento RDS continuam configurados. A validação ampliada de observabilidade está vinculada à [LAJE-40](https://joaoduartte.atlassian.net/browse/LAJE-40). A configuração detalhada está na [documentação de arquitetura da API](https://github.com/jaooduartte/laje-api/blob/main/docs/architecture.md), no [runbook AWS](https://github.com/jaooduartte/laje-api/blob/main/docs/staging-aws.md) e no [setup do ambiente](Setup-e-Configuração-do-Ambiente).
+
+## Custo e janela de disponibilidade — LAJE-152
+
+As agendas EventBridge para desligar às 00h e iniciar às 09h em `America/Sao_Paulo` ficam desabilitadas por padrão. A mudança está limitada ao ambiente AWS do TCC; a produção Vercel `laje` e o caminho Supabase permanecem separados. A janela noturna é uma indisponibilidade planejada. O início marcado para 09h não garante disponibilidade imediata, pois o RDS pode levar tempo para iniciar.
+
+No desligamento, o worker SQS para de buscar novas mensagens e termina o trabalho ativo; as mensagens ainda não iniciadas permanecem na fila. A automação aguarda o ECS chegar a zero e valida o encerramento das tasks antes de parar o RDS. Se a drenagem, o encerramento do ECS ou uma etapa anterior ao pedido de parada falhar, o RDS permanece ligado e a execução gera alerta SNS. Uma falha de acompanhamento depois que a AWS aceitou o pedido de parada pode deixar o banco em `stopping` ou `stopped`; consulte o estado real antes de agir novamente. Um lock DynamoDB compartilhado serializa agenda, rotação de credenciais, deploy/migrations e comandos `aws:on`, `aws:off` e `dev:aws`. A ativação manual cria override de 12 horas, renovado durante `dev:aws`.
+
+Cloud Map permanece opcional e sua rota IAM de canário não substitui a rota principal no ALB nesta etapa. O corte só pode ocorrer após validação funcional e comparação de custo. API Gateways sem rotas, VPC Links adicionais e o ALB continuam fora de qualquer remoção ou importação até a propriedade estar confirmada.
+
+A [LAJE-152](https://joaoduartte.atlassian.net/browse/LAJE-152) registra como referência histórica aproximada de outubro de 2026 RDS US$ 29,68, ALB US$ 21,22 e ECS/Fargate US$ 12,73, antes de créditos e ajustes; esses números não são o custo líquido atual nem foram atualizados pelo Cost Explorer nesta implementação. A medição financeira deve usar outubro como mês fechado, separar consumo faturável e créditos e incluir os custos de automação e Cloud Map. Enquanto as agendas estiverem desabilitadas, não há economia realizada medida.
 
 ## Banco, snapshots e rollback
 
