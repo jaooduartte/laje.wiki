@@ -96,6 +96,10 @@ O workflow atual provisiona e valida os recursos AWS usados pela entrega TCC. Os
 
 Para adquirir e liberar o lock operacional do deploy, o role OIDC `laje-github-actions-staging-deploy` precisa de `dynamodb:PutItem` e `dynamodb:DeleteItem` na tabela `laje-staging-rds-rotation-lock`, restritas à chave `LockId=laje-staging-api` por `dynamodb:LeadingKeys`. A tabela pode ser inferida pelo workflow quando `STAGING_OPERATION_LOCK_TABLE` estiver vazia. A role e sua policy são configuradas fora do Terraform deste repositório; em caso de falha na etapa `Acquire staging lifecycle operation lock`, verifique essas permissões.
 
+O deploy da LAJE-152 também usa a policy inline `laje-152-operations-deploy` no mesmo role, com permissões de gerenciamento limitadas à Lambda `laje-staging-operations`, tópico SNS `laje-staging-operations-alerts` e suas subscrições, regra EventBridge `laje-staging-operations-failures` e state machine `laje-staging-operations`. As ações de entrega de logs do CloudWatch exigem `Resource="*"` conforme a referência de autorização da AWS. Essa policy também é externa ao Terraform versionado.
+
+O workflow de deploy reduz o serviço ECS a zero antes de publicar a imagem e aplicar as migrations. Se o `terraform apply` falhar nessa fase, ECS pode permanecer com `desired=0`; confirme que há uma imagem válida no ECR e restaure uma task ou conclua o deploy antes de considerar a API disponível. A execução `Deploy AWS #101` de 10/11/2026 parou por permissões IAM de Lambda/SNS, deixou ECS em zero e não chegou às migrations. Confirme o estado atual antes de qualquer recuperação.
+
 ## Ligar, desligar e verificar os recursos AWS
 
 Os comandos a seguir atuam sobre recursos AWS billable. Na raiz de `laje-api`, confira primeiro se a identidade AWS corresponde à conta configurada no `.env`.
