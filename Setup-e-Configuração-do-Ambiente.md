@@ -132,9 +132,9 @@ As agendas diárias LAJE-152 desligam às 00h e iniciam às 09h em `America/Sao_
 
 A agenda preexistente `laje-staging-bracket-preview-maintenance`, com frequência de dois minutos, permanece habilitada e não faz parte da automação de ligar/desligar da API; ela não foi alterada por este deploy.
 
-A LAJE-152 registra como referência histórica aproximada de outubro de 2026 RDS US$ 29,68, ALB US$ 21,22 e ECS/Fargate US$ 12,73, antes de créditos e ajustes. Não são os valores líquidos atuais, e o Cost Explorer não foi consultado nesta implementação. A comparação após ciclos controlados deve incluir os custos da automação e do Cloud Map.
+O Cost Explorer foi consultado em 10/11/2026, agrupado por serviço e `RECORD_TYPE` na conta. Outubro registrou US$ 69,53 de uso e US$ 69,53 em créditos, resultando em US$ 0,00 de custo unblended líquido; RDS: US$ 29,68 de uso/−US$ 29,68 em créditos, Elastic Load Balancing: US$ 21,22/−US$ 21,22 e ECS: US$ 12,73/−US$ 12,73. Isso confirma consumo bruto, não ausência de cobrança. Novembro, de 01 a 10/11, aparece como estimado em todos os dias consultados: US$ 19,46 de uso e −US$ 19,46 em créditos. Como as agendas continuam desabilitadas e os dados são estimados, essa consulta não demonstra economia pós-deploy. A extração foi por serviço e tipo de registro, não por tipo de uso ou recurso; a comparação da LAJE-152 precisa de medição após ciclos controlados, projeções de 30/45 dias e até 16/12, separação de créditos e inclusão de automação e Cloud Map.
 
-O caminho principal da API continua passando pelo ALB. Cloud Map só pode ser testado pelo canário protegido por IAM e só poderá substituir o ALB após validação funcional, comparação de custos e autorização explícita. Nenhum ALB, API Gateway ou VPC Link é removido por esta mudança.
+O inventário AWS de 10/11/2026 não encontrou namespace nem serviço Cloud Map. A integração HTTP API continua como `HTTP_PROXY` para o listener do ALB pelo VPC Link existente; não houve cutover. Cloud Map só poderá substituir o ALB após validação funcional, comparação de custos e aprovação explícita. Nenhum ALB, API Gateway ou VPC Link foi removido por esta mudança.
 
 ## Dados e reversão
 
