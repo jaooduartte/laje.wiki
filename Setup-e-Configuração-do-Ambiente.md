@@ -116,6 +116,8 @@ Para sinalizar a drenagem do worker, aguardar as tasks ECS encerrarem e então p
 npm run aws:off
 ```
 
+O comando aguarda a drenagem do worker e a confirmação de `STOPPED` das tasks ECS. Como o serviço pode chegar a `desired=0` antes de a task terminar de encerrar, o script consulta novamente a cada 15 segundos, por até 12 tentativas adicionais. Só depois de confirmar saída com código zero ele para o RDS; se a task continuar ativa, falhar ou exceder esse limite, o RDS permanece ligado.
+
 `aws:on` não abre um túnel SSM e registra um override manual de 12 horas para a agenda noturna. `npm run dev:aws` inicia os recursos necessários e mantém o túnel em `127.0.0.1:15432`; o override é renovado enquanto a sessão estiver ativa. Execute `npm run dev` em outro terminal para iniciar a API. Ao terminar, pare a API e encerre o túnel com `Ctrl+C`. O script fecha o túnel e desliga apenas os recursos que ele próprio iniciou. Se o túnel terminar inesperadamente ou os recursos já estivessem ligados, confira o estado e use `npm run aws:off` ao final da janela de uso.
 
 Confira RDS, serviço e tasks:
