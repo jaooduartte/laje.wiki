@@ -36,7 +36,7 @@ No repositório `laje`, instale as dependências:
 npm ci
 ```
 
-Configure um arquivo `.env.local` local, sem adicionar credenciais privadas:
+Configure o arquivo `.env` local, sem adicionar credenciais privadas:
 
 ```env
 VITE_BACKEND_PROVIDER=aws
@@ -64,8 +64,11 @@ npm run dev:aws
 O comando `dev:aws` abre o túnel SSM para o RDS privado em `127.0.0.1:15432`. Em outro terminal, inicie a API:
 
 ```bash
+npm run password
 npm run dev
 ```
+
+O RDS rotaciona a senha mestre automaticamente. `npm run password`, executado no repositório `laje-api`, valida a conta AWS, chama `aws login` somente se a sessão estiver expirada, busca a versão `AWSCURRENT` no Secrets Manager e atualiza apenas `DATABASE_PASSWORD` em `laje-api/.env`. A senha fica oculta por padrão; use `npm run password -- --show` para exibi-la no terminal. Quando necessário, exige AWS CLI 2.32.0 ou mais recente e permissões `secretsmanager:GetSecretValue` e `kms:Decrypt` para a chave do secret. O comando não altera a senha nem outros recursos AWS.
 
 O túnel usa ECS Exec na task Fargate. O serviço precisa ter ECS Exec habilitado, a role da task precisa das permissões `ssmmessages:CreateControlChannel`, `CreateDataChannel`, `OpenControlChannel` e `OpenDataChannel`, e a task em execução precisa mostrar o agente `ExecuteCommandAgent` como `RUNNING`. O Terraform do repositório `laje-api` configura esses requisitos e força uma nova implantação quando aplicado. `npm run aws:on` não aplica Terraform; tasks que já estavam em execução antes da ativação do ECS Exec não passam a suportá-lo retroativamente.
 
@@ -84,7 +87,7 @@ TASK_ARN="$(aws ecs list-tasks --cluster laje-staging-api --service-name laje-st
 aws ecs describe-tasks --cluster laje-staging-api --tasks "$TASK_ARN" --region sa-east-1 --query 'tasks[0].{exec:enableExecuteCommand,agents:containers[].managedAgents}'
 ```
 
-Para usar o frontend local com essa API local, configure no `.env.local` do frontend:
+Para usar o frontend local com essa API local, configure no `.env` do frontend:
 
 ```env
 VITE_BACKEND_PROVIDER=aws
