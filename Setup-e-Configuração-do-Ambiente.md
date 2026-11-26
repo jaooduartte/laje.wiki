@@ -67,6 +67,23 @@ O comando `dev:aws` abre o túnel SSM para o RDS privado em `127.0.0.1:15432`. E
 npm run dev
 ```
 
+O túnel usa ECS Exec na task Fargate. O serviço precisa ter ECS Exec habilitado, a role da task precisa das permissões `ssmmessages:CreateControlChannel`, `CreateDataChannel`, `OpenControlChannel` e `OpenDataChannel`, e a task em execução precisa mostrar o agente `ExecuteCommandAgent` como `RUNNING`. O Terraform do repositório `laje-api` configura esses requisitos e força uma nova implantação quando aplicado. `npm run aws:on` não aplica Terraform; tasks que já estavam em execução antes da ativação do ECS Exec não passam a suportá-lo retroativamente.
+
+Se o AWS CLI informar que a sessão expirou, reautentique antes de consultar o serviço:
+
+```bash
+aws login
+aws sts get-caller-identity
+```
+
+Confirme a ativação do ECS Exec no serviço e na task:
+
+```bash
+aws ecs describe-services --cluster laje-staging-api --services laje-staging-api --region sa-east-1 --query 'services[0].enableExecuteCommand'
+TASK_ARN="$(aws ecs list-tasks --cluster laje-staging-api --service-name laje-staging-api --desired-status RUNNING --region sa-east-1 --query 'taskArns[0]' --output text)"
+aws ecs describe-tasks --cluster laje-staging-api --tasks "$TASK_ARN" --region sa-east-1 --query 'tasks[0].{exec:enableExecuteCommand,agents:containers[].managedAgents}'
+```
+
 Para usar o frontend local com essa API local, configure no `.env.local` do frontend:
 
 ```env
