@@ -339,8 +339,9 @@ Gestão dos usuários administrativos e controle fino de quem acessa o quê no p
 Permite que o usuário logado gerencie os próprios dados de acesso sem depender da área de usuários.
 
 - Exibição dos dados da conta autenticada: nome e identificador de acesso.
-- Edição de nome e identificador de acesso.
-- Troca de senha com validação de confirmação.
+- Edição de nome e identificador de acesso, troca de senha e preferência de tema do sistema (automático, claro ou escuro).
+- A preferência de tema é carregada na sessão autenticada e salva na própria conta nos ambientes Supabase e API dedicada.
+- A troca de senha valida o tamanho mínimo definido pelo fluxo de autenticação; ao alterar a senha, as demais sessões são revogadas.
 
 ---
 
