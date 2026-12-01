@@ -224,7 +224,7 @@ A classificação por prova não cadastra nem limita atletas, participantes de r
 
 Base de participantes do sistema. Usada em jogos, chaveamento e eventos da liga.
 
-- Cadastro, edição, ativação e inativação de atléticas e times com nome e cidade.
+- Cadastro de atléticas e times com nome, cidade informada livremente e divisão principal, de acesso ou sem divisão. Eles também podem ser editados, ativados e inativados. No deployment AWS, o cadastro usa a rota autenticada `POST /api/v1/teams` da laje-api.
 - Definição de divisão quando o campeonato utiliza divisões (principal, acesso ou sem divisão).
 - Times cadastrados ficam disponíveis para seleção na criação de jogos e na configuração de chaveamento quando estiverem ativos.
 - Suporte a times criados exclusivamente para fins de eventos da liga, sem participação em jogos.
