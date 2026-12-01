@@ -324,7 +324,7 @@ Alimenta o Calendário da Liga com a agenda institucional além dos campeonatos.
 Gestão dos usuários administrativos e controle fino de quem acessa o quê no painel.
 
 - Listagem de usuários com nome, identificador de acesso, perfil, status da senha (pendente ou ativo) e data do último acesso.
-- Criação de usuários com identificador, nome, perfil e senha opcional; usuários criados sem senha passam pelo fluxo de primeiro acesso.
+- Criação de usuários com identificador, nome, perfil e senha opcional; no fluxo AWS atualizado, disponível após a publicação conjunta do frontend e da `laje-api`, a criação usa `POST /api/v1/admin-runtime/users`, exige permissão de edição em Usuários e deixa a senha pendente para o primeiro acesso. No deployment Supabase, permanece o RPC legado equivalente.
 - Edição de nome e identificador de acesso de qualquer usuário.
 - Redefinição de senha com possibilidade de marcar como pendente para forçar novo fluxo de primeiro acesso.
 - Associação de perfis de sistema (admin, mesa, eventos) ou perfis customizados.
