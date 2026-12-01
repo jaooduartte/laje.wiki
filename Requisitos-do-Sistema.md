@@ -151,7 +151,7 @@
 - Modalidades são configuradas por campeonato em `championship_sports`, com regras de resultado, pontuação, desempate, cartões e duração padrão de partida.
 - Em modalidades com resultado por sets, o W.O. configura separadamente os pontos de cada set e a quantidade de sets concedidos ao vencedor. O padrão compatível é um set; no Interlaje Voleibol, `21` pontos e `2` sets produzem W.O. de `2×0`.
 - A configuração da modalidade afeta diretamente a operação ao vivo, o cálculo de classificação e a exibição pública.
-- O cadastro de times e atléticas aceita nome, cidade informada livremente e divisão principal, de acesso ou sem divisão. Eles também podem ser editados, ativados e inativados. No deployment AWS, criar e editar usa as rotas autenticadas `POST /api/v1/teams` e `PUT /api/v1/teams/{teamId}` da laje-api.
+- O cadastro de times e atléticas aceita nome, cidade informada livremente e divisão principal, de acesso ou sem divisão. Eles também podem ser editados, ativados e inativados. No deployment AWS, criar, editar e alterar o status usa as rotas autenticadas `POST /api/v1/teams`, `PUT /api/v1/teams/{teamId}` e `PATCH /api/v1/teams/{teamId}/active` da laje-api.
 - Times podem ser criados exclusivamente para uso em eventos da liga, sem participação em jogos.
 - Campeonatos possuem ciclo de vida controlado por status: planejamento, em breve, em andamento e encerrado.
 - O sistema mantém a temporada corrente do campeonato, permitindo histórico por ano sem duplicar entidades.
