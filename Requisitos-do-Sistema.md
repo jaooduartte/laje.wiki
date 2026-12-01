@@ -63,6 +63,11 @@
 - Exibe para cada evento: nome, tipo, data, local e atléticas organizadoras quando houver.
 - Permite filtrar por atlética organizadora, tipo de evento e pesquisa textual por nome.
 
+**Links Públicos**
+- Exibe seções e links ativos configurados no painel administrativo.
+- Links podem ser globais ou filtrados por campeonato e ano; links globais continuam visíveis quando há filtros selecionados.
+- A página respeita as configurações de bloqueio público.
+
 ---
 
 ### Jogos
@@ -171,6 +176,13 @@
 - O sistema permite criar, editar e excluir eventos com nome, tipo, data, local e tipo de organizador.
 - Eventos podem ser organizados pela LAJE ou por atléticas; quando o evento é organizado por atléticas, o sistema permite múltiplas atléticas vinculadas.
 - Eventos aparecem automaticamente no Calendário da Liga em ordem cronológica após o cadastro.
+
+### Links públicos
+
+- Usuários com permissão de edição em Links Públicos podem criar, editar, ordenar, ativar, inativar, duplicar e excluir seções e links externos.
+- Cada link aceita URL absoluta HTTP ou HTTPS e pode ser global ou associado a um ou mais pares completos de campeonato e ano.
+- Seções com links dependentes não podem ser excluídas; a exclusão de um link remove também seus filtros.
+- No deployment AWS, a administração de links usa as rotas da `laje-api`; no deployment Supabase, usa os RPCs legados equivalentes.
 
 ---
 

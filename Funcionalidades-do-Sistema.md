@@ -90,6 +90,18 @@ Agenda institucional da liga que vai além dos jogos, reunindo todos os eventos 
 
 ---
 
+### Links Públicos
+
+Página pública para reunir links externos organizados em seções, com visibilidade e filtros administrados pelo painel.
+
+- Exibe somente seções e links ativos.
+- Links globais aparecem independentemente do campeonato e da temporada selecionados.
+- Links vinculados a campeonato e ano aparecem quando o filtro público corresponde a pelo menos um dos vínculos cadastrados.
+- Se não houver filtro público selecionado, links globais e vinculados permanecem visíveis.
+- A página respeita as regras de bloqueio público e continua acessível para administradores autenticados durante a manutenção.
+
+---
+
 ## Acesso ao Sistema
 
 ### Entrada e Autenticação
@@ -360,6 +372,22 @@ Controle centralizado da visibilidade pública do sistema. Permite ativar janela
 - Classificação visual do aviso como Melhoria (verde), Aviso (amarelo) ou Problema (vermelho), com Aviso como padrão para conteúdos legados.
 - Administradores autenticados continuam acessando todas as páginas públicas mesmo com bloqueio ativo.
 - Restrita a usuários com permissão de edição na aba de Configurações.
+
+---
+
+### Links Públicos
+
+Área administrativa para organizar links externos exibidos na página pública.
+
+- Usuários com permissão de visualização podem consultar as seções e links, inclusive os inativos; somente usuários com permissão de edição podem alterar os dados.
+- Permite criar e editar seções com nome, descrição, ordem e estado ativo.
+- Permite criar e editar links com nome de exibição, URL absoluta HTTP ou HTTPS, ordem e estado ativo.
+- Cada link pode ser global ou vinculado a um ou mais pares de campeonato e ano. O modo global não grava filtros; o modo vinculado exige ao menos um par completo.
+- Permite duplicar seções e links e mover links entre seções, preservando seus filtros.
+- Uma seção só pode ser excluída quando não contém links; excluir um link também remove seus filtros associados.
+- A ordem é normalizada dentro das seções após inclusão, edição, movimentação e exclusão.
+- No deployment AWS, a página usa `GET /api/v1/public/links`; a administração lista por `GET /api/v1/public/links/admin` e grava pelas rotas autenticadas `/api/v1/public/link-sections` e `/api/v1/public/link-items` da `laje-api`. No deployment Supabase, permanecem os RPCs legados equivalentes.
+- Falhas da API são apresentadas ao administrador e não fecham o diálogo de edição.
 
 ---
 
