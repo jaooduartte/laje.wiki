@@ -261,6 +261,7 @@ Configuração das regras esportivas que impactam diretamente a operação de pa
 - Definição de pontuação por resultado: pontos por vitória, empate e derrota.
 - Configuração da ordem de critérios de desempate (pontos, saldo, gols pró, confronto direto, cartões, etc.).
 - Definição de duração padrão de partida para uso na geração de agenda.
+- Na versão AWS com estas rotas publicadas, duração padrão, horário estimado nos cards e configuração de W.O. são salvos pela `laje-api` com permissão de edição de Modalidades. A duração padrão é sincronizada com as configurações dos campeonatos antes da redistribuição da agenda. O horário estimado usa a duração e a fila operacional da edição; ao salvar a preferência, as modalidades são recarregadas para atualizar os cards administrativos. A pontuação de W.O. por resultado vale ao vencedor; em modalidades por sets, configuram-se os pontos e a quantidade de sets. O recálculo de W.O.s encerrados é limitado à temporada atual e depende de confirmação explícita.
 - As regras configuradas afetam diretamente a exibição na tela de controle ao vivo, o cálculo de classificação e a ordenação da tabela.
 - No Interlaje, Atletismo e Natação usam fluxo próprio de provas e sessões, mas continuam sendo configuradas como modalidades oficiais do campeonato. Na Natação, as provas oficiais exibidas são 50m crawl, 50m costas, 50m borboleta, 50m peito e 50m revezamento.
 
