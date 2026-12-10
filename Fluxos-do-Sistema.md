@@ -92,6 +92,8 @@ Controle em tempo real de partidas.
 
 O placar, a classificação e a atualização do chaveamento são processados na mesma transação. Em edições de chaveamento `async-exact-v8`, ao terminar a última partida da fase de grupos, a API calcula os classificados e prepara o mata-mata. Se uma etapa falhar, a transação é revertida e a partida continua ao vivo.
 
+Ao avançar um vencedor para uma partida seguinte ainda não materializada, a API usa `create_championship_knockout_match_schedule` para criar o jogo e sincronizar sua reserva. A função resolve colisões da posição prevista dentro do mesmo escopo do campeonato; uma inserção direta podia violar o índice único de fila e reverter o encerramento, deixando o jogo ao vivo e a próxima partida sem materialização.
+
 Os nomes das funções PostgreSQL devem respeitar o limite de 63 bytes. A migration operacional `20261105004000_fix_bracket_qualification_pool_ranking_recursion.sql` substitui o nome longo usado para consultar a classificação dos grupos e atualiza seus chamadores. O nome anterior era truncado para o nome da função singular já existente, fazendo essa função chamar a si mesma até exceder a pilha do PostgreSQL.
 
 Ao fechar a confirmação de encerramento, o foco retorna ao controle que abriu o diálogo depois que o conteúdo modal é removido. Isso evita manter o foco dentro do diálogo enquanto a página está marcada como oculta para tecnologias assistivas.
